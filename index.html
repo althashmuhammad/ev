@@ -1948,8 +1948,62 @@
     .store-hscroll::-webkit-scrollbar { display: none; }
     .store-hscroll > * { scroll-snap-align: start; flex-shrink: 0; }
     .store-img-box {
-      background: var(--fill);
+      background: #FFFFFF;
       border: 1px solid var(--line);
+    }
+
+    /* ---------- Store Offer Banner Slider ---------- */
+    .store-slider {
+      width: 100%;
+      position: relative;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .store-slider__viewport {
+      overflow: hidden;
+      border-radius: 22px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, .12);
+      touch-action: pan-y;
+    }
+    .store-slider__track {
+      display: flex;
+      will-change: transform;
+      transition: transform .6s cubic-bezier(.22, .8, .24, 1);
+    }
+    .store-slider__slide {
+      flex: 0 0 100%;
+      aspect-ratio: 1200 / 552;
+      display: block;
+    }
+    .store-slider__slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      pointer-events: none;
+    }
+    .store-slider__dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .store-slider__dot {
+      width: 8px;
+      height: 8px;
+      border: 0;
+      padding: 0;
+      border-radius: 999px;
+      background: var(--fill2);
+      cursor: pointer;
+      transition: width .35s ease, background .35s ease;
+    }
+    .store-slider__dot.is-active {
+      width: 24px;
+      background: var(--teal);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .store-slider__track { transition-duration: .01s; }
     }
     .line-clamp-1 {
       display: -webkit-box;
@@ -2504,9 +2558,8 @@
     ];
 
     const STORE_PROMOS = [
-      { id: 'p1', eyebrow: 'MONSOON READY', title: 'EV & Car Care Mega Deals', sub: 'Up to 25% off wipers, ceramic wash & anti-fog glass sprays', cta: 'Shop Car Care', dept: 'car-care', bg: 'linear-gradient(135deg, #005C68 0%, #0A7B8A 100%)' },
-      { id: 'p2', eyebrow: 'HOME & ROAD CHARGING', title: '7.4kW AC Wallboxes & Cables', sub: 'Certified Type 2 & CCS2 charging gear for Indian EVs', cta: 'Explore EV Gear', dept: 'ev-charging', bg: 'linear-gradient(135deg, #182328 0%, #00454F 100%)' },
-      { id: 'p3', eyebrow: 'OEM & AFTERMARKET', title: 'Genuine Filters, Brakes & Fluids', sub: 'Matched to your exact car variant and manufacturing year', cta: 'Browse Parts', dept: 'spare-parts', bg: 'linear-gradient(135deg, #E04F26 0%, #B83A17 100%)' }
+      { id: 'p1', label: 'Car Care Liquids – Flat 25% off', dept: 'car-care', img: 'assets/banners/offer-car-care.jpg' },
+      { id: 'p2', label: 'Car Accessories – Mega Sale', dept: 'car-accessories', img: 'assets/banners/offer-car-accessories.jpg' }
     ];
 
     const SHOP_PRODUCTS = [
@@ -2527,7 +2580,7 @@
         price: 1499, mrp: 2199, rating: 4.5, reviewsCount: 98, inStock: true, partType: 'Universal',
         fitmentScope: 'universal', compatibleVehicles: [], warranty: '1 Year Warranty',
         specs: { 'Suction': '8500 Pa', 'Battery': '4000 mAh Li-ion', 'Runtime': '25 mins', 'Charging': 'USB-C' },
-        image: 'assets/products/cordless-vacuum.svg', gallery: ['assets/products/cordless-vacuum.svg'], isBestSeller: true
+        image: 'assets/products/real/cordless-vacuum-real.jpg', gallery: ['assets/products/real/cordless-vacuum-real.jpg'], isBestSeller: true
       },
       {
         id: 'floor-mats-3d', dept: 'car-accessories', subcat: 'Floor Mats', brand: 'VoltFit OEM',
@@ -2537,7 +2590,7 @@
         fitmentScope: 'vehicle', compatibleVehicles: [{ modelId: 'tata-nexon-ev', variants: '*', yearFrom: 2023, yearTo: 2026 }],
         warranty: '2 Year Cracking Warranty',
         specs: { 'Material': 'Odorless 3D TPE', 'Set': 'Front + Rear + Boot Lip', 'Retention': 'OEM Floor Clips' },
-        image: 'assets/products/floor-mats-3d.svg', gallery: ['assets/products/floor-mats-3d.svg'], isBestSeller: true, isTrending: true
+        image: 'assets/products/real/floor-mats-3d-real.png', gallery: ['assets/products/real/floor-mats-3d-real.png'], isBestSeller: true, isTrending: true
       },
       {
         id: 'magsafe-car-mount', dept: 'car-accessories', subcat: 'Phone Holders', brand: 'VoltMount',
@@ -2595,7 +2648,7 @@
         ],
         warranty: 'Free Replacement on Transit Damage',
         specs: { 'Hardness': '9H Tempered', 'Thickness': '0.33 mm', 'Finish': 'Anti-Glare Matte' },
-        image: 'assets/products/screen-protector.svg', gallery: ['assets/products/screen-protector.svg']
+        image: 'assets/products/real/infotainment-display.jpg', gallery: ['assets/products/real/infotainment-display.jpg']
       },
       {
         id: 'steering-cover-leather', dept: 'car-accessories', subcat: 'Steering Covers', brand: 'GripPro',
@@ -2604,8 +2657,35 @@
         price: 649, mrp: 999, rating: 4.4, reviewsCount: 64, inStock: true, partType: 'Universal',
         fitmentScope: 'universal', compatibleVehicles: [], warranty: '6 Months Warranty',
         specs: { 'Diameter': '37–38 cm (Standard)', 'Material': 'Microfiber PU Leather', 'Install': 'Slip-On' },
-        image: storeSvgThumb('#E3F3F1', '#005C68', '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v6M4.5 15l5-2M19.5 15l-5-2"/>', 'GRIP'),
-        gallery: [storeSvgThumb('#E3F3F1', '#005C68', '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/>', 'GRIP')]
+        image: 'assets/products/real/steering-cover.jpg',
+        gallery: ['assets/products/real/steering-cover.jpg']
+      },
+      {
+        id: 'leatherette-seat-covers', dept: 'car-accessories', subcat: 'Seat Covers', brand: 'VoltFit OEM',
+        name: 'Premium Bucket-Fit Perforated Seat Covers (Full Set)', badge: 'Airbag Safe • Dual-Tone Grey',
+        description: 'Custom-tailored breathable leatherette seat covers with high-density lumbar bolstering and airbag-compatible stitching.',
+        price: 6499, mrp: 8999, rating: 4.8, reviewsCount: 112, inStock: true, partType: 'OEM',
+        fitmentScope: 'vehicle', compatibleVehicles: [
+          { modelId: 'tata-nexon-ev', variants: '*', yearFrom: 2023, yearTo: 2026 },
+          { modelId: 'hyundai-creta-petrol', variants: '*', yearFrom: 2021, yearTo: 2025 }
+        ],
+        warranty: '2 Year Stitching & Peel Warranty',
+        specs: { 'Material': 'Perforated Napa Leatherette', 'Set': 'Front + Rear + 5 Headrests', 'Safety': 'Side-Airbag Compatible' },
+        image: 'assets/products/real/seat-cover.png', gallery: ['assets/products/real/seat-cover.png'], isBestSeller: true
+      },
+      {
+        id: 'roof-rails-alloy', dept: 'car-accessories', subcat: 'Exterior Accessories', brand: 'VoltStyle',
+        name: 'Aerodynamic Silver-Black Alloy Roof Rails (Pair)', badge: 'No-Drill • 75kg Load',
+        description: 'OEM-finish brushed aluminum roof rails with matte black end caps for SUVs and crossovers.',
+        price: 3899, mrp: 4999, rating: 4.6, reviewsCount: 58, inStock: true, partType: 'Aftermarket',
+        fitmentScope: 'vehicle', compatibleVehicles: [
+          { modelId: 'tata-nexon-ev', variants: '*', yearFrom: 2023, yearTo: 2026 },
+          { modelId: 'hyundai-creta-petrol', variants: '*', yearFrom: 2021, yearTo: 2025 },
+          { modelId: 'tata-harrier-diesel', variants: '*', yearFrom: 2022, yearTo: 2025 }
+        ],
+        warranty: '1 Year Warranty',
+        specs: { 'Material': 'Extruded Aluminum', 'Max Load': '75 kg', 'Install': '3M + Bracket Clamp' },
+        image: 'assets/products/real/roof-rails.png', gallery: ['assets/products/real/roof-rails.png']
       },
 
       // === 2. SPARE PARTS & COMPONENTS ===
@@ -2621,9 +2701,24 @@
         warranty: '12 Months / 20,000 km Warranty',
         sparePartSpecs: { oemPartNo: 'F002-H23-891', position: 'Front Axle (Set of 4)', replacementInterval: '35,000 – 45,000 km' },
         specs: { 'OEM Part No': 'F002-H23-891', 'Material': 'Low-Metallic Ceramic', 'Axle': 'Front Set (4 Pads)' },
-        image: storeSvgThumb('#EEF2F1', '#182328', '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M18 6l-3 3"/>', 'OEM PAD'),
-        gallery: [storeSvgThumb('#EEF2F1', '#182328', '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/>', 'OEM PAD')],
+        image: 'assets/products/real/brake-pads.jpg',
+        gallery: ['assets/products/real/brake-pads.jpg'],
         isBestSeller: true
+      },
+      {
+        id: 'periodic-service-kit', dept: 'spare-parts', subcat: 'Suspension', brand: 'Bosch',
+        name: 'Complete Brake Rotor, Oil Filter & Service Overhaul Kit', badge: 'OEM Bundle • Save 22%',
+        description: 'All-in-one periodic service bundle including ventilated disc rotor, oil filter, ignition leads, and ceramic pads.',
+        price: 5499, mrp: 6999, rating: 4.8, reviewsCount: 53, inStock: true, partType: 'OEM',
+        fitmentScope: 'vehicle', compatibleVehicles: [
+          { modelId: 'hyundai-creta-petrol', variants: '*', yearFrom: 2021, yearTo: 2025 },
+          { modelId: 'maruti-swift-petrol', variants: '*', yearFrom: 2020, yearTo: 2025 },
+          { modelId: 'tata-harrier-diesel', variants: '*', yearFrom: 2022, yearTo: 2025 }
+        ],
+        warranty: '1 Year OEM Part Warranty',
+        sparePartSpecs: { oemPartNo: 'BSH-SVC-4420', position: 'Full Periodic Service', replacementInterval: '20,000 km / 2 Years' },
+        specs: { 'OEM Part No': 'BSH-SVC-4420', 'Includes': 'Rotor, Filter, Pads, Coil Leads' },
+        image: 'assets/products/real/spare-parts-kit.png', gallery: ['assets/products/real/spare-parts-kit.png']
       },
       {
         id: 'cabin-hepa-filter-tata', dept: 'spare-parts', subcat: 'Air, Oil and Cabin Filters', brand: 'Mann-Filter',
@@ -2697,7 +2792,7 @@
         price: 849, mrp: 1299, rating: 4.7, reviewsCount: 126, inStock: true, partType: 'Universal',
         fitmentScope: 'universal', compatibleVehicles: [], warranty: '1 Year Warranty',
         specs: { 'Fits': 'Up to 7m Type 2 / Portable Charger', 'Shell': 'Waterproof 1680D EVA', 'Diameter': '38 cm' },
-        image: 'assets/products/ev-cable-case.svg', gallery: ['assets/products/ev-cable-case.svg'], isBestSeller: true
+        image: 'assets/products/real/ev-cable-bag.jpg', gallery: ['assets/products/real/ev-cable-bag.jpg'], isBestSeller: true
       },
       {
         id: 'home-wallbox-7kw', dept: 'ev-charging', subcat: 'Home AC Wallboxes', brand: 'VoltCharge Pro',
@@ -2714,8 +2809,8 @@
         warranty: '3 Year On-Site Warranty',
         chargerSpecs: { connector: 'Type 2 (IEC 62196)', power: '7.4 kW Single Phase', voltageCurrent: '230V AC / 32A', cableLength: '5m Tethered', installation: 'Requires 32A MCB + Earthing (< 2Ω)' },
         specs: { 'Connector': 'Type 2', 'Power': '7.4 kW (32A)', 'Protection': 'IP65 + Type B RCD', 'Cable': '5m / 7m' },
-        image: storeSvgThumb('#E3F3F1', '#005C68', '<rect x="5" y="3" width="14" height="18" rx="3"/><path d="M13 8l-3 4h3l-1 4"/>', '7.4 kW'),
-        gallery: [storeSvgThumb('#E3F3F1', '#005C68', '<rect x="5" y="3" width="14" height="18" rx="3"/><path d="M13 8l-3 4h3l-1 4"/>', '7.4 kW')],
+        image: 'assets/products/real/home-wallbox-7kw.jpg',
+        gallery: ['assets/products/real/home-wallbox-7kw.jpg'],
         isBestSeller: true, isTrending: true
       },
       {
@@ -2732,8 +2827,18 @@
         warranty: '2 Year Replacement Warranty',
         chargerSpecs: { connector: 'Type 2 Gun to 16A 3-Pin Plug', power: '3.3 kW', voltageCurrent: '230V AC / 16A Max', cableLength: '5m', installation: 'Plug & Play (16A Power Socket)' },
         specs: { 'Connector': 'Type 2 + 16A Plug', 'Power': '3.3 kW', 'Display': 'Live Voltage/Temp OLED', 'Rating': 'IP66' },
-        image: storeSvgThumb('#E3F3F1', '#005C68', '<path d="M12 3v6M8 6v3M16 6v3"/><rect x="7" y="9" width="10" height="7" rx="2"/><path d="M12 16v5"/>', '3.3 kW'),
-        gallery: [storeSvgThumb('#E3F3F1', '#005C68', '<path d="M12 3v6M8 6v3M16 6v3"/><rect x="7" y="9" width="10" height="7" rx="2"/>', '3.3 kW')]
+        image: 'assets/products/real/portable-ev-charger.jpg',
+        gallery: ['assets/products/real/portable-ev-charger.jpg']
+      },
+      {
+        id: 'lectron-ev-adapter', dept: 'ev-charging', subcat: 'Adapters', brand: 'Lectron',
+        name: 'Lectron 48A Heavy-Duty EV Charging Adapter', badge: '48A Max • IP54 Rated',
+        description: 'Compact high-current EV charging adapter with silver-plated copper pins and thermal cutoff protection.',
+        price: 4999, mrp: 6499, rating: 4.8, reviewsCount: 74, inStock: true, partType: 'Universal',
+        fitmentScope: 'universal', compatibleVehicles: [], warranty: '2 Year Warranty',
+        chargerSpecs: { connector: 'Universal AC Adapter', power: 'Up to 11 kW', voltageCurrent: '250V AC / 48A Max', cableLength: 'Compact Coupler', installation: 'Plug & Play' },
+        specs: { 'Current': '48A Continuous', 'Ingress': 'IP54 Weatherproof', 'Pins': 'Silver-Plated Copper' },
+        image: 'assets/products/real/ev-adapter-lectron.jpg', gallery: ['assets/products/real/ev-adapter-lectron.jpg'], isTrending: true
       },
       {
         id: 'type2-charging-cable-5m', dept: 'ev-charging', subcat: 'Type 2 Cables', brand: 'VoltLink',
@@ -2781,8 +2886,8 @@
         price: 3999, mrp: 5499, rating: 4.6, reviewsCount: 178, inStock: true, partType: 'Universal',
         fitmentScope: 'universal', compatibleVehicles: [], warranty: '1 Year Warranty',
         specs: { 'Connection': '5GHz Wi-Fi + BT 5.2', 'Ports': 'USB-A & USB-C Cable Included', 'Boot Time': '~8 sec' },
-        image: storeSvgThumb('#E3F3F1', '#005C68', '<rect x="6" y="4" width="12" height="16" rx="3"/><path d="M9 12h6M12 9v6"/>', 'WIRELESS'),
-        gallery: [storeSvgThumb('#E3F3F1', '#005C68', '<rect x="6" y="4" width="12" height="16" rx="3"/>', 'WIRELESS')]
+        image: 'assets/products/real/infotainment-display.jpg',
+        gallery: ['assets/products/real/infotainment-display.jpg']
       },
       {
         id: 'solar-tpms-kit', dept: 'electronics', subcat: 'TPMS', brand: 'SensAiry',
@@ -2831,7 +2936,7 @@
         price: 349, mrp: 499, rating: 4.6, reviewsCount: 103, inStock: true, partType: 'Universal',
         fitmentScope: 'universal', compatibleVehicles: [], warranty: 'N/A',
         specs: { 'Set': '5 Ergonomic Brushes', 'Bristles': 'Scratch-Free Synthetic' },
-        image: 'assets/products/detailing-brushes.svg', gallery: ['assets/products/detailing-brushes.svg']
+        image: 'assets/products/real/detailing-kit-real.jpg', gallery: ['assets/products/real/detailing-kit-real.jpg']
       },
       {
         id: 'glass-cleaner-spray', dept: 'car-care', subcat: 'Glass Cleaners', brand: 'VoltSpa',
@@ -2858,7 +2963,7 @@
         price: 499, mrp: 699, rating: 4.8, reviewsCount: 196, inStock: true, partType: 'Universal',
         fitmentScope: 'universal', compatibleVehicles: [], warranty: 'N/A',
         specs: { 'Volume': '1 Litre', 'Dilution': '1:50 Foam Cannon / Bucket', 'pH': '7.0 Neutral' },
-        image: 'assets/products/car-shampoo.svg', gallery: ['assets/products/car-shampoo.svg'], isTrending: true
+        image: 'assets/products/real/foam-shampoo-5l.jpg', gallery: ['assets/products/real/foam-shampoo-5l.jpg', 'assets/products/real/car-wash-bottle.jpg'], isTrending: true
       },
       {
         id: 'ceramic-quick-coat', dept: 'car-care', subcat: 'Ceramic Coating', brand: 'TurtleWax Hybrid',
@@ -2867,8 +2972,17 @@
         price: 1199, mrp: 1599, rating: 4.8, reviewsCount: 162, inStock: true, partType: 'Universal',
         fitmentScope: 'universal', compatibleVehicles: [], warranty: 'N/A',
         specs: { 'Volume': '500 ml', 'Durability': 'Up to 6 Months' },
-        image: storeSvgThumb('#E3F3F1', '#005C68', '<path d="M12 3l6 7a6 6 0 1 1-12 0l6-7z"/>', 'SiO2 COAT'),
-        gallery: [storeSvgThumb('#E3F3F1', '#005C68', '<path d="M12 3l6 7a6 6 0 1 1-12 0l6-7z"/>', 'SiO2 COAT')]
+        image: 'assets/products/real/liquid-wax-1l.png',
+        gallery: ['assets/products/real/liquid-wax-1l.png', 'assets/products/real/liquid-wax-200ml.jpg']
+      },
+      {
+        id: 'concentrated-car-wash-500', dept: 'car-care', subcat: 'Car Shampoo', brand: 'Amway',
+        name: 'Concentrated Car Wash Shampoo (500ml • 100 Washes)', badge: '100 Washes • Biodegradable',
+        description: 'Ultra-concentrated car wash liquid that lifts road grime while preserving wax and clear-coat shine.',
+        price: 549, mrp: 699, rating: 4.8, reviewsCount: 175, inStock: true, partType: 'Universal',
+        fitmentScope: 'universal', compatibleVehicles: [], warranty: 'N/A',
+        specs: { 'Volume': '500 ml', 'Yield': 'Up to 100 Washes' },
+        image: 'assets/products/real/car-wash-bottle.jpg', gallery: ['assets/products/real/car-wash-bottle.jpg']
       },
 
       // === 6. EXTERIOR STYLING & MODIFICATION ===
@@ -2910,6 +3024,46 @@
         specs: { 'Material': '304 Stainless Steel', 'Mount': '3M Automotive Tape' },
         image: storeSvgThumb('#E3F3F1', '#005C68', '<rect x="3" y="9" width="18" height="6" rx="1.5"/><path d="M7 12h10"/>', 'SILL GUARD'),
         gallery: [storeSvgThumb('#E3F3F1', '#005C68', '<rect x="3" y="9" width="18" height="6" rx="1.5"/>', 'SILL GUARD')]
+      },
+      {
+        id: 'mka-alloy-wheel-16', dept: 'exterior-styling', subcat: 'Alloy Wheels', brand: 'MKA Forged',
+        name: '16" Diamond-Cut 5-Spoke Black Alloy Wheel (Single)', badge: '16×6.5J • CNC Machined',
+        description: 'Lightweight flow-formed 5-twin-spoke gloss black & machined face alloy rim for compact SUVs and hatchbacks.',
+        price: 7499, mrp: 9500, rating: 4.9, reviewsCount: 63, inStock: true, partType: 'Aftermarket',
+        fitmentScope: 'vehicle', compatibleVehicles: [
+          { modelId: 'tata-nexon-ev', variants: '*', yearFrom: 2023, yearTo: 2026 },
+          { modelId: 'hyundai-creta-petrol', variants: '*', yearFrom: 2021, yearTo: 2025 }
+        ],
+        warranty: '2 Year Structural Warranty',
+        specs: { 'Size': '16 × 6.5J', 'PCD': '5×108 / 5×114.3', 'Finish': 'Gloss Black Machined' },
+        image: 'assets/products/real/alloy-wheel.jpg', gallery: ['assets/products/real/alloy-wheel.jpg'], isBestSeller: true, isTrending: true
+      },
+      {
+        id: 'carbon-lip-spoiler', dept: 'exterior-styling', subcat: 'Spoilers', brand: 'VoltStyle',
+        name: 'Carbon-Weave Rear Trunk Lip Spoiler (Universal 1.2m)', badge: 'Gloss Carbon • 3M Mount',
+        description: 'Flexible gloss carbon-pattern rear lip spoiler with end-caps for sporty rear downforce styling.',
+        price: 1599, mrp: 2299, rating: 4.5, reviewsCount: 81, inStock: true, partType: 'Aftermarket',
+        fitmentScope: 'universal', compatibleVehicles: [], warranty: '6 Months Warranty',
+        specs: { 'Length': '120 cm', 'Finish': '3D Gloss Carbon', 'Mount': '3M VHB Tape' },
+        image: 'assets/products/real/lip-spoiler.jpg', gallery: ['assets/products/real/lip-spoiler.jpg']
+      },
+      {
+        id: 'door-handle-chrome-trim', dept: 'exterior-styling', subcat: 'Chrome Accessories', brand: 'VoltStyle',
+        name: 'Dark-Chrome Door Handle Cover Set (4 Doors)', badge: 'Keyless Sensor Cut • ABS',
+        description: 'Scratch-resistant dark chrome ABS handle overlays with smart-entry button cutout.',
+        price: 799, mrp: 1199, rating: 4.4, reviewsCount: 44, inStock: true, partType: 'Aftermarket',
+        fitmentScope: 'universal', compatibleVehicles: [], warranty: '6 Months Warranty',
+        specs: { 'Set': '4 Door Handles', 'Material': 'Triple-Plated ABS' },
+        image: 'assets/products/real/door-handle-trim.jpg', gallery: ['assets/products/real/door-handle-trim.jpg']
+      },
+      {
+        id: 'quick-release-bumper-clips', dept: 'exterior-styling', subcat: 'Body Kits', brand: 'VoltStyle',
+        name: 'Quick-Release Bumper & Fender Fastener Clips (Pair)', badge: 'Anodized Alloy • Heavy Duty',
+        description: 'Spring-latch quick-release bumper fasteners for body kits, splitters, and front/rear bumper alignment.',
+        price: 499, mrp: 799, rating: 4.3, reviewsCount: 39, inStock: true, partType: 'Aftermarket',
+        fitmentScope: 'universal', compatibleVehicles: [], warranty: '6 Months Warranty',
+        specs: { 'Pack': '2 Latch Clips + Hardware', 'Finish': 'Matte Black' },
+        image: 'assets/products/real/bumper-clips.jpg', gallery: ['assets/products/real/bumper-clips.jpg']
       },
 
       // === 7. TOOLS & EMERGENCY EQUIPMENT ===
@@ -2953,6 +3107,24 @@
         specs: { 'Load Rating': '5,000 kg', 'Length': '4 Metres', 'Includes': 'Triangle + Tow Bag' },
         image: storeSvgThumb('#EEF2F1', '#E04F26', '<path d="M12 4L3 20h18L12 4z"/><path d="M12 10v4M12 17h.01"/>', '5-TON TOW'),
         gallery: [storeSvgThumb('#EEF2F1', '#E04F26', '<path d="M12 4L3 20h18L12 4z"/>', '5-TON TOW')]
+      },
+      {
+        id: 'scissor-car-jack-2ton', dept: 'tools-emergency', subcat: 'Emergency Toolkits', brand: 'VoltRescue',
+        name: '2-Ton Heavy-Duty Scissor Car Jack + Ratchet Wrench', badge: '2-Ton Lift • Speed Ratchet',
+        description: 'Cold-rolled steel scissor jack with wide stabilized base and labor-saving ratchet handle for roadside tyre changes.',
+        price: 1699, mrp: 2399, rating: 4.7, reviewsCount: 148, inStock: true, partType: 'Universal',
+        fitmentScope: 'universal', compatibleVehicles: [], warranty: '1 Year Warranty',
+        specs: { 'Capacity': '2,000 kg (2 Ton)', 'Lift Range': '105 – 385 mm', 'Includes': 'Speed Ratchet Wrench' },
+        image: 'assets/products/real/scissor-jack.jpg', gallery: ['assets/products/real/scissor-jack.jpg'], isBestSeller: true
+      },
+      {
+        id: 'jack-stands-3ton-pair', dept: 'tools-emergency', subcat: 'Emergency Toolkits', brand: 'VoltRescue',
+        name: '3-Ton Ratcheting Heavy-Duty Jack Stands (Pair)', badge: '3-Ton Pair • Safety Lock Pin',
+        description: 'Welded steel pyramid-base jack stands with forged iron ratchet bar and double-lock safety pins.',
+        price: 2499, mrp: 3299, rating: 4.8, reviewsCount: 91, inStock: true, partType: 'Universal',
+        fitmentScope: 'universal', compatibleVehicles: [], warranty: '2 Year Structural Warranty',
+        specs: { 'Capacity': '3 Ton (Pair)', 'Height': '285 – 425 mm', 'Lock': 'Ratchet + Safety Pin' },
+        image: 'assets/products/real/jack-stands.jpg', gallery: ['assets/products/real/jack-stands.jpg']
       },
 
       // === 8. FLUIDS & MAINTENANCE ===
@@ -5160,7 +5332,6 @@
     // 15 — VOLTINDIA / MYFUELEV STORE HOMEPAGE
     function screen15() {
       const v = activeVehicle();
-      const promo = STORE_PROMOS[state.storePromoIdx % STORE_PROMOS.length];
       const recommended = SHOP_PRODUCTS.filter(p => checkProductFitment(p, v).status === 'fits').slice(0, 6);
       const evEssentials = SHOP_PRODUCTS.filter(p => p.dept === 'ev-charging').slice(0, 6);
       const bestSellers = SHOP_PRODUCTS.filter(p => p.isBestSeller).slice(0, 6);
@@ -5194,19 +5365,18 @@
             <button type="submit" class="min-h-[42px] px-3.5 rounded-2xl bg-teal text-white text-[12px] font-bold press">Search</button>
           </form>
 
-          <!-- Promotional Banner Carousel -->
-          <div class="rounded-[24px] p-4 text-white shadow-md space-y-2.5 relative overflow-hidden" style="background:${promo.bg}">
-            <div class="flex items-center justify-between">
-              <span class="text-[10px] font-extrabold tracking-widest uppercase bg-white/20 px-2 py-0.5 rounded-full">${promo.eyebrow}</span>
-              <div class="flex items-center gap-1">
-                ${STORE_PROMOS.map((pr, idx) => `<button type="button" onclick="state.storePromoIdx=${idx}; render();" aria-label="Banner ${idx+1}" class="w-2 h-2 rounded-full ${idx === state.storePromoIdx % STORE_PROMOS.length ? 'bg-white w-4' : 'bg-white/45'} transition-all"></button>`).join('')}
+          <!-- Promotional Offer Banner Slider -->
+          <div class="store-slider" id="offerSlider" aria-roledescription="carousel" aria-label="Offers">
+            <div class="store-slider__viewport">
+              <div class="store-slider__track">
+                ${STORE_PROMOS.map(pr => `
+                  <a class="store-slider__slide" href="#${pr.dept}" onclick="event.preventDefault(); if(!window._storeSliderMoved) openShop('${pr.dept}');" aria-label="${esc(pr.label)}">
+                    <img src="${pr.img}" alt="${esc(pr.label)}" />
+                  </a>
+                `).join('')}
               </div>
             </div>
-            <div>
-              <h2 class="font-display text-[18px] font-extrabold leading-tight">${promo.title}</h2>
-              <p class="text-[11.5px] text-white/85 mt-1">${promo.sub}</p>
-            </div>
-            <button onclick="openShop('${promo.dept}')" class="inline-flex items-center gap-1.5 bg-white text-slatecard px-3.5 py-1.5 rounded-xl text-[11.5px] font-bold press">${promo.cta} ${I('arrowRight', 'w-3.5 h-3.5')}</button>
+            <div class="store-slider__dots" role="tablist"></div>
           </div>
 
           <!-- Shop by Category (8 Departments) -->
@@ -8720,6 +8890,100 @@ function screen02() {
       scheduleAdvance(homeCardCarouselRemaining);
     }
 
+    function initStoreOfferSlider() {
+      clearInterval(window._storeSliderTimer);
+      window._storeSliderTimer = null;
+      if (window._storeSliderAbort) { window._storeSliderAbort.abort(); window._storeSliderAbort = null; }
+
+      const root = document.getElementById('offerSlider');
+      if (!root) return;
+      const viewport = root.querySelector('.store-slider__viewport');
+      const track = root.querySelector('.store-slider__track');
+      const dotsWrap = root.querySelector('.store-slider__dots');
+      if (!viewport || !track || !dotsWrap) return;
+
+      const slides = Array.from(track.children);
+      const count = slides.length;
+      if (count < 2) return;
+
+      // Clone first slide to the end for a seamless infinite loop
+      track.appendChild(slides[0].cloneNode(true));
+
+      const INTERVAL = 3500;
+      let index = 0, paused = false;
+      window._storeSliderMoved = false;
+      const ac = new AbortController();
+      window._storeSliderAbort = ac;
+      const sig = ac.signal;
+
+      dotsWrap.innerHTML = '';
+      const dots = slides.map((_, i) => {
+        const d = document.createElement('button');
+        d.type = 'button';
+        d.className = 'store-slider__dot';
+        d.setAttribute('aria-label', 'Go to slide ' + (i + 1));
+        d.addEventListener('click', () => { goTo(i); start(); }, { signal: sig });
+        dotsWrap.appendChild(d);
+        return d;
+      });
+
+      function setTransform(animate) {
+        track.style.transition = animate ? '' : 'none';
+        track.style.transform = `translateX(${-index * 100}%)`;
+      }
+      function updateDots() {
+        dots.forEach((d, i) => d.classList.toggle('is-active', i === index % count));
+      }
+      function goTo(i, animate = true) {
+        index = i;
+        setTransform(animate);
+        updateDots();
+      }
+      function next() { goTo(index + 1); }
+      function prev() {
+        if (index === 0) { goTo(count, false); track.offsetHeight; }
+        goTo(index - 1);
+      }
+
+      track.addEventListener('transitionend', () => {
+        if (index === count) goTo(0, false);
+      }, { signal: sig });
+
+      function stop() { clearInterval(window._storeSliderTimer); window._storeSliderTimer = null; }
+      function start() { stop(); if (!paused && !document.hidden) window._storeSliderTimer = setInterval(next, INTERVAL); }
+
+      root.addEventListener('mouseenter', () => { paused = true; stop(); }, { signal: sig });
+      root.addEventListener('mouseleave', () => { paused = false; start(); }, { signal: sig });
+      document.addEventListener('visibilitychange', () => document.hidden ? stop() : start(), { signal: sig });
+
+      let startX = 0, dx = 0, dragging = false;
+      viewport.addEventListener('pointerdown', e => {
+        dragging = true; window._storeSliderMoved = false; startX = e.clientX; dx = 0;
+        stop();
+        track.style.transition = 'none';
+      }, { signal: sig });
+      window.addEventListener('pointermove', e => {
+        if (!dragging) return;
+        dx = e.clientX - startX;
+        if (Math.abs(dx) > 5) window._storeSliderMoved = true;
+        const pct = (dx / viewport.offsetWidth) * 100;
+        track.style.transform = `translateX(${-index * 100 + pct}%)`;
+      }, { signal: sig });
+      window.addEventListener('pointerup', () => {
+        if (!dragging) return;
+        dragging = false;
+        const threshold = viewport.offsetWidth * 0.15;
+        if (dx < -threshold) next();
+        else if (dx > threshold) prev();
+        else goTo(index);
+        start();
+        setTimeout(() => { window._storeSliderMoved = false; }, 50);
+      }, { signal: sig });
+
+      goTo(0, false);
+      start();
+    }
+
     function render(animate) {
       const meta = SCREENS.find(s => s.id === state.screen) || SCREENS[0];
 
@@ -8731,6 +8995,8 @@ function screen02() {
       const scrollTop = vp.scrollTop;
       vp.innerHTML = (RENDERERS[state.screen] || screen01)();
       setupHomeCardCarousel();
+      if (state.screen === '15') initStoreOfferSlider();
+      else { clearInterval(window._storeSliderTimer); if (window._storeSliderAbort) { window._storeSliderAbort.abort(); window._storeSliderAbort = null; } }
       if (!animate) vp.scrollTop = scrollTop;
       if (focusId) {
         const el = document.getElementById(focusId);
