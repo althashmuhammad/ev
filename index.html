@@ -1985,26 +1985,6 @@
       display: block;
       pointer-events: none;
     }
-    .store-slider__dots {
-      display: flex;
-      justify-content: center;
-      gap: 8px;
-      margin-top: 10px;
-    }
-    .store-slider__dot {
-      width: 8px;
-      height: 8px;
-      border: 0;
-      padding: 0;
-      border-radius: 999px;
-      background: var(--fill2);
-      cursor: pointer;
-      transition: width .35s ease, background .35s ease;
-    }
-    .store-slider__dot.is-active {
-      width: 24px;
-      background: var(--teal);
-    }
     @media (prefers-reduced-motion: reduce) {
       .store-slider__track { transition-duration: .01s; }
     }
@@ -5464,7 +5444,6 @@
                 `).join('')}
               </div>
             </div>
-            <div class="store-slider__dots" role="tablist"></div>
           </div>
 
           <!-- Shop by Department (4x2 Grid with Real Images) -->
@@ -8992,8 +8971,7 @@ function screen02() {
       if (!root) return;
       const viewport = root.querySelector('.store-slider__viewport');
       const track = root.querySelector('.store-slider__track');
-      const dotsWrap = root.querySelector('.store-slider__dots');
-      if (!viewport || !track || !dotsWrap) return;
+      if (!viewport || !track) return;
 
       const slides = Array.from(track.children);
       const count = slides.length;
@@ -9009,28 +8987,13 @@ function screen02() {
       window._storeSliderAbort = ac;
       const sig = ac.signal;
 
-      dotsWrap.innerHTML = '';
-      const dots = slides.map((_, i) => {
-        const d = document.createElement('button');
-        d.type = 'button';
-        d.className = 'store-slider__dot';
-        d.setAttribute('aria-label', 'Go to slide ' + (i + 1));
-        d.addEventListener('click', () => { goTo(i); start(); }, { signal: sig });
-        dotsWrap.appendChild(d);
-        return d;
-      });
-
       function setTransform(animate) {
         track.style.transition = animate ? '' : 'none';
         track.style.transform = `translateX(${-index * 100}%)`;
       }
-      function updateDots() {
-        dots.forEach((d, i) => d.classList.toggle('is-active', i === index % count));
-      }
       function goTo(i, animate = true) {
         index = i;
         setTransform(animate);
-        updateDots();
       }
       function next() { goTo(index + 1); }
       function prev() {
