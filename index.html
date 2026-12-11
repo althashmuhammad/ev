@@ -2437,7 +2437,7 @@
       { id: '12', shortTitle: 'Mobile Fuel & Gas', tag: 'Service', tabBar: false, t: '12 Mobile Fuel & Gas Station — Petrol, Diesel & CNG', d: 'Doorstep mobile fuel bowser delivery for Petrol, Diesel, and Gas/CNG with live tracking.' },
       { id: '13', shortTitle: 'Mobile Carwash', tag: 'Service', tabBar: false, t: '13 Mobile Carwash — Doorstep EV Spa', d: 'Waterless eco-foam wash and pressure detailing safe for EV high-voltage ports.' },
       { id: '14', shortTitle: 'More Services', tag: 'Services', tabBar: false, t: '14 More Services — Roadside & Vehicle Care', d: 'Full-page directory for EV roadside, doorstep, accessory, and cleaning options.' },
-      { id: '15', shortTitle: 'VoltIndia Store', tag: 'Shop', tabBar: true, tabName: 'Store', t: '15 VoltIndia Store — Automotive Marketplace', d: 'Complete automotive eCommerce store for EV, Petrol, Diesel & Hybrid vehicles.' },
+      { id: '15', shortTitle: 'MyFuelEv Store', tag: 'Shop', tabBar: true, tabName: 'Store', t: '15 MyFuelEv Store — Automotive Marketplace', d: 'Complete automotive eCommerce store for EV, Petrol, Diesel & Hybrid vehicles.' },
       { id: '16', shortTitle: 'Shopping Cart', tag: 'Shop', tabBar: false, t: '16 Shopping Cart — Review Items', d: 'Review quantities and subtotal before placing a demo order.' },
       { id: '17', shortTitle: 'Order Confirmation', tag: 'Shop', tabBar: false, t: '17 Order Confirmation — Demo Checkout', d: 'Confirmation for a local demo order; no payment or delivery request is sent.' },
       { id: '18', shortTitle: 'Welcome', tag: 'Entry', tabBar: false, t: '18 Welcome — Customer Test or Demo Visit', d: 'Choose guest vehicle setup for customer testing or enter the existing prototype as a demo visitor.' },
@@ -5108,7 +5108,7 @@
             </button>
             ${customerTest ? `<div class="card p-3.5 text-[11px] leading-relaxed text-label2">Shop catalog and inventory are not connected in customer test mode.</div>` : `<button onclick="openShop('home')" class="w-full card min-h-[72px] p-3.5 flex items-center gap-3 text-left press border-teal/20 bg-teal-soft/25">
               <span class="w-10 h-10 rounded-xl bg-teal text-white flex items-center justify-center shrink-0">${I('store', 'w-5 h-5')}</span>
-              <span class="flex-1 min-w-0"><span class="block text-[13px] font-bold text-teal">VoltIndia Store</span><span class="block text-[11px] text-label2">8 departments: accessories, spare parts, EV chargers &amp; care</span></span>
+              <span class="flex-1 min-w-0"><span class="block text-[13px] font-bold text-teal">MyFuelEv Store</span><span class="block text-[11px] text-label2">8 departments: accessories, spare parts, EV chargers &amp; care</span></span>
               ${I('chevR', 'w-4 h-4 text-teal')}
             </button>
             <button onclick="openShop('car-care')" class="w-full card min-h-[72px] p-3.5 flex items-center gap-3 text-left press">
@@ -5388,7 +5388,7 @@
               </button>
               <div class="flex items-center gap-1.5 min-w-0">
                 <span class="w-7 h-7 rounded-full bg-teal text-white flex items-center justify-center shrink-0 shadow-xs">${I('bolt', 'w-4 h-4')}</span>
-                <span class="font-display text-[17px] font-extrabold tracking-tight text-label truncate">VoltIndia <span class="text-teal">Store</span></span>
+                <span class="font-display text-[17px] font-extrabold tracking-tight text-label truncate">MyFuelEv <span class="text-teal">Store</span></span>
               </div>
             </div>
             <div class="flex items-center gap-0.5 shrink-0">
@@ -5504,7 +5504,7 @@
             <div class="flex items-center justify-between px-0.5">
               <div>
                 <h2 class="font-display text-[15px] font-extrabold text-label">🔥 Best Sellers</h2>
-                <p class="text-[10.5px] text-label2">Most popular in VoltIndia Store</p>
+                <p class="text-[10.5px] text-label2">Most popular in MyFuelEv Store</p>
               </div>
               <button onclick="state.storeSort='popular'; openStorePlp('all','all','');" class="text-[11.5px] font-bold text-teal flex items-center gap-0.5 shrink-0 press">View All ${I('chevR', 'w-3.5 h-3.5')}</button>
             </div>
@@ -5567,7 +5567,7 @@
             </section>
           ` : ''}
 
-          <p class="px-1 text-[10px] leading-relaxed text-label3 text-center">My Fuel EV • VoltIndia Store Demo • All prices, stock &amp; orders are simulated locally.</p>
+          <p class="px-1 text-[10px] leading-relaxed text-label3 text-center">MyFuelEv Store Demo • All prices, stock &amp; orders are simulated locally.</p>
           ${shopCartCount() ? `<button onclick="go('16')" class="btn w-full min-h-[48px] shadow-lg sticky bottom-4 z-20">${I('shoppingBag', 'w-4 h-4')} View Cart · ${shopCartCount()} ${shopCartCount() === 1 ? 'item' : 'items'} · ${formatShopMoney(shopCartTotal())}</button>` : ''}
         </div>
       `;
@@ -5650,7 +5650,7 @@
             <div class="card p-6 text-center space-y-3">
               <span class="mx-auto w-12 h-12 rounded-2xl bg-teal-soft text-teal flex items-center justify-center">${I('shoppingBag', 'w-5 h-5')}</span>
               <h2 class="text-[15px] font-bold text-label">Your cart is empty</h2>
-              <p class="text-[12px] text-label2">Browse VoltIndia Store departments or your saved Wishlist.</p>
+              <p class="text-[12px] text-label2">Browse MyFuelEv Store departments or your saved Wishlist.</p>
               <div class="flex gap-2 justify-center">
                 <button onclick="go('15')" class="btn min-h-[44px]">Browse Store</button>
                 <button onclick="go('25')" class="btn-outline min-h-[44px] px-4 rounded-2xl font-bold text-[13px]">Wishlist (${state.storeWishlist.length})</button>
@@ -6076,7 +6076,7 @@
             <div class="card p-6 text-center space-y-3">
               <span class="mx-auto w-12 h-12 rounded-2xl bg-teal-soft text-teal flex items-center justify-center">${I('package', 'w-5 h-5')}</span>
               <h2 class="text-[15px] font-bold text-label">No Store Orders Yet</h2>
-              <p class="text-[12px] text-label2">Place a demo order in VoltIndia Store to track it here.</p>
+              <p class="text-[12px] text-label2">Place a demo order in MyFuelEv Store to track it here.</p>
               <button onclick="go('15')" class="btn min-h-[44px]">Browse Store</button>
             </div>
           `}
