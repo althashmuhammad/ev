@@ -1866,6 +1866,32 @@
       box-shadow: inset 0 1px 0 rgba(255,255,255,.72), 0 4px 12px rgba(0,105,108,.08);
     }
     #ios-tab-bar.home-liquid-tabs button span { white-space: nowrap; font-size: 9.5px; }
+    #ios-tab-bar.home-liquid-tabs { overflow: visible; }
+    #ios-tab-bar.home-liquid-tabs button.tab-store-center {
+      width: 58px;
+      height: 58px;
+      margin: -18px auto 0;
+      border-radius: 9999px !important;
+      background: linear-gradient(145deg, var(--teal) 0%, var(--teal-dark) 100%) !important;
+      color: #FFFFFF !important;
+      border: 3px solid var(--surface);
+      box-shadow: 0 8px 20px rgba(0, 92, 104, 0.28);
+      transform: translateY(-2px);
+      padding: 0;
+      gap: 2px;
+      z-index: 2;
+    }
+    #ios-tab-bar.home-liquid-tabs button.tab-store-center[aria-current="page"] {
+      background: linear-gradient(145deg, var(--teal) 0%, var(--teal-dark) 100%) !important;
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--teal) 32%, transparent), 0 10px 24px rgba(0, 92, 104, 0.38);
+      transform: translateY(-4px) scale(1.06);
+    }
+    #ios-tab-bar.home-liquid-tabs button.tab-store-center span {
+      font-size: 10px;
+      font-weight: 700;
+      color: #FFFFFF;
+      line-height: 1;
+    }
     .icon-btn svg { transition: transform var(--motion-icon) var(--motion-ease-out); }
     .icon-btn:active svg { transform: scale(0.9); }
     .seg button, .sw, .sw::before, .sw i, .opt { transition-duration: var(--motion-small); transition-timing-function: var(--motion-ease-out); }
@@ -1907,6 +1933,37 @@
     .field-error { font-size: 11px; color: var(--coral); margin-top: 4px; font-weight: 600; }
     .input-invalid { border-color: var(--coral) !important; }
 
+    /* =====================================================================
+       VOLTINDIA / MYFUELEV STORE UTILITIES
+       ===================================================================== */
+    .store-hscroll {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      padding-bottom: 2px;
+    }
+    .store-hscroll::-webkit-scrollbar { display: none; }
+    .store-hscroll > * { scroll-snap-align: start; flex-shrink: 0; }
+    .store-img-box {
+      background: var(--fill);
+      border: 1px solid var(--line);
+    }
+    .line-clamp-1 {
+      display: -webkit-box;
+      -webkit-line-clamp: 1;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
     /* Respect reduced-motion preference */
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
@@ -1925,7 +1982,7 @@
         <div id="ios-viewport" class="flex-1 overflow-y-auto ios-scroll relative flex flex-col"></div>
 
         <!-- Tab Bar -->
-        <nav id="ios-tab-bar" class="glass !border-x-0 !border-b-0 px-2 pt-1.5 pb-0.5 grid grid-cols-4 items-center z-20 shrink-0"></nav>
+        <nav id="ios-tab-bar" class="glass !border-x-0 !border-b-0 px-2 pt-1.5 pb-0.5 grid grid-cols-5 items-center z-20 shrink-0"></nav>
 
         <!-- Dynamic Island Notification Banner -->
         <div id="ios-banner" class="absolute top-14 left-4 right-4 z-50 bg-slatecard text-white px-4 py-3 rounded-[22px] shadow-2xl flex items-center gap-3 border border-white/10">
@@ -2014,7 +2071,16 @@
       arrowRight: '<path d="M5 12h14M12 5l7 7-7 7"/>',
       eye: '<path d="M2.5 12s3.2-6 9.5-6 9.5 6 9.5 6-3.2 6-9.5 6-9.5-6-9.5-6z"/><circle cx="12" cy="12" r="2.5"/>',
       eyeOff: '<path d="M3 3l18 18M10.6 6.2A10.7 10.7 0 0 1 12 6c6.3 0 9.5 6 9.5 6a15 15 0 0 1-3.1 3.8M6.2 6.8C3.8 8.5 2.5 12 2.5 12s3.2 6 9.5 6c1 0 1.9-.2 2.7-.5"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>',
-      road: '<path d="M4 19L8 5M16 5l4 14M12 8v2M12 14v2"/>'
+      road: '<path d="M4 19L8 5M16 5l4 14M12 8v2M12 14v2"/>',
+      heart: '<path d="M12 20.5s-7-4.5-9-8.7C1.5 8.5 3.6 5 7 5c2 0 3.7 1.1 5 2.8C13.3 6.1 15 5 17 5c3.4 0 5.5 3.5 4 6.8-2 4.2-9 8.7-9 8.7z"/>',
+      heartFill: '<path d="M12 20.5s-7-4.5-9-8.7C1.5 8.5 3.6 5 7 5c2 0 3.7 1.1 5 2.8C13.3 6.1 15 5 17 5c3.4 0 5.5 3.5 4 6.8-2 4.2-9 8.7-9 8.7z" fill="currentColor"/>',
+      filter: '<path d="M4 6h16M7 12h10M10 18h4"/>',
+      tag: '<path d="M20.5 13.5l-7 7a2 2 0 0 1-2.8 0L3 12.8V4a1 1 0 0 1 1-1h8.8l7.7 7.7a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.2" fill="currentColor"/>',
+      package: '<path d="M12 2.5L20 7v10l-8 4.5L4 17V7l8-4.5z"/><path d="M12 11.5L20 7M12 11.5v10M12 11.5L4 7M16 4.7l-8 4.5"/>',
+      wrench: '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.3 2.3-2.4-.6-.6-2.4 2.3-2.3z"/>',
+      cpu: '<rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="0.5"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',
+      shieldCheck: '<path d="M12 3l7 3v5c0 4.5-3 8.2-7 9.5C8 19.2 5 15.5 5 11V6l7-3z"/><path d="M9 12l2 2 4-4"/>',
+      store: '<path d="M4 9l1.5-5h13L20 9"/><path d="M4 9a2.5 2.5 0 0 0 4 2 2.5 2.5 0 0 0 4 0 2.5 2.5 0 0 0 4 0 2.5 2.5 0 0 0 4-2"/><path d="M5 11.5V20h14v-8.5"/><path d="M9.5 20v-5h5v5"/>'
     };
     const I = (n, cls = 'w-5 h-5', sw = 'var(--icon-stroke)') =>
       `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">${ICONS[n]}</svg>`;
@@ -2129,7 +2195,25 @@
       activityTab: 'Recent',
       carIdx: 0,
       cars: [
-        { name: 'Tata Nexon EV', short: 'Nexon EV', trim: 'Empowered+ LR', plate: 'KL 07 CD 1234', connector: 'CCS2', batteryKwh: 40.5, soh: '98%', soc: 24, appSync: 'Tata.ev iRA', isNexon: true }
+        {
+          id: 'veh-nexon-2025',
+          vehicleType: 'EV',
+          manufacturer: 'Tata',
+          modelId: 'tata-nexon-ev',
+          model: 'Nexon EV',
+          variant: 'Empowered+ LR',
+          year: 2025,
+          name: 'Tata Nexon EV',
+          short: 'Nexon EV',
+          trim: 'Empowered+ LR',
+          plate: 'KL 07 CD 1234',
+          connector: 'CCS2',
+          batteryKwh: 40.5,
+          soh: '98%',
+          soc: 24,
+          appSync: 'Tata.ev iRA',
+          isNexon: true
+        }
       ],
       addForm: { name: '', trim: '', plate: '', connector: 'CCS2', batteryKwh: '' },
       addSuccessVehicle: null,
@@ -2178,6 +2262,37 @@
       shopCart: {},
       shopOrderCount: 0,
       lastShopOrder: null,
+      storeSearchQuery: '',
+      storeSelectedDept: 'all',
+      storeSelectedSubcat: 'all',
+      storeFilters: {
+        brand: 'all',
+        maxPrice: 30000,
+        onlyCompatible: false,
+        includeUniversal: true,
+        minRating: 0,
+        inStockOnly: false
+      },
+      storeSort: 'recommended',
+      selectedProductId: 'floor-mats-3d',
+      selectedVariantIdx: 0,
+      selectedGalleryIdx: 0,
+      pdpQty: 1,
+      storeWishlist: ['cabin-air-purifier', 'dashcam-4k-dual'],
+      recentlyViewed: ['floor-mats-3d', 'home-wallbox-7kw', 'car-shampoo'],
+      appliedCoupon: null,
+      couponDraft: '',
+      addresses: [
+        { id: 'addr-1', label: 'Home', name: 'Arjun Menon', phone: '+91 98470 11223', line1: '42B, Girinagar Cross Rd, Kadavanthra', city: 'Kochi', state: 'Kerala', pincode: '682020', isDefault: true },
+        { id: 'addr-2', label: 'Office', name: 'Arjun Menon', phone: '+91 98470 11223', line1: 'Tower 2, Infopark Phase 2, Kakkanad', city: 'Kochi', state: 'Kerala', pincode: '682042', isDefault: false }
+      ],
+      selectedAddressId: 'addr-1',
+      deliveryOption: 'standard',
+      storePayMethod: 'upi',
+      storeOrders: [],
+      selectedOrderId: null,
+      storePromoIdx: 0,
+      garageForm: { vehicleType: 'EV', manufacturer: 'Tata', modelId: 'tata-nexon-ev', variant: 'Empowered+ LR', year: 2025, plate: '' },
       // Unified 3-Page Flow Step Trackers & Payment Mode
       chargeStep: 1,
       fuelStep: 1,
@@ -2265,13 +2380,20 @@
       { id: '12', shortTitle: 'Mobile Fuel & Gas', tag: 'Service', tabBar: false, t: '12 Mobile Fuel & Gas Station — Petrol, Diesel & CNG', d: 'Doorstep mobile fuel bowser delivery for Petrol, Diesel, and Gas/CNG with live tracking.' },
       { id: '13', shortTitle: 'Mobile Carwash', tag: 'Service', tabBar: false, t: '13 Mobile Carwash — Doorstep EV Spa', d: 'Waterless eco-foam wash and pressure detailing safe for EV high-voltage ports.' },
       { id: '14', shortTitle: 'More Services', tag: 'Services', tabBar: false, t: '14 More Services — Roadside & Vehicle Care', d: 'Full-page directory for EV roadside, doorstep, accessory, and cleaning options.' },
-      { id: '15', shortTitle: 'Vehicle Shop', tag: 'Shop', tabBar: false, t: '15 Vehicle Shop — Accessories & Care', d: 'Browse demo car accessories and car-care products, add items to a local cart.' },
+      { id: '15', shortTitle: 'VoltIndia Store', tag: 'Shop', tabBar: true, tabName: 'Store', t: '15 VoltIndia Store — Automotive Marketplace', d: 'Complete automotive eCommerce store for EV, Petrol, Diesel & Hybrid vehicles.' },
       { id: '16', shortTitle: 'Shopping Cart', tag: 'Shop', tabBar: false, t: '16 Shopping Cart — Review Items', d: 'Review quantities and subtotal before placing a demo order.' },
       { id: '17', shortTitle: 'Order Confirmation', tag: 'Shop', tabBar: false, t: '17 Order Confirmation — Demo Checkout', d: 'Confirmation for a local demo order; no payment or delivery request is sent.' },
       { id: '18', shortTitle: 'Welcome', tag: 'Entry', tabBar: false, t: '18 Welcome — Customer Test or Demo Visit', d: 'Choose guest vehicle setup for customer testing or enter the existing prototype as a demo visitor.' },
       { id: '19', shortTitle: 'Test Vehicle', tag: 'Entry', tabBar: false, t: '19 Guest Test Vehicle — Tata Nexon EV', d: 'Confirm the Tata Nexon EV for the local guest test.' },
       { id: '20', shortTitle: 'Test Location', tag: 'Entry', tabBar: false, t: '20 Guest Test Location — Kochi', d: 'Choose the illustrative Kochi test area before entering the customer flow.' },
-      { id: '21', shortTitle: 'Sign In', tag: 'Entry', tabBar: false, t: '21 Sign In — Mock Account Entry', d: 'Prototype sign-in, sign-up, and password reset forms; no credentials are sent or saved.' }
+      { id: '21', shortTitle: 'Sign In', tag: 'Entry', tabBar: false, t: '21 Sign In — Mock Account Entry', d: 'Prototype sign-in, sign-up, and password reset forms; no credentials are sent or saved.' },
+      { id: '22', shortTitle: 'Store Categories', tag: 'Shop', tabBar: false, t: '22 Store Categories — 8 Automotive Departments', d: 'Browse all 8 automotive departments and subcategories.' },
+      { id: '23', shortTitle: 'Product Listing', tag: 'Shop', tabBar: false, t: '23 Product Listing & Search — Fitment Filtered', d: 'Search, filter and sort automotive accessories, parts and chargers.' },
+      { id: '24', shortTitle: 'Product Details', tag: 'Shop', tabBar: false, t: '24 Product Details — Specs & Compatibility', d: 'Detailed automotive specs, vehicle compatibility, gallery and reviews.' },
+      { id: '25', shortTitle: 'Wishlist', tag: 'Shop', tabBar: false, t: '25 Wishlist — Saved Products', d: 'Saved automotive products ready to move to cart.' },
+      { id: '26', shortTitle: 'Checkout', tag: 'Shop', tabBar: false, t: '26 Checkout — Address, GST & Demo Payment', d: 'Select delivery address, review taxes and place a demo order.' },
+      { id: '27', shortTitle: 'My Orders', tag: 'Shop', tabBar: false, t: '27 My Orders — Demo Order History', d: 'View local demo store orders and track simulated status.' },
+      { id: '28', shortTitle: 'Order Tracking', tag: 'Shop', tabBar: false, t: '28 Order Details & Tracking', d: 'Simulated shipment timeline and order breakdown.' }
     ];
     const car = () => state.cars[state.carIdx];
     const hub = () => HUBS[state.hubIdx];
@@ -2343,174 +2465,549 @@
     }
 
     const SCREEN_DEPTH = {
-      '01': 0, '08': 0, '09': 0, '11': 0, '18': 0,
+      '01': 0, '08': 0, '09': 0, '11': 0, '15': 0, '18': 0,
       '02': 1, '04': 1, '06': 1, '07': 1, '10': 1, '12': 1, '13': 1, '14': 1, '19': 1, '20': 1, '21': 1,
-      '03': 2, '05': 2, '15': 2, '16': 3, '17': 4
+      '03': 2, '05': 2, '22': 3, '23': 3, '25': 3, '27': 3, '24': 4, '16': 4, '26': 5, '17': 6, '28': 4
     };
 
+    function storeSvgThumb(bgHex, accentHex, glyphPath, tagText = '') {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none"><rect width="120" height="120" rx="22" fill="${bgHex}"/><circle cx="60" cy="56" r="34" fill="${accentHex}" opacity="0.14"/><g stroke="${accentHex}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" transform="translate(24 20) scale(3)">${glyphPath}</g>${tagText ? `<rect x="22" y="92" width="76" height="18" rx="9" fill="${accentHex}"/><text x="60" y="104" text-anchor="middle" fill="#FFFFFF" font-family="Inter,sans-serif" font-size="9" font-weight="700">${tagText}</text>` : ''}</svg>`;
+      return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+    }
+
+    const VEHICLE_CATALOG = [
+      { modelId: 'tata-nexon-ev', vehicleType: 'EV', manufacturer: 'Tata', model: 'Nexon EV', variants: ['Creative+ MR', 'Fearless+ LR', 'Empowered+ LR'], years: [2023, 2024, 2025, 2026], connector: 'CCS2', batteryKwh: 40.5 },
+      { modelId: 'tata-punch-ev', vehicleType: 'EV', manufacturer: 'Tata', model: 'Punch EV', variants: ['Smart MR', 'Adventure LR', 'Empowered+ LR'], years: [2024, 2025, 2026], connector: 'CCS2', batteryKwh: 35.0 },
+      { modelId: 'mg-zs-ev', vehicleType: 'EV', manufacturer: 'MG', model: 'ZS EV', variants: ['Executive', 'Excite Pro', 'Essence'], years: [2022, 2023, 2024, 2025], connector: 'CCS2', batteryKwh: 50.3 },
+      { modelId: 'mahindra-xuv400', vehicleType: 'EV', manufacturer: 'Mahindra', model: 'XUV400', variants: ['EC Pro', 'EL Pro FC'], years: [2023, 2024, 2025], connector: 'CCS2', batteryKwh: 39.4 },
+      { modelId: 'hyundai-creta-petrol', vehicleType: 'Petrol', manufacturer: 'Hyundai', model: 'Creta', variants: ['EX 1.5 Petrol', 'SX 1.5 Petrol', 'SX(O) 1.5 Turbo'], years: [2021, 2022, 2023, 2024, 2025], connector: 'Petrol', batteryKwh: 0 },
+      { modelId: 'maruti-swift-petrol', vehicleType: 'Petrol', manufacturer: 'Maruti Suzuki', model: 'Swift', variants: ['VXi', 'ZXi', 'ZXi+'], years: [2020, 2021, 2022, 2023, 2024, 2025], connector: 'Petrol', batteryKwh: 0 },
+      { modelId: 'tata-harrier-diesel', vehicleType: 'Diesel', manufacturer: 'Tata', model: 'Harrier', variants: ['Pure+ 2.0D', 'Adventure+ 2.0D', 'Fearless+ 2.0D'], years: [2022, 2023, 2024, 2025], connector: 'Diesel', batteryKwh: 0 },
+      { modelId: 'toyota-hyryder-hybrid', vehicleType: 'Hybrid', manufacturer: 'Toyota', model: 'Urban Cruiser Hyryder', variants: ['S e-Drive Hybrid', 'G e-Drive Hybrid', 'V e-Drive Hybrid'], years: [2022, 2023, 2024, 2025], connector: 'Hybrid', batteryKwh: 0.76 }
+    ];
+
+    const STORE_DEPARTMENTS = [
+      { id: 'car-accessories', name: 'Car Accessories', short: 'Accessories', icon: 'car', desc: '3D mats, seat covers, sunshades & organizers', subcats: ['Interior Accessories', 'Exterior Accessories', 'Seat Covers', 'Floor Mats', 'Organizers', 'Sunshades', 'Phone Holders', 'Steering Covers'] },
+      { id: 'spare-parts', name: 'Spare Parts & Components', short: 'Spare Parts', icon: 'wrench', desc: 'Brakes, filters, wipers, batteries & EV parts', subcats: ['Brake Pads and Discs', 'Air, Oil and Cabin Filters', 'Wipers', 'Batteries', 'Suspension', 'Lighting', 'EV Replacement Parts'] },
+      { id: 'ev-charging', name: 'EV Accessories & Charging', short: 'EV Charging', icon: 'plug', desc: 'Wallboxes, portable chargers, Type 2 & CCS2 cables', subcats: ['Home AC Wallboxes', 'Portable EV Chargers', 'Type 2 Cables', 'CCS2 Cables', 'Adapters', 'Connectors', 'Cable Organizers'] },
+      { id: 'electronics', name: 'Car Electronics & Gadgets', short: 'Electronics', icon: 'cpu', desc: 'Dashcams, TPMS, GPS trackers & wireless CarPlay', subcats: ['Dash Cameras', 'Infotainment', 'Reverse Cameras', 'Parking Sensors', 'GPS Trackers', 'TPMS', 'Car Audio', 'Wireless Chargers'] },
+      { id: 'car-care', name: 'Car Care & Detailing', short: 'Car Care', icon: 'sparkle', desc: 'Shampoos, ceramic sprays, microfibers & cleaners', subcats: ['Car Shampoo', 'Interior Cleaners', 'Exterior Cleaners', 'Microfiber Cloths', 'Ceramic Coating', 'Wax', 'Tyre Polish', 'Glass Cleaners'] },
+      { id: 'exterior-styling', name: 'Exterior Styling & Modification', short: 'Styling', icon: 'shield', desc: 'Door visors, mud flaps, chrome trims & decals', subcats: ['Door Visors', 'Mud Flaps', 'Chrome Accessories', 'Decals', 'Alloy Wheels', 'Spoilers', 'Body Kits'] },
+      { id: 'tools-emergency', name: 'Tools & Emergency Equipment', short: 'Tools & Safety', icon: 'battery12v', desc: 'Tyre inflators, jump starters, puncture & tow kits', subcats: ['Tyre Inflators', 'Jump Starters', 'Puncture Repair Kits', 'Emergency Toolkits', 'Tow Ropes', 'Safety Equipment'] },
+      { id: 'fluids-maintenance', name: 'Fluids & Maintenance', short: 'Fluids', icon: 'drop', desc: 'Engine oil, EV coolant, brake & washer fluids', subcats: ['Engine Oil', 'Coolant', 'Brake Fluid', 'Transmission Fluid', 'Washer Fluid', 'Grease', 'Maintenance Kits'] }
+    ];
+
+    const STORE_COUPONS = [
+      { code: 'VOLT10', label: '10% off Store orders (up to ₹600)', type: 'percent', value: 10, maxDiscount: 600, minSubtotal: 500 },
+      { code: 'EVCARE15', label: '15% off Car Care & EV Essentials', type: 'percent', value: 15, maxDiscount: 450, minSubtotal: 400 },
+      { code: 'FIRST100', label: 'Flat ₹100 off on orders ₹699+', type: 'flat', value: 100, maxDiscount: 100, minSubtotal: 699 }
+    ];
+
+    const STORE_PROMOS = [
+      { id: 'p1', eyebrow: 'MONSOON READY', title: 'EV & Car Care Mega Deals', sub: 'Up to 25% off wipers, ceramic wash & anti-fog glass sprays', cta: 'Shop Car Care', dept: 'car-care', bg: 'linear-gradient(135deg, #005C68 0%, #0A7B8A 100%)' },
+      { id: 'p2', eyebrow: 'HOME & ROAD CHARGING', title: '7.4kW AC Wallboxes & Cables', sub: 'Certified Type 2 & CCS2 charging gear for Indian EVs', cta: 'Explore EV Gear', dept: 'ev-charging', bg: 'linear-gradient(135deg, #182328 0%, #00454F 100%)' },
+      { id: 'p3', eyebrow: 'OEM & AFTERMARKET', title: 'Genuine Filters, Brakes & Fluids', sub: 'Matched to your exact car variant and manufacturing year', cta: 'Browse Parts', dept: 'spare-parts', bg: 'linear-gradient(135deg, #E04F26 0%, #B83A17 100%)' }
+    ];
+
     const SHOP_PRODUCTS = [
-      // === CAR INTERIOR & CABIN ACCESSORIES ===
+      // === 1. CAR ACCESSORIES (10 existing + 1 new) ===
       {
-        id: 'cabin-air-purifier',
-        category: 'accessories',
-        name: 'EV Cabin HEPA Air Purifier & Ionizer',
-        badge: 'HEPA H13 • Fits Cup Holder',
+        id: 'cabin-air-purifier', dept: 'car-accessories', subcat: 'Interior Accessories', brand: 'VoltPure',
+        name: 'EV Cabin HEPA Air Purifier & Ionizer', badge: 'HEPA H13 • Fits Cup Holder',
         description: 'Anodized aluminum body with air quality LED indicator. Filters PM2.5, allergens, odors & VOCs.',
-        price: 1899,
-        image: 'assets/products/cabin-air-purifier.svg',
-        icon: 'sparkle'
+        price: 1899, mrp: 2499, rating: 4.7, reviewsCount: 142, inStock: true, partType: 'Universal',
+        fitmentScope: 'universal', compatibleVehicles: [], warranty: '1 Year Replacement Warranty',
+        specs: { 'Filter Grade': 'True HEPA H13 + Carbon', 'Power': 'USB-C 5V', 'Noise': '< 28 dB', 'Coverage': 'Cabin up to 5 m³' },
+        image: 'assets/products/cabin-air-purifier.svg', gallery: ['assets/products/cabin-air-purifier.svg'], isBestSeller: true, isTrending: true
       },
       {
-        id: 'cordless-vacuum',
-        category: 'accessories',
-        name: 'High-Power Cordless Handheld Car Vacuum',
-        badge: '8500 Pa • USB-C Fast Charge',
+        id: 'cordless-vacuum', dept: 'car-accessories', subcat: 'Organizers', brand: 'AutoVac',
+        name: 'High-Power Cordless Handheld Car Vacuum', badge: '8500 Pa • USB-C Fast Charge',
         description: 'Cyclonic suction with dual crevice brush nozzle & washable stainless steel HEPA filter for cabin cleaning.',
-        price: 1499,
-        image: 'assets/products/cordless-vacuum.svg',
-        icon: 'sparkle'
+        price: 1499, mrp: 2199, rating: 4.5, reviewsCount: 98, inStock: true, partType: 'Universal',
+        fitmentScope: 'universal', compatibleVehicles: [], warranty: '1 Year Warranty',
+        specs: { 'Suction': '8500 Pa', 'Battery': '4000 mAh Li-ion', 'Runtime': '25 mins', 'Charging': 'USB-C' },
+        image: 'assets/products/cordless-vacuum.svg', gallery: ['assets/products/cordless-vacuum.svg'], isBestSeller: true
       },
       {
-        id: 'floor-mats-3d',
-        category: 'accessories',
-        name: 'All-Weather 3D TPE Floor Mats (Nexon EV)',
-        badge: 'Nexon EV Fit • 3D Waterproof',
+        id: 'floor-mats-3d', dept: 'car-accessories', subcat: 'Floor Mats', brand: 'VoltFit OEM',
+        name: 'All-Weather 3D TPE Floor Mats (Nexon EV)', badge: 'Nexon EV Fit • 3D Waterproof',
         description: 'Tailored laser-scanned deep dish floor liners with raised perimeter spill-guard & non-skid retention clips.',
-        price: 2899,
-        image: 'assets/products/floor-mats-3d.svg',
-        icon: 'car'
+        price: 2899, mrp: 3699, rating: 4.8, reviewsCount: 214, inStock: true, partType: 'OEM',
+        fitmentScope: 'vehicle', compatibleVehicles: [{ modelId: 'tata-nexon-ev', variants: '*', yearFrom: 2023, yearTo: 2026 }],
+        warranty: '2 Year Cracking Warranty',
+        specs: { 'Material': 'Odorless 3D TPE', 'Set': 'Front + Rear + Boot Lip', 'Retention': 'OEM Floor Clips' },
+        image: 'assets/products/floor-mats-3d.svg', gallery: ['assets/products/floor-mats-3d.svg'], isBestSeller: true, isTrending: true
       },
       {
-        id: 'magsafe-car-mount',
-        category: 'accessories',
-        name: 'MagSafe 15W Qi Fast Wireless Dash Mount',
-        badge: '15W Qi Fast Charge • MagSafe',
+        id: 'magsafe-car-mount', dept: 'car-accessories', subcat: 'Phone Holders', brand: 'VoltMount',
+        name: 'MagSafe 15W Qi Fast Wireless Dash Mount', badge: '15W Qi Fast Charge • MagSafe',
         description: 'Neodymium magnetic ring with 360° articulated ball joint & silicone-padded cockpit air-vent clamp.',
-        price: 1199,
-        image: 'assets/products/magsafe-car-mount.svg',
-        icon: 'phone'
+        price: 1199, mrp: 1699, rating: 4.6, reviewsCount: 167, inStock: true, partType: 'Universal',
+        fitmentScope: 'universal', compatibleVehicles: [], warranty: '1 Year Warranty',
+        specs: { 'Output': '15W Qi Wireless', 'Mount': 'Air Vent / Dash', 'Rotation': '360° Ball Joint' },
+        image: 'assets/products/magsafe-car-mount.svg', gallery: ['assets/products/magsafe-car-mount.svg'], isTrending: true
       },
       {
-        id: 'memory-foam-neck-pillow',
-        category: 'accessories',
-        name: 'Ergonomic Memory Foam Neck Pillows (Pair)',
-        badge: 'Cabin Comfort • Ergonomic Pair',
+        id: 'memory-foam-neck-pillow', dept: 'car-accessories', subcat: 'Seat Covers', brand: 'DriveEase',
+        name: 'Ergonomic Memory Foam Neck Pillows (Pair)', badge: 'Cabin Comfort • Ergonomic Pair',
         description: 'Slow-rebound high-density orthopedic memory foam with breathable sport mesh & adjustable elastic harness.',
-        price: 1299,
-        image: 'assets/products/memory-foam-neck-pillow.svg',
-        icon: 'shield'
+        price: 1299, mrp: 1799, rating: 4.4, reviewsCount: 73, inStock: true, partType: 'Universal',
+        fitmentScope: 'universal', compatibleVehicles: [], warranty: '6 Months Warranty',
+        specs: { 'Core': '50D Memory Foam', 'Cover': 'Washable Sport Mesh', 'Pack': '2 Pillows' },
+        image: 'assets/products/memory-foam-neck-pillow.svg', gallery: ['assets/products/memory-foam-neck-pillow.svg']
       },
       {
-        id: 'solar-aroma-diffuser',
-        category: 'accessories',
-        name: 'Smart Solar-Powered Alloy Aromatherapy Diffuser',
-        badge: 'Solar Driven • Natural Essential Oils',
+        id: 'solar-aroma-diffuser', dept: 'car-accessories', subcat: 'Interior Accessories', brand: 'AromaDrive',
+        name: 'Smart Solar-Powered Alloy Aromatherapy Diffuser', badge: 'Solar Driven • Natural Oils',
         description: 'Dual-ring levitating gyroscope in aerospace alloy. Activates rotation in sunlight to disperse fresh botanical fragrance.',
-        price: 699,
-        image: 'assets/products/solar-aroma-diffuser.svg',
-        icon: 'sparkle'
+        price: 699, mrp: 999, rating: 4.3, reviewsCount: 59, inStock: true, partType: 'Universal',
+        fitmentScope: 'universal', compatibleVehicles: [], warranty: '6 Months Warranty',
+        specs: { 'Power': 'Solar Panel', 'Material': 'CNC Aluminum Alloy', 'Refill': '2 Essential Oil Pads' },
+        image: 'assets/products/solar-aroma-diffuser.svg', gallery: ['assets/products/solar-aroma-diffuser.svg']
       },
       {
-        id: 'ev-cable-case',
-        category: 'accessories',
-        name: 'Padded EV Cable & Adapter Organizer Case',
-        badge: 'CCS2 & Type 2 • Shockproof Oxford',
-        description: 'Heavy-duty circular carry bag with shock-absorbing foam lining, water-repellent shell & elastic cable loops.',
-        price: 849,
-        image: 'assets/products/ev-cable-case.svg',
-        icon: 'plug'
-      },
-      {
-        id: 'trunk-organizer',
-        category: 'accessories',
-        name: 'Collapsible Multi-Pocket Trunk & Boot Caddy',
-        badge: '60L Capacity • Thermal Insulated',
+        id: 'trunk-organizer', dept: 'car-accessories', subcat: 'Organizers', brand: 'VoltGear',
+        name: 'Collapsible Multi-Pocket Trunk & Boot Caddy', badge: '60L Capacity • Thermal Zone',
         description: 'Heavy-duty 1680D Oxford fabric with 3 compartments, leak-proof cooler zone, side mesh pockets & alloy handles.',
-        price: 1399,
-        image: 'assets/products/trunk-organizer.svg',
-        icon: 'car'
+        price: 1399, mrp: 1999, rating: 4.6, reviewsCount: 88, inStock: true, partType: 'Universal',
+        fitmentScope: 'universal', compatibleVehicles: [], warranty: '1 Year Warranty',
+        specs: { 'Capacity': '60 Litres', 'Fabric': '1680D Waterproof Oxford', 'Base': 'Anti-slip Velcro' },
+        image: 'assets/products/trunk-organizer.svg', gallery: ['assets/products/trunk-organizer.svg']
       },
       {
-        id: 'windshield-sunshade',
-        category: 'accessories',
-        name: 'Titanium Foldable Windshield UV Sunshade',
-        badge: '99% UV Block • Umbrella Fold',
+        id: 'windshield-sunshade', dept: 'car-accessories', subcat: 'Sunshades', brand: 'CoolCabin',
+        name: 'Titanium Foldable Windshield UV Sunshade', badge: '99% UV Block • Umbrella Fold',
         description: 'Reflective titanium silver thermal shield with umbrella-style opening. Lowers cabin temperature by up to 15°C.',
-        price: 749,
-        image: 'assets/products/windshield-sunshade.svg',
-        icon: 'sun'
+        price: 749, mrp: 1199, rating: 4.5, reviewsCount: 112, inStock: true, partType: 'Universal',
+        fitmentScope: 'universal', compatibleVehicles: [], warranty: '6 Months Warranty',
+        specs: { 'UV Rejection': '99% UPF 50+', 'Fold': 'Compact Umbrella Pouch', 'Size': '140 × 78 cm' },
+        image: 'assets/products/windshield-sunshade.svg', gallery: ['assets/products/windshield-sunshade.svg']
       },
       {
-        id: 'screen-protector',
-        category: 'accessories',
-        name: '10.25" Infotainment 9H Tempered Glass Guard',
-        badge: '9H Hardness • Oleophobic Coating',
-        description: 'Ultra-clear 2.5D curved-edge tempered glass for Tata Nexon EV touchscreen. Anti-fingerprint and scratch-resistant.',
-        price: 499,
-        image: 'assets/products/screen-protector.svg',
-        icon: 'phone'
+        id: 'screen-protector', dept: 'car-accessories', subcat: 'Interior Accessories', brand: 'VoltShield',
+        name: '10.25" Infotainment 9H Tempered Glass Guard', badge: '9H Hardness • Oleophobic',
+        description: 'Ultra-clear 2.5D curved-edge tempered glass for Tata Nexon EV & Punch EV touchscreen.',
+        price: 499, mrp: 799, rating: 4.7, reviewsCount: 131, inStock: true, partType: 'OEM',
+        fitmentScope: 'vehicle', compatibleVehicles: [
+          { modelId: 'tata-nexon-ev', variants: '*', yearFrom: 2023, yearTo: 2026 },
+          { modelId: 'tata-punch-ev', variants: ['Adventure LR', 'Empowered+ LR'], yearFrom: 2024, yearTo: 2026 }
+        ],
+        warranty: 'Free Replacement on Transit Damage',
+        specs: { 'Hardness': '9H Tempered', 'Thickness': '0.33 mm', 'Finish': 'Anti-Glare Matte' },
+        image: 'assets/products/screen-protector.svg', gallery: ['assets/products/screen-protector.svg']
+      },
+      {
+        id: 'steering-cover-leather', dept: 'car-accessories', subcat: 'Steering Covers', brand: 'GripPro',
+        name: 'Perforated Microfiber Leather Steering Wheel Cover', badge: '38 cm Universal • Breathable',
+        description: 'Sweat-absorbent ergonomic grip with teal contrast stitching and anti-slip inner rubber ring.',
+        price: 649, mrp: 999, rating: 4.4, reviewsCount: 64, inStock: true, partType: 'Universal',
+        fitmentScope: 'universal', compatibleVehicles: [], warranty: '6 Months Warranty',
+        specs: { 'Diameter': '37–38 cm (Standard)', 'Material': 'Microfiber PU Leather', 'Install': 'Slip-On' },
+        image: storeSvgThumb('#E3F3F1', '#005C68', '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v6M4.5 15l5-2M19.5 15l-5-2"/>', 'GRIP'),
+        gallery: [storeSvgThumb('#E3F3F1', '#005C68', '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/>', 'GRIP')]
       },
 
-      // === CAR CARE & INTERIOR DETAILING ===
+      // === 2. SPARE PARTS & COMPONENTS ===
       {
-        id: 'interior-detailer-spray',
-        category: 'cleaning',
-        name: 'Interior Dashboard & Leather Matte UV Detailer (500ml)',
-        badge: 'UV50+ Shield • Non-Greasy Satin Finish',
+        id: 'bosch-brake-pads-nexon', dept: 'spare-parts', subcat: 'Brake Pads and Discs', brand: 'Bosch',
+        name: 'Bosch Ceramic Front Brake Pad Set', badge: 'Low Dust • OEM Spec',
+        description: 'Quiet ceramic-formulated front brake pads engineered for regenerative braking EVs and compact SUVs.',
+        price: 2299, mrp: 2950, rating: 4.8, reviewsCount: 67, inStock: true, partType: 'OEM',
+        fitmentScope: 'vehicle', compatibleVehicles: [
+          { modelId: 'tata-nexon-ev', variants: '*', yearFrom: 2023, yearTo: 2026 },
+          { modelId: 'tata-harrier-diesel', variants: ['Pure+ 2.0D', 'Adventure+ 2.0D'], yearFrom: 2022, yearTo: 2025 }
+        ],
+        warranty: '12 Months / 20,000 km Warranty',
+        sparePartSpecs: { oemPartNo: 'F002-H23-891', position: 'Front Axle (Set of 4)', replacementInterval: '35,000 – 45,000 km' },
+        specs: { 'OEM Part No': 'F002-H23-891', 'Material': 'Low-Metallic Ceramic', 'Axle': 'Front Set (4 Pads)' },
+        image: storeSvgThumb('#EEF2F1', '#182328', '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M18 6l-3 3"/>', 'OEM PAD'),
+        gallery: [storeSvgThumb('#EEF2F1', '#182328', '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/>', 'OEM PAD')],
+        isBestSeller: true
+      },
+      {
+        id: 'cabin-hepa-filter-tata', dept: 'spare-parts', subcat: 'Air, Oil and Cabin Filters', brand: 'Mann-Filter',
+        name: 'Activated Carbon Cabin AC Air Filter', badge: 'PM2.5 Carbon • OEM Fit',
+        description: 'Dual-layer activated charcoal cabin filter blocking dust, pollen, exhaust fumes, and urban smog.',
+        price: 599, mrp: 850, rating: 4.7, reviewsCount: 118, inStock: true, partType: 'OEM',
+        fitmentScope: 'vehicle', compatibleVehicles: [
+          { modelId: 'tata-nexon-ev', variants: '*', yearFrom: 2023, yearTo: 2026 },
+          { modelId: 'tata-punch-ev', variants: '*', yearFrom: 2024, yearTo: 2026 }
+        ],
+        warranty: '6 Months Manufacturing Warranty',
+        sparePartSpecs: { oemPartNo: 'CUK-21008', position: 'Glovebox Blower Housing', replacementInterval: '10,000 km / 1 Year' },
+        specs: { 'OEM Part No': 'CUK-21008', 'Media': 'Activated Carbon Fleece', 'Dimensions': '215 × 198 × 28 mm' },
+        image: storeSvgThumb('#E3F3F1', '#005C68', '<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 5v14M12 5v14M16 5v14"/>', 'FILTER'),
+        gallery: [storeSvgThumb('#E3F3F1', '#005C68', '<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 5v14M12 5v14M16 5v14"/>', 'FILTER')]
+      },
+      {
+        id: 'frameless-wiper-blades', dept: 'spare-parts', subcat: 'Wipers', brand: 'Bosch ClearAdvantage',
+        name: 'Aero Frameless Wiper Blade Pair (24" + 16")', badge: 'Monsoon Clear • Quiet',
+        description: 'Graphite-coated natural rubber edge delivers streak-free wiping at highway speeds.',
+        price: 799, mrp: 1150, rating: 4.6, reviewsCount: 154, inStock: true, partType: 'Aftermarket',
+        fitmentScope: 'vehicle', compatibleVehicles: [
+          { modelId: 'tata-nexon-ev', variants: '*', yearFrom: 2023, yearTo: 2026 },
+          { modelId: 'hyundai-creta-petrol', variants: '*', yearFrom: 2021, yearTo: 2025 },
+          { modelId: 'maruti-swift-petrol', variants: '*', yearFrom: 2020, yearTo: 2025 }
+        ],
+        warranty: '6 Months Warranty',
+        sparePartSpecs: { oemPartNo: 'BCA-2416-U', position: 'Front Windshield Pair', replacementInterval: '12 Months' },
+        specs: { 'Sizes': '24" Driver + 16" Passenger', 'Mount': 'U-Hook / Multi-Clip', 'Blade': 'Graphite Rubber' },
+        image: storeSvgThumb('#EEF2F1', '#005C68', '<path d="M4 18a10 10 0 0 1 16 0"/><path d="M12 18l5-11"/>', 'WIPERS'),
+        gallery: [storeSvgThumb('#EEF2F1', '#005C68', '<path d="M4 18a10 10 0 0 1 16 0"/><path d="M12 18l5-11"/>', 'WIPERS')],
+        isTrending: true
+      },
+      {
+        id: 'amaron-12v-aux-battery', dept: 'spare-parts', subcat: 'Batteries', brand: 'Amaron',
+        name: 'Amaron Flo 12V 35Ah Auxiliary Battery', badge: 'Zero Maintenance • 48M Warranty',
+        description: 'High-cranking 12V auxiliary battery suitable for EVs (Nexon EV, ZS EV) and compact petrol hatchbacks.',
+        price: 4199, mrp: 4999, rating: 4.8, reviewsCount: 92, inStock: true, partType: 'OEM',
+        fitmentScope: 'vehicle', compatibleVehicles: [
+          { modelId: 'tata-nexon-ev', variants: '*', yearFrom: 2023, yearTo: 2026 },
+          { modelId: 'mg-zs-ev', variants: '*', yearFrom: 2022, yearTo: 2025 },
+          { modelId: 'maruti-swift-petrol', variants: '*', yearFrom: 2020, yearTo: 2025 }
+        ],
+        warranty: '48 Months (24M Free + 24M Pro-Rata)',
+        sparePartSpecs: { oemPartNo: 'AAM-FL-00042B20L', position: 'Front Bay 12V Tray', replacementInterval: '3–4 Years' },
+        specs: { 'Capacity': '12V 35Ah', 'Polarity': 'Left (+)', 'Type': 'Sealed Calcium-Grid' },
+        image: storeSvgThumb('#E3F3F1', '#005C68', '<rect x="4" y="7" width="16" height="12" rx="2"/><path d="M8 7V5M16 7V5M7 13h4M9 11v4M14 13h3"/>', '12V 35Ah'),
+        gallery: [storeSvgThumb('#E3F3F1', '#005C68', '<rect x="4" y="7" width="16" height="12" rx="2"/><path d="M8 7V5M16 7V5"/>', '12V 35Ah')]
+      },
+      {
+        id: 'led-headlight-h7', dept: 'spare-parts', subcat: 'Lighting', brand: 'Philips Ultinon',
+        name: 'Ultinon Pro 6000K H7 LED Headlight Bulbs (Pair)', badge: '+200% Brightness • Canbus Safe',
+        description: 'Crisp 6000K daylight beam with integrated copper heat-pipe cooling for projector & reflector headlamps.',
+        price: 3499, mrp: 4499, rating: 4.7, reviewsCount: 79, inStock: true, partType: 'Aftermarket',
+        fitmentScope: 'vehicle', compatibleVehicles: [
+          { modelId: 'hyundai-creta-petrol', variants: ['EX 1.5 Petrol', 'SX 1.5 Petrol'], yearFrom: 2021, yearTo: 2024 },
+          { modelId: 'toyota-hyryder-hybrid', variants: '*', yearFrom: 2022, yearTo: 2025 }
+        ],
+        warranty: '2 Year Replacement Warranty',
+        sparePartSpecs: { oemPartNo: 'PH-11972U60', position: 'Low / High Beam H7', replacementInterval: 'Up to 3,000 hrs' },
+        specs: { 'Socket': 'H7 12V 24W', 'Color Temp': '6000K Cool White', 'Cooling': 'Active Copper Fan' },
+        image: storeSvgThumb('#EEF2F1', '#E04F26', '<circle cx="12" cy="12" r="5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2"/>', '6000K LED'),
+        gallery: [storeSvgThumb('#EEF2F1', '#E04F26', '<circle cx="12" cy="12" r="5"/>', '6000K LED')]
+      },
+
+      // === 3. EV ACCESSORIES & CHARGING ===
+      {
+        id: 'ev-cable-case', dept: 'ev-charging', subcat: 'Cable Organizers', brand: 'VoltGear',
+        name: 'Padded EV Cable & Adapter Organizer Case', badge: 'CCS2 & Type 2 • Shockproof',
+        description: 'Heavy-duty circular carry bag with shock-absorbing foam lining, water-repellent shell & elastic cable loops.',
+        price: 849, mrp: 1299, rating: 4.7, reviewsCount: 126, inStock: true, partType: 'Universal',
+        fitmentScope: 'universal', compatibleVehicles: [], warranty: '1 Year Warranty',
+        specs: { 'Fits': 'Up to 7m Type 2 / Portable Charger', 'Shell': 'Waterproof 1680D EVA', 'Diameter': '38 cm' },
+        image: 'assets/products/ev-cable-case.svg', gallery: ['assets/products/ev-cable-case.svg'], isBestSeller: true
+      },
+      {
+        id: 'home-wallbox-7kw', dept: 'ev-charging', subcat: 'Home AC Wallboxes', brand: 'VoltCharge Pro',
+        name: '7.4kW Smart Home AC Wallbox Charger (Type 2)', badge: '7.4kW 32A • RFID + App Control',
+        description: 'IP65 weatherproof wall-mounted AC charger with Type 2 tethered 5m cable, RFID lock, and surge protection.',
+        price: 24999, mrp: 31999, rating: 4.9, reviewsCount: 84, inStock: true, partType: 'Universal',
+        fitmentScope: 'vehicle', compatibleVehicles: [
+          { modelId: 'tata-nexon-ev', variants: '*', yearFrom: 2023, yearTo: 2026 },
+          { modelId: 'tata-punch-ev', variants: '*', yearFrom: 2024, yearTo: 2026 },
+          { modelId: 'mg-zs-ev', variants: '*', yearFrom: 2022, yearTo: 2025 },
+          { modelId: 'mahindra-xuv400', variants: '*', yearFrom: 2023, yearTo: 2025 }
+        ],
+        variants: [{ id: '5m', label: '5m Cable', priceDelta: 0 }, { id: '7m', label: '7m Cable', priceDelta: 1500 }],
+        warranty: '3 Year On-Site Warranty',
+        chargerSpecs: { connector: 'Type 2 (IEC 62196)', power: '7.4 kW Single Phase', voltageCurrent: '230V AC / 32A', cableLength: '5m Tethered', installation: 'Requires 32A MCB + Earthing (< 2Ω)' },
+        specs: { 'Connector': 'Type 2', 'Power': '7.4 kW (32A)', 'Protection': 'IP65 + Type B RCD', 'Cable': '5m / 7m' },
+        image: storeSvgThumb('#E3F3F1', '#005C68', '<rect x="5" y="3" width="14" height="18" rx="3"/><path d="M13 8l-3 4h3l-1 4"/>', '7.4 kW'),
+        gallery: [storeSvgThumb('#E3F3F1', '#005C68', '<rect x="5" y="3" width="14" height="18" rx="3"/><path d="M13 8l-3 4h3l-1 4"/>', '7.4 kW')],
+        isBestSeller: true, isTrending: true
+      },
+      {
+        id: 'portable-ev-charger-3kw', dept: 'ev-charging', subcat: 'Portable EV Chargers', brand: 'VoltCharge Go',
+        name: '3.3kW Portable EV Charger (16A Indian 3-Pin)', badge: 'IP66 • Adjustable 8A–16A',
+        description: 'Travel-ready portable Type 2 charger with OLED current/kWh display and earth-fault protection.',
+        price: 11499, mrp: 14999, rating: 4.8, reviewsCount: 109, inStock: true, partType: 'Universal',
+        fitmentScope: 'vehicle', compatibleVehicles: [
+          { modelId: 'tata-nexon-ev', variants: '*', yearFrom: 2023, yearTo: 2026 },
+          { modelId: 'tata-punch-ev', variants: '*', yearFrom: 2024, yearTo: 2026 },
+          { modelId: 'mg-zs-ev', variants: '*', yearFrom: 2022, yearTo: 2025 },
+          { modelId: 'mahindra-xuv400', variants: '*', yearFrom: 2023, yearTo: 2025 }
+        ],
+        warranty: '2 Year Replacement Warranty',
+        chargerSpecs: { connector: 'Type 2 Gun to 16A 3-Pin Plug', power: '3.3 kW', voltageCurrent: '230V AC / 16A Max', cableLength: '5m', installation: 'Plug & Play (16A Power Socket)' },
+        specs: { 'Connector': 'Type 2 + 16A Plug', 'Power': '3.3 kW', 'Display': 'Live Voltage/Temp OLED', 'Rating': 'IP66' },
+        image: storeSvgThumb('#E3F3F1', '#005C68', '<path d="M12 3v6M8 6v3M16 6v3"/><rect x="7" y="9" width="10" height="7" rx="2"/><path d="M12 16v5"/>', '3.3 kW'),
+        gallery: [storeSvgThumb('#E3F3F1', '#005C68', '<path d="M12 3v6M8 6v3M16 6v3"/><rect x="7" y="9" width="10" height="7" rx="2"/>', '3.3 kW')]
+      },
+      {
+        id: 'type2-charging-cable-5m', dept: 'ev-charging', subcat: 'Type 2 Cables', brand: 'VoltLink',
+        name: '22kW Type 2 to Type 2 Public AC Charging Cable (5m)', badge: '3-Phase 32A • TPU Jacket',
+        description: 'Heavy-duty TPU coiled/straight public AC charger cable compatible with all Type 2 EVs across India.',
+        price: 7999, mrp: 9999, rating: 4.7, reviewsCount: 61, inStock: true, partType: 'Universal',
+        fitmentScope: 'vehicle', compatibleVehicles: [
+          { modelId: 'tata-nexon-ev', variants: '*', yearFrom: 2023, yearTo: 2026 },
+          { modelId: 'mg-zs-ev', variants: '*', yearFrom: 2022, yearTo: 2025 },
+          { modelId: 'mahindra-xuv400', variants: '*', yearFrom: 2023, yearTo: 2025 }
+        ],
+        warranty: '2 Year Warranty',
+        chargerSpecs: { connector: 'Type 2 Male ↔ Type 2 Female', power: 'Up to 22 kW', voltageCurrent: '415V 3-Phase / 32A', cableLength: '5m', installation: 'None (Public AC Stations)' },
+        specs: { 'Rating': '22 kW 3-Phase', 'Length': '5 Metres', 'Ingress': 'IP55 Mated' },
+        image: storeSvgThumb('#EEF2F1', '#005C68', '<circle cx="8" cy="12" r="4"/><circle cx="16" cy="12" r="4"/><path d="M12 12h0"/>', 'TYPE 2'),
+        gallery: [storeSvgThumb('#EEF2F1', '#005C68', '<circle cx="8" cy="12" r="4"/><circle cx="16" cy="12" r="4"/>', 'TYPE 2')]
+      },
+      {
+        id: 'ccs2-port-rain-cover', dept: 'ev-charging', subcat: 'EV Maintenance', brand: 'VoltShield',
+        name: 'Magnetic Waterproof CCS2 Charging Port Cover', badge: 'Monsoon Safe • Magnetic Seal',
+        description: 'Oxford waterproof hood that seals around your EV charging flap during heavy Kerala/monsoon rain.',
+        price: 599, mrp: 899, rating: 4.6, reviewsCount: 95, inStock: true, partType: 'Universal',
+        fitmentScope: 'universal', compatibleVehicles: [], warranty: '6 Months Warranty',
+        specs: { 'Attachment': 'Flexible Magnetic Strip', 'Material': 'UV-Coated Oxford Cloth' },
+        image: storeSvgThumb('#E3F3F1', '#005C68', '<path d="M12 3l7 3v5c0 4.5-3 8.2-7 9.5C8 19.2 5 15.5 5 11V6l7-3z"/>', 'RAIN SEAL'),
+        gallery: [storeSvgThumb('#E3F3F1', '#005C68', '<path d="M12 3l7 3v5c0 4.5-3 8.2-7 9.5C8 19.2 5 15.5 5 11V6l7-3z"/>', 'RAIN SEAL')]
+      },
+
+      // === 4. CAR ELECTRONICS & GADGETS ===
+      {
+        id: 'dashcam-4k-dual', dept: 'electronics', subcat: 'Dash Cameras', brand: '70mai',
+        name: '4K Dual-Channel Dashcam (Front + Rear + GPS)', badge: 'Sony IMX678 • Night Vision',
+        description: 'Ultra-HD 4K front + 1080p rear dashcam with supercapacitor (heat safe for India), GPS logger & ADAS.',
+        price: 8999, mrp: 11999, rating: 4.9, reviewsCount: 312, inStock: true, partType: 'Universal',
+        fitmentScope: 'universal', compatibleVehicles: [], warranty: '1 Year Warranty',
+        specs: { 'Resolution': '4K + 1080p', 'Battery': 'Supercapacitor', 'Storage': 'Up to 256GB microSD' },
+        image: storeSvgThumb('#EEF2F1', '#182328', '<rect x="4" y="7" width="16" height="10" rx="2"/><circle cx="12" cy="12" r="3"/>', '4K CAM'),
+        gallery: [storeSvgThumb('#EEF2F1', '#182328', '<rect x="4" y="7" width="16" height="10" rx="2"/><circle cx="12" cy="12" r="3"/>', '4K CAM')],
+        isBestSeller: true, isTrending: true
+      },
+      {
+        id: 'wireless-carplay-dongle', dept: 'electronics', subcat: 'Infotainment', brand: 'Carlinkit',
+        name: '2-in-1 Wireless CarPlay & Android Auto Adapter', badge: '5GHz Wi-Fi • Plug & Play',
+        description: 'Converts wired factory CarPlay/Android Auto head units into instant wireless auto-connect.',
+        price: 3999, mrp: 5499, rating: 4.6, reviewsCount: 178, inStock: true, partType: 'Universal',
+        fitmentScope: 'universal', compatibleVehicles: [], warranty: '1 Year Warranty',
+        specs: { 'Connection': '5GHz Wi-Fi + BT 5.2', 'Ports': 'USB-A & USB-C Cable Included', 'Boot Time': '~8 sec' },
+        image: storeSvgThumb('#E3F3F1', '#005C68', '<rect x="6" y="4" width="12" height="16" rx="3"/><path d="M9 12h6M12 9v6"/>', 'WIRELESS'),
+        gallery: [storeSvgThumb('#E3F3F1', '#005C68', '<rect x="6" y="4" width="12" height="16" rx="3"/>', 'WIRELESS')]
+      },
+      {
+        id: 'solar-tpms-kit', dept: 'electronics', subcat: 'TPMS', brand: 'SensAiry',
+        name: 'Solar Wireless Tyre Pressure Monitoring System', badge: '4 External Sensors • PSI/Temp',
+        description: 'Real-time tyre pressure & temperature LCD dash monitor with high/low leak alarms.',
+        price: 2499, mrp: 3299, rating: 4.5, reviewsCount: 89, inStock: true, partType: 'Universal',
+        fitmentScope: 'universal', compatibleVehicles: [], warranty: '1 Year Warranty',
+        specs: { 'Sensors': '4 Waterproof External', 'Charging': 'Solar + USB', 'Range': '0–87 PSI' },
+        image: storeSvgThumb('#EEF2F1', '#005C68', '<circle cx="12" cy="12" r="8"/><path d="M12 12l4-3"/>', 'TPMS'),
+        gallery: [storeSvgThumb('#EEF2F1', '#005C68', '<circle cx="12" cy="12" r="8"/><path d="M12 12l4-3"/>', 'TPMS')]
+      },
+      {
+        id: 'obd-gps-tracker', dept: 'electronics', subcat: 'GPS Trackers', brand: 'TrackVolt',
+        name: 'OBD-II Live GPS Tracker & Geo-Fence Alert', badge: 'Live Map • Anti-Theft',
+        description: 'Plug-and-play OBD-II GPS tracker with trip history, overspeeding alerts, and tow detection.',
+        price: 2799, mrp: 3799, rating: 4.4, reviewsCount: 54, inStock: true, partType: 'Universal',
+        fitmentScope: 'universal', compatibleVehicles: [], warranty: '1 Year Warranty',
+        specs: { 'Interface': '16-Pin OBD-II', 'Network': '4G LTE + GPS', 'SIM': '1-Year Data Included' },
+        image: storeSvgThumb('#EEF2F1', '#E04F26', '<path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2"/>', 'GPS 4G'),
+        gallery: [storeSvgThumb('#EEF2F1', '#E04F26', '<path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"/>', 'GPS 4G')]
+      },
+
+      // === 5. CAR CARE & DETAILING (6 existing + 2 new) ===
+      {
+        id: 'interior-detailer-spray', dept: 'car-care', subcat: 'Interior Cleaners', brand: 'VoltSpa',
+        name: 'Interior Dashboard & Leather Matte UV Detailer (500ml)', badge: 'UV50+ Shield • Satin Finish',
         description: 'Anti-static cleaner and UV protectant for dashboard, touchscreens, door cards and faux leather trims.',
-        price: 479,
-        image: 'assets/products/interior-detailer-spray.svg',
-        icon: 'sparkle'
+        price: 479, mrp: 649, rating: 4.7, reviewsCount: 184, inStock: true, partType: 'Universal',
+        fitmentScope: 'universal', compatibleVehicles: [], warranty: 'N/A (Consumable)',
+        specs: { 'Volume': '500 ml', 'Finish': 'Non-Greasy Matte', 'Safe For': 'Leather, Vinyl, Plastics' },
+        image: 'assets/products/interior-detailer-spray.svg', gallery: ['assets/products/interior-detailer-spray.svg'], isBestSeller: true
       },
       {
-        id: 'microfiber-cloths',
-        category: 'cleaning',
-        name: 'Plush 800 GSM Dual-Pile Detailing Towels (Pack of 4)',
-        badge: '800 GSM • Scratch-Free Edgeless',
-        description: 'Ultra-thick dual-sided microfiber cloths. Perfect for scratchless interior dusting, glass clarity & streak-free wipe-down.',
-        price: 399,
-        image: 'assets/products/microfiber-cloths.svg',
-        icon: 'sparkle'
+        id: 'microfiber-cloths', dept: 'car-care', subcat: 'Microfiber Cloths', brand: 'VoltSpa',
+        name: 'Plush 800 GSM Dual-Pile Detailing Towels (Pack of 4)', badge: '800 GSM • Scratch-Free',
+        description: 'Ultra-thick dual-sided microfiber cloths. Perfect for scratchless interior dusting, glass clarity & wipe-down.',
+        price: 399, mrp: 599, rating: 4.8, reviewsCount: 245, inStock: true, partType: 'Universal',
+        fitmentScope: 'universal', compatibleVehicles: [], warranty: 'N/A',
+        specs: { 'Density': '800 GSM', 'Size': '40 × 40 cm', 'Pack': '4 Towels' },
+        image: 'assets/products/microfiber-cloths.svg', gallery: ['assets/products/microfiber-cloths.svg'], isBestSeller: true
       },
       {
-        id: 'detailing-brushes',
-        category: 'cleaning',
-        name: 'Interior Vent & Crevice Detailing Brush Set (5 Sizes)',
-        badge: 'Ultra-Soft • 5 Crevice Sizes',
-        description: 'Scratch-safe synthetic boars-hair bristles designed to reach AC louvers, gear console seams, and steering buttons.',
-        price: 349,
-        image: 'assets/products/detailing-brushes.svg',
-        icon: 'sparkle'
+        id: 'detailing-brushes', dept: 'car-care', subcat: 'Interior Cleaners', brand: 'VoltSpa',
+        name: 'Interior Vent & Crevice Detailing Brush Set (5 Sizes)', badge: 'Ultra-Soft • 5 Sizes',
+        description: 'Scratch-safe synthetic boars-hair bristles designed to reach AC louvers, gear console seams, and buttons.',
+        price: 349, mrp: 499, rating: 4.6, reviewsCount: 103, inStock: true, partType: 'Universal',
+        fitmentScope: 'universal', compatibleVehicles: [], warranty: 'N/A',
+        specs: { 'Set': '5 Ergonomic Brushes', 'Bristles': 'Scratch-Free Synthetic' },
+        image: 'assets/products/detailing-brushes.svg', gallery: ['assets/products/detailing-brushes.svg']
       },
       {
-        id: 'glass-cleaner-spray',
-        category: 'cleaning',
-        name: 'Anti-Fog Windshield & Glass Cleaner (400ml)',
-        badge: 'Anti-Mist • Streak-Free Optical Clarity',
+        id: 'glass-cleaner-spray', dept: 'car-care', subcat: 'Glass Cleaners', brand: 'VoltSpa',
+        name: 'Anti-Fog Windshield & Glass Cleaner (400ml)', badge: 'Anti-Mist • Streak-Free',
         description: 'Ammonia-free spray that prevents interior fogging and misting while cutting through haze, fingerprints & dust.',
-        price: 389,
-        image: 'assets/products/glass-cleaner-spray.svg',
-        icon: 'drop'
+        price: 389, mrp: 525, rating: 4.6, reviewsCount: 91, inStock: true, partType: 'Universal',
+        fitmentScope: 'universal', compatibleVehicles: [], warranty: 'N/A',
+        specs: { 'Volume': '400 ml', 'Formula': 'Ammonia-Free Tint Safe' },
+        image: 'assets/products/glass-cleaner-spray.svg', gallery: ['assets/products/glass-cleaner-spray.svg']
       },
       {
-        id: 'ac-vent-cleaner',
-        category: 'cleaning',
-        name: 'AC Evaporator Vent Sanitizer & Deep Foam Can',
-        badge: 'Deep Foam • Bacteria & Odor Zero',
-        description: 'Long probe hose reaches deep inside ventilation ducts. Disinfects evaporator coils and leaves crisp eucalyptus aroma.',
-        price: 429,
-        image: 'assets/products/ac-vent-cleaner.svg',
-        icon: 'sparkle'
+        id: 'ac-vent-cleaner', dept: 'car-care', subcat: 'Interior Cleaners', brand: 'VoltSpa',
+        name: 'AC Evaporator Vent Sanitizer & Deep Foam Can', badge: 'Deep Foam • Odor Zero',
+        description: 'Long probe hose reaches deep inside ventilation ducts. Disinfects evaporator coils and leaves eucalyptus aroma.',
+        price: 429, mrp: 599, rating: 4.5, reviewsCount: 77, inStock: true, partType: 'Universal',
+        fitmentScope: 'universal', compatibleVehicles: [], warranty: 'N/A',
+        specs: { 'Volume': '300 ml Aerosol + Hose', 'Scent': 'Fresh Eucalyptus' },
+        image: 'assets/products/ac-vent-cleaner.svg', gallery: ['assets/products/ac-vent-cleaner.svg']
       },
       {
-        id: 'car-shampoo',
-        category: 'cleaning',
-        name: 'pH-Neutral Foam Wash & Ceramic Booster Shampoo (1L)',
-        badge: 'Ceramic Safe • High Lubricity Foam',
+        id: 'car-shampoo', dept: 'car-care', subcat: 'Car Shampoo', brand: 'VoltSpa',
+        name: 'pH-Neutral Foam Wash & Ceramic Booster Shampoo (1L)', badge: 'Ceramic Safe • High Foam',
         description: 'High-foaming concentrate safe for ceramic coating and paint protection films. Leaves a hydrophobic gloss finish.',
-        price: 499,
-        image: 'assets/products/car-shampoo.svg',
-        icon: 'drop'
+        price: 499, mrp: 699, rating: 4.8, reviewsCount: 196, inStock: true, partType: 'Universal',
+        fitmentScope: 'universal', compatibleVehicles: [], warranty: 'N/A',
+        specs: { 'Volume': '1 Litre', 'Dilution': '1:50 Foam Cannon / Bucket', 'pH': '7.0 Neutral' },
+        image: 'assets/products/car-shampoo.svg', gallery: ['assets/products/car-shampoo.svg'], isTrending: true
+      },
+      {
+        id: 'ceramic-quick-coat', dept: 'car-care', subcat: 'Ceramic Coating', brand: 'TurtleWax Hybrid',
+        name: 'SiO2 Hybrid Ceramic Spray Coating (500ml)', badge: '6M Hydrophobic • High Gloss',
+        description: 'Easy spray-on, wipe-off SiO2 polymer barrier that repels water, mud, and bird droppings.',
+        price: 1199, mrp: 1599, rating: 4.8, reviewsCount: 162, inStock: true, partType: 'Universal',
+        fitmentScope: 'universal', compatibleVehicles: [], warranty: 'N/A',
+        specs: { 'Volume': '500 ml', 'Durability': 'Up to 6 Months' },
+        image: storeSvgThumb('#E3F3F1', '#005C68', '<path d="M12 3l6 7a6 6 0 1 1-12 0l6-7z"/>', 'SiO2 COAT'),
+        gallery: [storeSvgThumb('#E3F3F1', '#005C68', '<path d="M12 3l6 7a6 6 0 1 1-12 0l6-7z"/>', 'SiO2 COAT')]
+      },
+
+      // === 6. EXTERIOR STYLING & MODIFICATION ===
+      {
+        id: 'door-visors-chrome', dept: 'exterior-styling', subcat: 'Door Visors', brand: 'VoltStyle',
+        name: 'Smoke-Tinted Chrome-Line Rain Door Visors (Set of 4)', badge: '3M Tape • Monsoon Fit',
+        description: 'Aerodynamic polycarbonate rain deflectors allowing fresh air circulation during rain without water ingress.',
+        price: 1299, mrp: 1799, rating: 4.5, reviewsCount: 83, inStock: true, partType: 'Aftermarket',
+        fitmentScope: 'vehicle', compatibleVehicles: [
+          { modelId: 'tata-nexon-ev', variants: '*', yearFrom: 2023, yearTo: 2026 },
+          { modelId: 'hyundai-creta-petrol', variants: '*', yearFrom: 2021, yearTo: 2025 }
+        ],
+        warranty: '1 Year Color Fade Warranty',
+        specs: { 'Set': '4 Door Visors', 'Adhesive': '3M VHB Pre-Applied', 'Material': 'Injection ABS' },
+        image: storeSvgThumb('#EEF2F1', '#182328', '<path d="M3 15l4-7h10l4 7"/><path d="M5 15h14"/>', 'VISORS'),
+        gallery: [storeSvgThumb('#EEF2F1', '#182328', '<path d="M3 15l4-7h10l4 7"/>', 'VISORS')]
+      },
+      {
+        id: 'mud-flaps-set', dept: 'exterior-styling', subcat: 'Mud Flaps', brand: 'VoltFit OEM',
+        name: 'Flexible TPO Splash Guard Mud Flaps (Set of 4)', badge: 'No-Drill • OEM Screws',
+        description: 'Impact-resistant molded mud flaps protecting lower body panels from gravel, tar, and monsoon slush.',
+        price: 699, mrp: 999, rating: 4.6, reviewsCount: 64, inStock: true, partType: 'OEM',
+        fitmentScope: 'vehicle', compatibleVehicles: [
+          { modelId: 'tata-nexon-ev', variants: '*', yearFrom: 2023, yearTo: 2026 },
+          { modelId: 'tata-punch-ev', variants: '*', yearFrom: 2024, yearTo: 2026 },
+          { modelId: 'maruti-swift-petrol', variants: '*', yearFrom: 2020, yearTo: 2025 }
+        ],
+        warranty: '1 Year Warranty',
+        specs: { 'Set': 'Front + Rear (4 pcs)', 'Material': 'Flexible TPO Polymer' },
+        image: storeSvgThumb('#EEF2F1', '#005C68', '<path d="M6 6h8l3 12H6V6z"/>', 'MUD FLAPS'),
+        gallery: [storeSvgThumb('#EEF2F1', '#005C68', '<path d="M6 6h8l3 12H6V6z"/>', 'MUD FLAPS')]
+      },
+      {
+        id: 'scuff-plates-led', dept: 'exterior-styling', subcat: 'Chrome Accessories', brand: 'VoltStyle',
+        name: 'Brushed Stainless Door Sill Scuff Plates (Set of 4)', badge: 'Scratch Guard • Laser Etched',
+        description: '304-grade stainless steel door sill protectors guarding paintwork against shoe scuffs.',
+        price: 899, mrp: 1399, rating: 4.4, reviewsCount: 47, inStock: true, partType: 'Aftermarket',
+        fitmentScope: 'universal', compatibleVehicles: [], warranty: '1 Year Warranty',
+        specs: { 'Material': '304 Stainless Steel', 'Mount': '3M Automotive Tape' },
+        image: storeSvgThumb('#E3F3F1', '#005C68', '<rect x="3" y="9" width="18" height="6" rx="1.5"/><path d="M7 12h10"/>', 'SILL GUARD'),
+        gallery: [storeSvgThumb('#E3F3F1', '#005C68', '<rect x="3" y="9" width="18" height="6" rx="1.5"/>', 'SILL GUARD')]
+      },
+
+      // === 7. TOOLS & EMERGENCY EQUIPMENT ===
+      {
+        id: 'tyre-inflator-digital', dept: 'tools-emergency', subcat: 'Tyre Inflators', brand: 'Bergmann',
+        name: 'Heavy-Duty Digital 150 PSI Tyre Inflator', badge: 'Auto Cut-Off • 12V + LED',
+        description: 'Metal-cylinder portable air compressor inflates a car tyre from 0 to 35 PSI in under 4 minutes.',
+        price: 1999, mrp: 2799, rating: 4.8, reviewsCount: 289, inStock: true, partType: 'Universal',
+        fitmentScope: 'universal', compatibleVehicles: [], warranty: '1 Year Warranty',
+        specs: { 'Max Pressure': '150 PSI', 'Power': '12V Socket (3m Cord)', 'Display': 'Backlit Digital PSI/Bar' },
+        image: storeSvgThumb('#EEF2F1', '#E04F26', '<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>', '150 PSI'),
+        gallery: [storeSvgThumb('#EEF2F1', '#E04F26', '<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>', '150 PSI')],
+        isBestSeller: true, isTrending: true
+      },
+      {
+        id: 'jump-starter-powerbank', dept: 'tools-emergency', subcat: 'Jump Starters', brand: 'VoltRescue',
+        name: '12000mAh Portable 12V Car Jump Starter + USB-C', badge: '1000A Peak • EV & ICE Safe',
+        description: 'Spark-proof smart jumper clamps revive dead 12V batteries in seconds; doubles as USB-C power bank.',
+        price: 4499, mrp: 5999, rating: 4.8, reviewsCount: 134, inStock: true, partType: 'Universal',
+        fitmentScope: 'universal', compatibleVehicles: [], warranty: '1 Year Replacement Warranty',
+        specs: { 'Peak Current': '1000A (12V)', 'Capacity': '12000 mAh', 'Safety': 'Reverse Polarity & Spark Proof' },
+        image: storeSvgThumb('#E3F3F1', '#005C68', '<rect x="5" y="6" width="14" height="12" rx="2"/><path d="M13 9l-3 3h3l-1 3"/>', '1000A JUMP'),
+        gallery: [storeSvgThumb('#E3F3F1', '#005C68', '<rect x="5" y="6" width="14" height="12" rx="2"/><path d="M13 9l-3 3h3l-1 3"/>', '1000A JUMP')]
+      },
+      {
+        id: 'puncture-repair-kit', dept: 'tools-emergency', subcat: 'Puncture Repair Kits', brand: 'VoltRescue',
+        name: 'Tubeless Tyre Puncture Repair & Sealant Kit (12-Pc)', badge: 'Steel T-Handle • 10 Strips',
+        description: 'Alloy T-handle reamer, insertion needle, rubber cement, and 10 vulcanized repair strips in a hard case.',
+        price: 449, mrp: 699, rating: 4.5, reviewsCount: 112, inStock: true, partType: 'Universal',
+        fitmentScope: 'universal', compatibleVehicles: [], warranty: '6 Months Warranty',
+        specs: { 'Strips': '10 Heavy-Duty Plugs', 'Handles': 'Zinc-Alloy T-Grip' },
+        image: storeSvgThumb('#EEF2F1', '#182328', '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4z"/>', 'REPAIR KIT'),
+        gallery: [storeSvgThumb('#EEF2F1', '#182328', '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17l3 3 5.3-5.3z"/>', 'REPAIR KIT')]
+      },
+      {
+        id: 'tow-rope-safety-kit', dept: 'tools-emergency', subcat: 'Tow Ropes', brand: 'VoltRescue',
+        name: '5-Ton Heavy-Duty Tow Strap + Reflective Triangle', badge: '5-Ton Rated • Forged Hooks',
+        description: 'Braided nylon 4m recovery tow strap with safety-latch hooks and foldable AIS-compliant warning triangle.',
+        price: 899, mrp: 1299, rating: 4.6, reviewsCount: 68, inStock: true, partType: 'Universal',
+        fitmentScope: 'universal', compatibleVehicles: [], warranty: '1 Year Warranty',
+        specs: { 'Load Rating': '5,000 kg', 'Length': '4 Metres', 'Includes': 'Triangle + Tow Bag' },
+        image: storeSvgThumb('#EEF2F1', '#E04F26', '<path d="M12 4L3 20h18L12 4z"/><path d="M12 10v4M12 17h.01"/>', '5-TON TOW'),
+        gallery: [storeSvgThumb('#EEF2F1', '#E04F26', '<path d="M12 4L3 20h18L12 4z"/>', '5-TON TOW')]
+      },
+
+      // === 8. FLUIDS & MAINTENANCE ===
+      {
+        id: 'synthetic-engine-oil-5w30', dept: 'fluids-maintenance', subcat: 'Engine Oil', brand: 'Castrol EDGE',
+        name: 'Castrol EDGE 5W-30 Full Synthetic Engine Oil (4L)', badge: 'API SP • Petrol/Diesel/Hybrid',
+        description: 'Titanium FST full synthetic oil reducing metal-to-metal friction in modern turbocharged & hybrid engines.',
+        price: 2699, mrp: 3350, rating: 4.9, reviewsCount: 204, inStock: true, partType: 'OEM',
+        fitmentScope: 'vehicle', compatibleVehicles: [
+          { modelId: 'hyundai-creta-petrol', variants: '*', yearFrom: 2021, yearTo: 2025 },
+          { modelId: 'maruti-swift-petrol', variants: '*', yearFrom: 2020, yearTo: 2025 },
+          { modelId: 'tata-harrier-diesel', variants: '*', yearFrom: 2022, yearTo: 2025 },
+          { modelId: 'toyota-hyryder-hybrid', variants: '*', yearFrom: 2022, yearTo: 2025 }
+        ],
+        warranty: 'Sealed Batch Guarantee',
+        specs: { 'Viscosity': 'SAE 5W-30', 'Grade': 'API SP / ACEA C3', 'Volume': '4 Litres' },
+        image: storeSvgThumb('#EEF2F1', '#005C68', '<path d="M9 3h6l2 4v13H7V7l2-4z"/><path d="M12 11l2.5 3a2.5 2.5 0 1 1-5 0L12 11z"/>', '5W-30 4L'),
+        gallery: [storeSvgThumb('#EEF2F1', '#005C68', '<path d="M9 3h6l2 4v13H7V7l2-4z"/>', '5W-30 4L')],
+        isBestSeller: true
+      },
+      {
+        id: 'ev-battery-coolant-1l', dept: 'fluids-maintenance', subcat: 'Coolant', brand: 'VoltFluid',
+        name: 'Low-Conductivity EV Battery Thermal Coolant (1L)', badge: 'EV Safe • Premix 50:50',
+        description: 'Dielectric low-conductivity glycol coolant formulated specifically for EV battery packs and inverters.',
+        price: 749, mrp: 999, rating: 4.8, reviewsCount: 51, inStock: true, partType: 'OEM',
+        fitmentScope: 'vehicle', compatibleVehicles: [
+          { modelId: 'tata-nexon-ev', variants: '*', yearFrom: 2023, yearTo: 2026 },
+          { modelId: 'tata-punch-ev', variants: '*', yearFrom: 2024, yearTo: 2026 },
+          { modelId: 'mg-zs-ev', variants: '*', yearFrom: 2022, yearTo: 2025 },
+          { modelId: 'mahindra-xuv400', variants: '*', yearFrom: 2023, yearTo: 2025 }
+        ],
+        warranty: 'Sealed Batch Guarantee',
+        specs: { 'Conductivity': '< 5 µS/cm (Dielectric)', 'Mix': 'Ready-to-Use 50:50', 'Volume': '1 Litre' },
+        image: storeSvgThumb('#E3F3F1', '#005C68', '<path d="M12 3l6 7a6 6 0 1 1-12 0l6-7z"/>', 'EV COOLANT'),
+        gallery: [storeSvgThumb('#E3F3F1', '#005C68', '<path d="M12 3l6 7a6 6 0 1 1-12 0l6-7z"/>', 'EV COOLANT')]
+      },
+      {
+        id: 'dot4-brake-fluid', dept: 'fluids-maintenance', subcat: 'Brake Fluid', brand: 'Bosch',
+        name: 'Bosch DOT 4 High-Temp Brake & Clutch Fluid (500ml)', badge: 'FMVSS 116 • 260°C Boiling',
+        description: 'Low-viscosity DOT 4 brake fluid engineered for ABS/ESP and regenerative braking systems.',
+        price: 349, mrp: 450, rating: 4.7, reviewsCount: 86, inStock: true, partType: 'Universal',
+        fitmentScope: 'universal', compatibleVehicles: [], warranty: 'Sealed Batch Guarantee',
+        specs: { 'Spec': 'DOT 4 LV / ISO 4925 Class 6', 'Volume': '500 ml' },
+        image: storeSvgThumb('#EEF2F1', '#182328', '<path d="M12 3l6 7a6 6 0 1 1-12 0l6-7z"/>', 'DOT 4'),
+        gallery: [storeSvgThumb('#EEF2F1', '#182328', '<path d="M12 3l6 7a6 6 0 1 1-12 0l6-7z"/>', 'DOT 4')]
+      },
+      {
+        id: 'washer-fluid-concentrate', dept: 'fluids-maintenance', subcat: 'Washer Fluid', brand: 'VoltSpa',
+        name: 'All-Season Windshield Washer Concentrate (500ml)', badge: 'Makes 25L • Bug & Grime Cut',
+        description: 'Streak-free washer fluid additive that removes monsoon road film, tree sap, and wiper chatter.',
+        price: 249, mrp: 349, rating: 4.6, reviewsCount: 119, inStock: true, partType: 'Universal',
+        fitmentScope: 'universal', compatibleVehicles: [], warranty: 'N/A',
+        specs: { 'Volume': '500 ml Concentrate', 'Yield': 'Up to 25 Litres' },
+        image: storeSvgThumb('#E3F3F1', '#005C68', '<path d="M12 3l6 7a6 6 0 1 1-12 0l6-7z"/>', 'WASHER'),
+        gallery: [storeSvgThumb('#E3F3F1', '#005C68', '<path d="M12 3l6 7a6 6 0 1 1-12 0l6-7z"/>', 'WASHER')]
       }
     ];
 
@@ -2830,54 +3327,472 @@
     function startFuel() { state.serviceArrivalSlot = null; state.fuelStep = 1; go('12'); }
     function startWash() { state.serviceArrivalSlot = null; state.washStep = 1; go('13'); }
     function startTow()  { state.serviceArrivalSlot = null; state.towFlowStep = 1; go('07'); }
-    function openShop(category) {
-      if (state.entryMode === 'customer') return showCustomerUnavailable('Shop catalog');
-      if (!['accessories', 'cleaning'].includes(category)) throw new Error(`Unknown shop category: ${category}`);
-      state.shopCategory = category;
-      go('15');
+    const STORE_STORAGE_KEY = 'myfuelev-store-v1';
+    function saveStoreState() {
+      try {
+        localStorage.setItem(STORE_STORAGE_KEY, JSON.stringify({
+          shopCart: state.shopCart,
+          storeWishlist: state.storeWishlist,
+          recentlyViewed: state.recentlyViewed,
+          storeOrders: state.storeOrders,
+          shopOrderCount: state.shopOrderCount,
+          addresses: state.addresses,
+          selectedAddressId: state.selectedAddressId,
+          cars: state.cars,
+          carIdx: state.carIdx
+        }));
+      } catch (e) { }
     }
+    function loadStoreState() {
+      try {
+        const raw = localStorage.getItem(STORE_STORAGE_KEY);
+        if (!raw) return;
+        const d = JSON.parse(raw);
+        if (d.shopCart && typeof d.shopCart === 'object') state.shopCart = d.shopCart;
+        if (Array.isArray(d.storeWishlist)) state.storeWishlist = d.storeWishlist;
+        if (Array.isArray(d.recentlyViewed)) state.recentlyViewed = d.recentlyViewed;
+        if (Array.isArray(d.storeOrders)) state.storeOrders = d.storeOrders;
+        if (Number.isFinite(d.shopOrderCount)) state.shopOrderCount = d.shopOrderCount;
+        if (Array.isArray(d.addresses) && d.addresses.length) state.addresses = d.addresses;
+        if (d.selectedAddressId) state.selectedAddressId = d.selectedAddressId;
+        if (Array.isArray(d.cars) && d.cars.length) {
+          state.cars = d.cars;
+          state.carIdx = Math.min(d.carIdx || 0, state.cars.length - 1);
+        }
+      } catch (e) { }
+    }
+
+    function activeVehicle() {
+      return state.cars[state.carIdx] || state.cars[0] || null;
+    }
+
+    function checkProductFitment(product, vehicle = activeVehicle()) {
+      if (!product) return { status: 'unverified', label: 'Compatibility Not Verified' };
+      if (product.fitmentScope === 'universal') return { status: 'universal', label: 'Universal Fit' };
+      if (!vehicle || !vehicle.modelId) return { status: 'unverified', label: 'Compatibility Not Verified' };
+      const rules = product.compatibleVehicles || [];
+      const match = rules.some(r => {
+        if (r.modelId !== vehicle.modelId) return false;
+        const variantOk = r.variants === '*' || (Array.isArray(r.variants) && r.variants.includes(vehicle.variant || vehicle.trim));
+        const yr = Number(vehicle.year || 2025);
+        const yearOk = (!r.yearFrom || yr >= r.yearFrom) && (!r.yearTo || yr <= r.yearTo);
+        return variantOk && yearOk;
+      });
+      return match
+        ? { status: 'fits', label: `Fits ${vehicle.short || vehicle.model}` }
+        : { status: 'unverified', label: 'Compatibility Not Verified' };
+    }
+
+    function productDiscountPct(p) {
+      if (!p || !p.mrp || p.mrp <= p.price) return 0;
+      return Math.round(((p.mrp - p.price) / p.mrp) * 100);
+    }
+
+    function openShop(dept = 'home', subcat = 'all') {
+      if (state.entryMode === 'customer') return showCustomerUnavailable('Store catalog');
+      if (dept === 'accessories') dept = 'car-accessories';
+      if (dept === 'cleaning') dept = 'car-care';
+      if (dept === 'home' || !dept) {
+        state.storeSelectedDept = 'all';
+        state.storeSelectedSubcat = 'all';
+        go('15');
+        return;
+      }
+      state.storeSelectedDept = dept;
+      state.storeSelectedSubcat = subcat || 'all';
+      go('23');
+    }
+
+    function openStorePlp(dept = 'all', subcat = 'all', query = '') {
+      state.storeSelectedDept = dept;
+      state.storeSelectedSubcat = subcat;
+      if (query !== undefined) state.storeSearchQuery = query;
+      go('23');
+    }
+
+    function openProductDetail(id) {
+      const product = SHOP_PRODUCTS.find(p => p.id === id);
+      if (!product) return;
+      state.selectedProductId = id;
+      state.selectedVariantIdx = 0;
+      state.selectedGalleryIdx = 0;
+      state.pdpQty = 1;
+      state.recentlyViewed = [id, ...state.recentlyViewed.filter(x => x !== id)].slice(0, 8);
+      saveStoreState();
+      go('24');
+    }
+
     function setShopCategory(category) {
-      if (!['accessories', 'cleaning'].includes(category)) throw new Error(`Unknown shop category: ${category}`);
-      state.shopCategory = category;
-      render();
+      openShop(category);
     }
+
     function shopCartLines() {
-      return SHOP_PRODUCTS.filter(product => state.shopCart[product.id] > 0)
-        .map(product => ({ ...product, quantity: state.shopCart[product.id] }));
+      const lines = [];
+      Object.keys(state.shopCart).forEach(key => {
+        const qty = state.shopCart[key];
+        if (!qty || qty <= 0) return;
+        const [pid, vid] = key.split('::');
+        const product = SHOP_PRODUCTS.find(p => p.id === pid);
+        if (!product) return;
+        const variant = (product.variants || []).find(v => v.id === vid) || null;
+        const unitPrice = product.price + (variant ? variant.priceDelta : 0);
+        lines.push({ ...product, cartKey: key, variantLabel: variant ? variant.label : null, unitPrice, quantity: qty });
+      });
+      return lines;
     }
     function shopCartCount() {
       return shopCartLines().reduce((count, item) => count + item.quantity, 0);
     }
     function shopCartTotal() {
-      return shopCartLines().reduce((total, item) => total + item.price * item.quantity, 0);
+      return shopCartLines().reduce((total, item) => total + item.unitPrice * item.quantity, 0);
     }
-    function addShopProduct(id) {
+
+    function addShopProduct(id, qty = 1, variantId = null, silent = false) {
       const product = SHOP_PRODUCTS.find(item => item.id === id);
-      if (!product) throw new Error(`Unknown shop product: ${id}`);
-      state.shopCart[id] = (state.shopCart[id] || 0) + 1;
+      if (!product) return;
+      const key = variantId ? `${id}::${variantId}` : id;
+      state.shopCart[key] = (state.shopCart[key] || 0) + qty;
+      saveStoreState();
       render();
-      showBanner(`${product.name} added to cart`);
+      if (!silent) showBanner(`${product.name} added to cart`);
     }
-    function changeShopQuantity(id, delta) {
-      const product = SHOP_PRODUCTS.find(item => item.id === id);
-      if (!product) throw new Error(`Unknown shop product: ${id}`);
-      if (delta !== 1 && delta !== -1) throw new Error(`Invalid quantity change: ${delta}`);
-      const quantity = Math.max(0, (state.shopCart[id] || 0) + delta);
-      if (quantity) state.shopCart[id] = quantity;
-      else delete state.shopCart[id];
+
+    function buyNowProduct(id) {
+      const product = SHOP_PRODUCTS.find(p => p.id === id);
+      if (!product) return;
+      const variant = (product.variants || [])[state.selectedVariantIdx];
+      addShopProduct(id, state.pdpQty || 1, variant ? variant.id : null, true);
+      go('16');
+    }
+
+    function changeShopQuantity(cartKey, delta) {
+      const quantity = Math.max(0, (state.shopCart[cartKey] || 0) + delta);
+      if (quantity) state.shopCart[cartKey] = quantity;
+      else delete state.shopCart[cartKey];
+      saveStoreState();
       render();
     }
+
+    function removeCartItem(cartKey) {
+      delete state.shopCart[cartKey];
+      saveStoreState();
+      render();
+      showBanner('Removed from cart');
+    }
+
+    function moveCartToWishlist(cartKey) {
+      const [pid] = cartKey.split('::');
+      if (!state.storeWishlist.includes(pid)) state.storeWishlist.unshift(pid);
+      delete state.shopCart[cartKey];
+      saveStoreState();
+      render();
+      showBanner('Saved to Wishlist');
+    }
+
+    function toggleWishlist(id) {
+      const idx = state.storeWishlist.indexOf(id);
+      if (idx >= 0) {
+        state.storeWishlist.splice(idx, 1);
+        showBanner('Removed from Wishlist');
+      } else {
+        state.storeWishlist.unshift(id);
+        showBanner('Saved to Wishlist');
+      }
+      saveStoreState();
+      render();
+    }
+
+    function getFilteredStoreProducts() {
+      const q = (state.storeSearchQuery || '').trim().toLowerCase();
+      const f = state.storeFilters;
+      let list = SHOP_PRODUCTS.filter(p => {
+        if (state.storeSelectedDept !== 'all' && p.dept !== state.storeSelectedDept) return false;
+        if (state.storeSelectedSubcat !== 'all' && p.subcat !== state.storeSelectedSubcat) return false;
+        if (q) {
+          const hay = `${p.name} ${p.brand} ${p.subcat} ${p.badge} ${p.description}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        if (f.brand !== 'all' && p.brand !== f.brand) return false;
+        if (p.price > f.maxPrice) return false;
+        if (f.minRating > 0 && p.rating < f.minRating) return false;
+        if (f.inStockOnly && !p.inStock) return false;
+        const fit = checkProductFitment(p);
+        if (f.onlyCompatible) {
+          if (fit.status === 'fits') return true;
+          if (f.includeUniversal && fit.status === 'universal') return true;
+          return false;
+        }
+        return true;
+      });
+      if (state.storeSort === 'price_asc') list.sort((a, b) => a.price - b.price);
+      else if (state.storeSort === 'price_desc') list.sort((a, b) => b.price - a.price);
+      else if (state.storeSort === 'rating') list.sort((a, b) => b.rating - a.rating);
+      else if (state.storeSort === 'popular') list.sort((a, b) => b.reviewsCount - a.reviewsCount);
+      else {
+        list.sort((a, b) => (b.isBestSeller ? 1 : 0) - (a.isBestSeller ? 1 : 0));
+      }
+      return list;
+    }
+
+    function applyStoreCoupon(codeInput) {
+      const code = (codeInput || state.couponDraft || '').trim().toUpperCase();
+      const coupon = STORE_COUPONS.find(c => c.code === code);
+      if (!coupon) { showBanner('Invalid coupon code. Try VOLT10'); return; }
+      const subtotal = shopCartTotal();
+      if (subtotal < coupon.minSubtotal) { showBanner(`Minimum order ${formatShopMoney(coupon.minSubtotal)} required`); return; }
+      state.appliedCoupon = coupon.code;
+      state.couponDraft = coupon.code;
+      render();
+      showBanner(`Coupon ${coupon.code} applied!`);
+    }
+
+    function removeStoreCoupon() {
+      state.appliedCoupon = null;
+      state.couponDraft = '';
+      render();
+    }
+
+    function calculateStoreTotals() {
+      const items = shopCartLines();
+      const itemTotal = items.reduce((s, i) => s + i.unitPrice * i.quantity, 0);
+      const mrpTotal = items.reduce((s, i) => s + (i.mrp || i.unitPrice) * i.quantity, 0);
+      const mrpSavings = Math.max(0, mrpTotal - itemTotal);
+      let couponDiscount = 0;
+      if (state.appliedCoupon) {
+        const c = STORE_COUPONS.find(x => x.code === state.appliedCoupon);
+        if (c && itemTotal >= c.minSubtotal) {
+          couponDiscount = c.type === 'percent' ? Math.min(c.maxDiscount, Math.round(itemTotal * (c.value / 100))) : c.value;
+        }
+      }
+      const afterDiscount = Math.max(0, itemTotal - couponDiscount);
+      const deliveryFee = items.length === 0 ? 0 : (state.deliveryOption === 'express' ? 99 : (afterDiscount >= 999 ? 0 : 79));
+      const gstIncluded = Math.round(afterDiscount - (afterDiscount / 1.18));
+      const grandTotal = afterDiscount + deliveryFee;
+      return { itemTotal, mrpSavings, couponDiscount, deliveryFee, gstIncluded, grandTotal };
+    }
+
     function placeShopOrder() {
       const items = shopCartLines();
       if (!items.length) { showBanner('Add a product to your cart first'); return; }
+      const totals = calculateStoreTotals();
+      const addr = state.addresses.find(a => a.id === state.selectedAddressId) || state.addresses[0];
       state.shopOrderCount += 1;
-      state.lastShopOrder = {
-        id: `VSHOP-${String(state.shopOrderCount).padStart(3, '0')}`,
-        items: items.map(({ id, name, price, quantity }) => ({ id, name, price, quantity })),
-        total: shopCartTotal()
+      const payLabels = { upi: 'UPI (GPay / PhonePe)', card: 'Credit / Debit Card', wallet: 'My Fuel EV Wallet', cod: 'Cash on Delivery' };
+      const order = {
+        id: `MF-ORD-${String(1000 + state.shopOrderCount)}`,
+        createdAt: new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) + ' • ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        items: items.map(({ id, name, brand, image, unitPrice, quantity, variantLabel }) => ({ id, name, brand, image, price: unitPrice, quantity, variantLabel })),
+        address: addr,
+        deliveryOption: state.deliveryOption,
+        paymentMethod: payLabels[state.storePayMethod] || 'UPI',
+        couponCode: state.appliedCoupon,
+        ...totals,
+        total: totals.grandTotal,
+        statusIdx: 0,
+        status: 'Order Confirmed',
+        cancelled: false
       };
+      state.lastShopOrder = order;
+      state.storeOrders.unshift(order);
+      state.selectedOrderId = order.id;
       state.shopCart = {};
-      go('17');
+      state.appliedCoupon = null;
+      state.couponDraft = '';
+      saveStoreState();
+      go('17', 'push', { reset: true });
+    }
+
+    const ORDER_STAGES = ['Order Confirmed', 'Packed at Hub', 'Shipped via Courier', 'Out for Delivery', 'Delivered'];
+    function advanceOrderStatus(orderId) {
+      const ord = state.storeOrders.find(o => o.id === orderId);
+      if (!ord || ord.cancelled || ord.statusIdx >= ORDER_STAGES.length - 1) return;
+      ord.statusIdx += 1;
+      ord.status = ORDER_STAGES[ord.statusIdx];
+      saveStoreState();
+      render();
+      showBanner(`Demo status: ${ord.status}`);
+    }
+    function cancelStoreOrder(orderId) {
+      const ord = state.storeOrders.find(o => o.id === orderId);
+      if (!ord || ord.statusIdx >= 3) return;
+      ord.cancelled = true;
+      ord.status = 'Cancelled';
+      saveStoreState();
+      render();
+      showBanner('Demo order cancelled');
+    }
+
+    function openGarageSelectorSheet() {
+      const gf = state.garageForm;
+      const types = ['EV', 'Petrol', 'Diesel', 'Hybrid'];
+      const makes = [...new Set(VEHICLE_CATALOG.filter(v => v.vehicleType === gf.vehicleType).map(v => v.manufacturer))];
+      if (!makes.includes(gf.manufacturer)) gf.manufacturer = makes[0] || '';
+      const models = VEHICLE_CATALOG.filter(v => v.vehicleType === gf.vehicleType && v.manufacturer === gf.manufacturer);
+      if (!models.some(m => m.modelId === gf.modelId)) gf.modelId = (models[0] || {}).modelId || '';
+      const activeModel = models.find(m => m.modelId === gf.modelId) || models[0];
+      const variants = activeModel ? activeModel.variants : [];
+      if (!variants.includes(gf.variant)) gf.variant = variants[0] || '';
+      const years = activeModel ? activeModel.years : [2025];
+      if (!years.includes(Number(gf.year))) gf.year = years[years.length - 1];
+
+      openSheet(`
+        <div class="bg-surface rounded-[26px] p-4 shadow-2xl border border-line space-y-3.5 max-h-[82vh] overflow-y-auto">
+          <div class="flex items-center justify-between">
+            <div>
+              <div class="eyebrow text-teal">My Garage</div>
+              <h2 class="font-display text-[17px] font-bold text-label">Select or Add Vehicle</h2>
+            </div>
+            <button onclick="closeSheet()" aria-label="Close" class="w-9 h-9 rounded-full bg-fill flex items-center justify-center text-label2 press">${I('close', 'w-4 h-4')}</button>
+          </div>
+          <div class="space-y-2">
+            <div class="text-[11px] font-bold text-label2">Saved Vehicles (${state.cars.length})</div>
+            ${state.cars.map((v, idx) => `
+              <button onclick="state.carIdx=${idx}; saveStoreState(); closeSheet(); render(); showBanner('Switched to ${esc(v.name)}')" class="w-full p-3 rounded-2xl border ${state.carIdx === idx ? 'border-teal bg-teal-soft/50' : 'border-line bg-fill'} flex items-center justify-between text-left press">
+                <div class="min-w-0">
+                  <div class="text-[13px] font-bold text-label">${esc(v.name)} <span class="text-[10px] font-semibold text-teal">(${esc(v.vehicleType || 'EV')})</span></div>
+                  <div class="text-[11px] text-label2">${esc(v.variant || v.trim || '')} • ${v.year || 2025}</div>
+                </div>
+                ${state.carIdx === idx ? `<span class="chip bg-teal text-white text-[10px] font-bold">Active</span>` : `<span class="text-[11px] font-semibold text-teal">Select</span>`}
+              </button>
+            `).join('')}
+          </div>
+          <div class="hair"></div>
+          <div class="space-y-2.5">
+            <div class="text-[11px] font-bold text-label2">Add Vehicle (Type → Make → Model → Variant → Year)</div>
+            <div class="grid grid-cols-4 gap-1.5">
+              ${types.map(t => `<button type="button" onclick="state.garageForm.vehicleType='${t}'; openGarageSelectorSheet();" class="py-2 rounded-xl text-[11px] font-bold border ${gf.vehicleType === t ? 'bg-teal text-white border-teal' : 'bg-fill text-label2 border-line'} press">${t}</button>`).join('')}
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <label class="text-[11px] text-label2">Manufacturer
+                <select onchange="state.garageForm.manufacturer=this.value; openGarageSelectorSheet();" class="mt-1 w-full rounded-xl bg-fill border border-line px-2.5 py-2 text-[12px] text-label font-semibold">
+                  ${makes.map(m => `<option value="${m}" ${gf.manufacturer === m ? 'selected' : ''}>${m}</option>`).join('')}
+                </select>
+              </label>
+              <label class="text-[11px] text-label2">Model
+                <select onchange="state.garageForm.modelId=this.value; openGarageSelectorSheet();" class="mt-1 w-full rounded-xl bg-fill border border-line px-2.5 py-2 text-[12px] text-label font-semibold">
+                  ${models.map(m => `<option value="${m.modelId}" ${gf.modelId === m.modelId ? 'selected' : ''}>${m.model}</option>`).join('')}
+                </select>
+              </label>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <label class="text-[11px] text-label2">Variant
+                <select onchange="state.garageForm.variant=this.value;" class="mt-1 w-full rounded-xl bg-fill border border-line px-2.5 py-2 text-[12px] text-label font-semibold">
+                  ${variants.map(v => `<option value="${v}" ${gf.variant === v ? 'selected' : ''}>${v}</option>`).join('')}
+                </select>
+              </label>
+              <label class="text-[11px] text-label2">Year
+                <select onchange="state.garageForm.year=Number(this.value);" class="mt-1 w-full rounded-xl bg-fill border border-line px-2.5 py-2 text-[12px] text-label font-semibold">
+                  ${years.map(y => `<option value="${y}" ${Number(gf.year) === y ? 'selected' : ''}>${y}</option>`).join('')}
+                </select>
+              </label>
+            </div>
+            <button type="button" onclick="addGarageVehicleFromStore()" class="btn w-full min-h-[44px]">Save &amp; Activate Vehicle</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function addGarageVehicleFromStore() {
+      const gf = state.garageForm;
+      const m = VEHICLE_CATALOG.find(v => v.modelId === gf.modelId);
+      if (!m) return;
+      const newVeh = {
+        id: 'veh-' + Date.now(),
+        vehicleType: m.vehicleType,
+        manufacturer: m.manufacturer,
+        modelId: m.modelId,
+        model: m.model,
+        variant: gf.variant,
+        year: Number(gf.year),
+        name: `${m.manufacturer} ${m.model}`,
+        short: m.model,
+        trim: gf.variant,
+        plate: 'KL 07 NEW',
+        connector: m.connector === 'CCS2' ? 'CCS2' : 'Type 2',
+        batteryKwh: m.batteryKwh || 40,
+        soh: '100%',
+        soc: m.vehicleType === 'EV' ? 82 : null,
+        isNexon: m.modelId === 'tata-nexon-ev'
+      };
+      state.cars.push(newVeh);
+      state.carIdx = state.cars.length - 1;
+      saveStoreState();
+      closeSheet();
+      render();
+      showBanner(`${newVeh.name} (${newVeh.variant}, ${newVeh.year}) added`);
+    }
+
+    function openStoreFilterSheet() {
+      const brands = ['all', ...new Set(SHOP_PRODUCTS.map(p => p.brand))];
+      const f = state.storeFilters;
+      openSheet(`
+        <div class="bg-surface rounded-[26px] p-4 shadow-2xl border border-line space-y-3.5 max-h-[80vh] overflow-y-auto">
+          <div class="flex items-center justify-between">
+            <h2 class="font-display text-[17px] font-bold text-label">Filter Products</h2>
+            <button onclick="state.storeFilters={brand:'all',maxPrice:30000,onlyCompatible:false,includeUniversal:true,minRating:0,inStockOnly:false}; openStoreFilterSheet();" class="text-[12px] font-bold text-teal">Reset</button>
+          </div>
+          <label class="block text-[12px] font-semibold text-label2">Brand
+            <select onchange="state.storeFilters.brand=this.value;" class="mt-1 w-full rounded-xl bg-fill border border-line px-3 py-2 text-[13px] text-label">
+              ${brands.map(b => `<option value="${b}" ${f.brand === b ? 'selected' : ''}>${b === 'all' ? 'All Brands' : b}</option>`).join('')}
+            </select>
+          </label>
+          <div>
+            <div class="flex justify-between text-[12px] font-semibold text-label2 mb-1"><span>Max Price</span><span class="text-teal font-bold">${formatShopMoney(f.maxPrice)}</span></div>
+            <input type="range" min="500" max="30000" step="500" value="${f.maxPrice}" oninput="state.storeFilters.maxPrice=Number(this.value); this.previousElementSibling.lastElementChild.textContent=formatShopMoney(this.value);" class="w-full accent-teal" />
+          </div>
+          <div class="grid grid-cols-3 gap-2">
+            ${[0, 4, 4.5].map(r => `<button type="button" onclick="state.storeFilters.minRating=${r}; openStoreFilterSheet();" class="py-2 rounded-xl text-[12px] font-bold border ${f.minRating === r ? 'bg-teal text-white border-teal' : 'bg-fill text-label2 border-line'}">${r === 0 ? 'All Ratings' : `${r}★ & up`}</button>`).join('')}
+          </div>
+          <label class="flex items-center justify-between p-3 rounded-2xl bg-fill">
+            <span class="text-[12.5px] font-semibold text-label">Compatible with Active Vehicle</span>
+            <input type="checkbox" ${f.onlyCompatible ? 'checked' : ''} onchange="state.storeFilters.onlyCompatible=this.checked;" class="w-4 h-4 accent-teal" />
+          </label>
+          <button onclick="closeSheet(); render();" class="btn w-full min-h-[46px]">Apply Filters</button>
+        </div>
+      `);
+    }
+
+    function openAddAddressSheet() {
+      openSheet(`
+        <div class="bg-surface rounded-[26px] p-4 shadow-2xl border border-line space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="font-display text-[17px] font-bold text-label">Add Delivery Address</h2>
+            <button onclick="closeSheet()" class="w-8 h-8 rounded-full bg-fill flex items-center justify-center">${I('close', 'w-4 h-4')}</button>
+          </div>
+          <form onsubmit="saveNewStoreAddress(event)" class="space-y-2.5">
+            <input id="addr-label" required placeholder="Label (e.g. Home, Garage)" class="w-full rounded-xl bg-fill border border-line px-3 py-2.5 text-[13px] text-label" />
+            <input id="addr-name" required placeholder="Recipient Name" class="w-full rounded-xl bg-fill border border-line px-3 py-2.5 text-[13px] text-label" />
+            <input id="addr-phone" required placeholder="Phone (+91 ...)" class="w-full rounded-xl bg-fill border border-line px-3 py-2.5 text-[13px] text-label" />
+            <input id="addr-line1" required placeholder="Street / Flat / Landmark" class="w-full rounded-xl bg-fill border border-line px-3 py-2.5 text-[13px] text-label" />
+            <div class="grid grid-cols-2 gap-2">
+              <input id="addr-city" required value="Kochi" placeholder="City" class="w-full rounded-xl bg-fill border border-line px-3 py-2.5 text-[13px] text-label" />
+              <input id="addr-pin" required placeholder="Pincode" class="w-full rounded-xl bg-fill border border-line px-3 py-2.5 text-[13px] text-label" />
+            </div>
+            <button type="submit" class="btn w-full min-h-[46px]">Save Address</button>
+          </form>
+        </div>
+      `);
+    }
+
+    function saveNewStoreAddress(e) {
+      e.preventDefault();
+      const addr = {
+        id: 'addr-' + Date.now(),
+        label: document.getElementById('addr-label').value.trim(),
+        name: document.getElementById('addr-name').value.trim(),
+        phone: document.getElementById('addr-phone').value.trim(),
+        line1: document.getElementById('addr-line1').value.trim(),
+        city: document.getElementById('addr-city').value.trim(),
+        state: 'Kerala',
+        pincode: document.getElementById('addr-pin').value.trim(),
+        isDefault: false
+      };
+      state.addresses.push(addr);
+      state.selectedAddressId = addr.id;
+      saveStoreState();
+      closeSheet();
+      render();
+      showBanner('Address saved');
     }
     function startCustomerTest() {
       state.entryMode = 'customer';
@@ -4016,14 +4931,14 @@
               <span class="flex-1 min-w-0"><span class="block text-[13px] font-semibold">Roadside Breakdown Assistance</span><span class="block text-[11px] text-label2">${customerTest ? 'Local request flow only; no recovery vehicle dispatch' : 'EV-safe recovery for roadside faults and breakdowns'}</span></span>
               ${I('chevR', 'w-4 h-4 text-label3')}
             </button>
-            ${customerTest ? `<div class="card p-3.5 text-[11px] leading-relaxed text-label2">Shop catalog and inventory are not connected in customer test mode.</div>` : `<button onclick="openShop('accessories')" class="w-full card min-h-[72px] p-3.5 flex items-center gap-3 text-left press">
-              <span class="w-10 h-10 rounded-xl bg-teal-soft text-teal flex items-center justify-center shrink-0">${I('car', 'w-5 h-5')}</span>
-              <span class="flex-1 min-w-0"><span class="block text-[13px] font-semibold">Car Accessories &amp; Interior</span><span class="block text-[11px] text-label2">Cabin air purifier, 3D mats, vacuum, mounts &amp; gear</span></span>
-              ${I('chevR', 'w-4 h-4 text-label3')}
+            ${customerTest ? `<div class="card p-3.5 text-[11px] leading-relaxed text-label2">Shop catalog and inventory are not connected in customer test mode.</div>` : `<button onclick="openShop('home')" class="w-full card min-h-[72px] p-3.5 flex items-center gap-3 text-left press border-teal/20 bg-teal-soft/25">
+              <span class="w-10 h-10 rounded-xl bg-teal text-white flex items-center justify-center shrink-0">${I('store', 'w-5 h-5')}</span>
+              <span class="flex-1 min-w-0"><span class="block text-[13px] font-bold text-teal">VoltIndia Store</span><span class="block text-[11px] text-label2">8 departments: accessories, spare parts, EV chargers &amp; care</span></span>
+              ${I('chevR', 'w-4 h-4 text-teal')}
             </button>
-            <button onclick="openShop('cleaning')" class="w-full card min-h-[72px] p-3.5 flex items-center gap-3 text-left press">
+            <button onclick="openShop('car-care')" class="w-full card min-h-[72px] p-3.5 flex items-center gap-3 text-left press">
               <span class="w-10 h-10 rounded-xl bg-teal-soft text-teal flex items-center justify-center shrink-0">${I('sparkle', 'w-5 h-5')}</span>
-              <span class="flex-1 min-w-0"><span class="block text-[13px] font-semibold">Car Care &amp; Interior Spa</span><span class="block text-[11px] text-label2">Dashboard UV detailer, microfiber towels &amp; AC hygiene</span></span>
+              <span class="flex-1 min-w-0"><span class="block text-[13px] font-semibold">Car Care &amp; Detailing</span><span class="block text-[11px] text-label2">Shampoos, ceramic sprays, microfibers &amp; AC hygiene</span></span>
               ${I('chevR', 'w-4 h-4 text-label3')}
             </button>`}
           </div>
@@ -4166,161 +5081,798 @@
       return new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(amount);
     }
 
-    function screen15() {
-      const category = state.shopCategory === 'cleaning' ? 'cleaning' : 'accessories';
-      const products = SHOP_PRODUCTS.filter(product => product.category === category);
-      const accCount = SHOP_PRODUCTS.filter(p => p.category === 'accessories').length;
-      const cleanCount = SHOP_PRODUCTS.filter(p => p.category === 'cleaning').length;
+    function storeTopBar(title, backFn = 'back()') {
+      const wishCount = state.storeWishlist.length;
+      const cartCount = shopCartCount();
       return `
-        <div class="screen pt-[54px] px-4 pb-8 space-y-4">
-          <div class="flex items-center justify-between">
-            <button onclick="back()" aria-label="Back to services" class="navbtn min-h-[44px] pr-2 flex items-center gap-1.5 text-label font-bold text-[17px] press">
-              ${I('chevL', 'w-5 h-5', 2.2)}<span>Back</span>
+        <div class="flex items-center justify-between gap-2">
+          <button onclick="${backFn}" aria-label="Back" class="navbtn min-h-[44px] pr-2 flex items-center gap-1.5 text-label font-bold text-[16px] press shrink-0">
+            ${I('chevL', 'w-5 h-5', 2.2)}<span>${title}</span>
+          </button>
+          <div class="flex items-center gap-1">
+            <button onclick="go('27')" aria-label="My Store Orders" class="navbtn w-10 h-10 flex items-center justify-center text-label press" title="My Orders">
+              ${I('package', 'w-5 h-5')}
             </button>
-            <button onclick="go('16')" aria-label="Shopping cart, ${shopCartCount()} items" class="navbtn relative w-11 h-11 flex items-center justify-center text-label press">
+            <button onclick="go('25')" aria-label="Wishlist, ${wishCount} items" class="navbtn relative w-10 h-10 flex items-center justify-center text-label press">
+              ${I('heart', 'w-5 h-5')}
+              ${wishCount ? `<span class="absolute top-0.5 right-0.5 min-w-[16px] h-[16px] px-1 rounded-full bg-coral text-white text-[9.5px] font-bold flex items-center justify-center">${wishCount}</span>` : ''}
+            </button>
+            <button onclick="go('16')" aria-label="Shopping cart, ${cartCount} items" class="navbtn relative w-10 h-10 flex items-center justify-center text-label press">
               ${I('shoppingBag', 'w-5 h-5')}
-              ${shopCartCount() ? `<span class="absolute top-0 right-0 min-w-[18px] h-[18px] px-1 rounded-full bg-teal text-white text-[10px] font-bold flex items-center justify-center animate-pulse">${shopCartCount()}</span>` : ''}
+              ${cartCount ? `<span class="absolute top-0.5 right-0.5 min-w-[16px] h-[16px] px-1 rounded-full bg-teal text-white text-[9.5px] font-bold flex items-center justify-center">${cartCount}</span>` : ''}
             </button>
           </div>
-          <div class="px-1 space-y-1">
-            <div class="eyebrow text-teal flex items-center gap-1.5">${I('car', 'w-3.5 h-3.5 text-teal')} Vehicle Shop • Genuine Accessories</div>
-            <h1 class="font-display text-[21px] font-bold tracking-tight text-label">${category === 'accessories' ? 'Car Interior &amp; Accessories' : 'Car Care &amp; Detailing'}</h1>
-            <p class="text-[12px] text-label2">${category === 'accessories' ? 'Cabin essentials, air purifiers, 3D mats &amp; interior gear for your Nexon EV' : 'Interior detailing sprays, plush microfibers &amp; AC hygiene products'}</p>
-          </div>
-          <div class="grid grid-cols-2 gap-2 p-1 rounded-[18px] bg-fill" role="tablist" aria-label="Shop categories">
-            <button onclick="setShopCategory('accessories')" role="tab" aria-selected="${category === 'accessories'}" class="min-h-[44px] rounded-[14px] px-2 text-[12px] font-semibold flex items-center justify-center gap-1.5 ${category === 'accessories' ? 'bg-surface text-teal shadow-sm' : 'text-label2'}">
-              <span>Interior Accessories</span>
-              <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full ${category === 'accessories' ? 'bg-teal-soft text-teal' : 'bg-fill2 text-label3'}">${accCount}</span>
-            </button>
-            <button onclick="setShopCategory('cleaning')" role="tab" aria-selected="${category === 'cleaning'}" class="min-h-[44px] rounded-[14px] px-2 text-[12px] font-semibold flex items-center justify-center gap-1.5 ${category === 'cleaning' ? 'bg-surface text-teal shadow-sm' : 'text-label2'}">
-              <span>Car Care</span>
-              <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full ${category === 'cleaning' ? 'bg-teal-soft text-teal' : 'bg-fill2 text-label3'}">${cleanCount}</span>
-            </button>
-          </div>
-          <div class="space-y-3">
-            ${products.map(product => `
-              <article class="card p-3 flex items-start gap-3 hover:border-teal/30 transition-all group">
-                <div class="w-20 h-20 sm:w-22 sm:h-22 rounded-2xl bg-gradient-to-b from-slate-50 to-slate-100/90 border border-slate-200/60 p-1.5 flex items-center justify-center shrink-0 shadow-xs overflow-hidden relative">
-                  <img src="${product.image}" alt="${product.name}" class="w-full h-full object-contain group-hover:scale-105 transition-transform" loading="lazy" />
-                </div>
-                <div class="min-w-0 flex-1">
-                  <div class="mb-1">
-                    <span class="inline-flex items-center gap-1 text-[10px] font-bold text-teal bg-teal-soft/90 px-2 py-0.5 rounded-md">${product.badge}</span>
-                  </div>
-                  <h2 class="text-[13px] leading-tight font-bold text-label">${product.name}</h2>
-                  <p class="mt-1 text-[11px] leading-relaxed text-label2 line-clamp-2">${product.description}</p>
-                  <div class="mt-2.5 flex items-center justify-between gap-2">
-                    <div class="flex items-baseline gap-1">
-                      <span class="text-[14px] font-extrabold text-label num">${formatShopMoney(product.price)}</span>
-                      <span class="text-[10px] text-label3">incl. GST</span>
-                    </div>
-                    <button onclick="addShopProduct('${product.id}')" aria-label="Add ${product.name} to cart" class="min-h-[36px] px-3.5 rounded-xl bg-teal hover:bg-teal-dark active:scale-95 text-white text-[12px] font-bold shadow-xs flex items-center gap-1.5 press">
-                      ${I('plus', 'w-3.5 h-3.5')}
-                      <span>Add</span>
-                    </button>
-                  </div>
-                </div>
-              </article>
-            `).join('')}
-          </div>
-          <p class="px-1 text-[10px] leading-relaxed text-label3">Demo accessories catalog with illustrative prices. Tap Add to bundle items into your cart.</p>
-          ${shopCartCount() ? `<button onclick="go('16')" class="btn w-full min-h-[48px] shadow-lg sticky bottom-4 z-20">${I('shoppingBag', 'w-4 h-4')} Review cart · ${shopCartCount()} ${shopCartCount() === 1 ? 'item' : 'items'} · ${formatShopMoney(shopCartTotal())}</button>` : ''}
         </div>
       `;
     }
 
+    function storeFitmentPill(product) {
+      const fit = checkProductFitment(product);
+      if (fit.status === 'fits') return `<span class="inline-flex items-center gap-1 text-[9.5px] font-bold text-teal bg-teal-soft px-1.5 py-0.5 rounded-md">✓ ${esc(fit.label)}</span>`;
+      if (fit.status === 'universal') return `<span class="inline-flex items-center gap-1 text-[9.5px] font-semibold text-label2 bg-fill2 px-1.5 py-0.5 rounded-md">Universal Fit</span>`;
+      return `<span class="inline-flex items-center gap-1 text-[9.5px] font-semibold text-coral bg-coral/10 px-1.5 py-0.5 rounded-md">Check Fit</span>`;
+    }
+
+    function storeProductCard(product, compact = false) {
+      const wished = state.storeWishlist.includes(product.id);
+      const disc = productDiscountPct(product);
+      const qty = state.shopCart[product.id] || 0;
+      return `
+        <article class="card p-2.5 flex flex-col justify-between gap-2 hover:border-teal/35 transition-all ${compact ? 'w-[168px]' : 'w-full'}">
+          <div>
+            <div class="relative store-img-box rounded-2xl ${compact ? 'h-[112px]' : 'h-[124px]'} p-2 flex items-center justify-center overflow-hidden cursor-pointer" onclick="openProductDetail('${product.id}')">
+              <img src="${product.image}" alt="${esc(product.name)}" class="w-full h-full object-contain" loading="lazy" />
+              ${disc > 0 ? `<span class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded-md bg-coral text-white text-[9.5px] font-extrabold">-${disc}%</span>` : ''}
+              <button type="button" onclick="event.stopPropagation(); toggleWishlist('${product.id}')" aria-label="Toggle wishlist for ${esc(product.name)}" class="absolute top-1.5 right-1.5 w-7 h-7 rounded-full bg-surface/90 border border-line flex items-center justify-center ${wished ? 'text-coral' : 'text-label3'} press">
+                ${I(wished ? 'heartFill' : 'heart', 'w-3.5 h-3.5')}
+              </button>
+            </div>
+            <div class="mt-2 space-y-1 cursor-pointer" onclick="openProductDetail('${product.id}')">
+              <div class="flex items-center justify-between gap-1">
+                <span class="text-[9.5px] font-bold uppercase tracking-wider text-label3 truncate">${esc(product.brand)}</span>
+                <span class="text-[10px] font-bold text-label2 flex items-center gap-0.5 shrink-0">${I('star', 'w-3 h-3 text-amber-500')}${product.rating}</span>
+              </div>
+              <h3 class="text-[12px] font-bold text-label leading-snug line-clamp-2 min-h-[32px]">${esc(product.name)}</h3>
+              <div>${storeFitmentPill(product)}</div>
+            </div>
+          </div>
+          <div class="pt-1 flex items-center justify-between gap-1.5">
+            <div class="min-w-0">
+              <div class="text-[13.5px] font-extrabold text-label num leading-none">${formatShopMoney(product.price)}</div>
+              ${product.mrp > product.price ? `<div class="text-[10px] text-label3 line-through num mt-0.5">${formatShopMoney(product.mrp)}</div>` : ''}
+            </div>
+            ${qty > 0 ? `
+              <div class="flex items-center gap-1 bg-teal-soft rounded-xl p-0.5">
+                <button type="button" onclick="changeShopQuantity('${product.id}', -1)" class="w-7 h-7 rounded-lg bg-surface text-teal font-bold text-[14px] press">−</button>
+                <span class="w-4 text-center text-[11px] font-bold text-teal num">${qty}</span>
+                <button type="button" onclick="changeShopQuantity('${product.id}', 1)" class="w-7 h-7 rounded-lg bg-teal text-white font-bold text-[14px] press">+</button>
+              </div>
+            ` : `
+              <button type="button" onclick="addShopProduct('${product.id}')" class="min-h-[32px] px-2.5 rounded-xl bg-teal hover:bg-teal-dark text-white text-[11px] font-bold flex items-center gap-1 press shrink-0">
+                ${I('plus', 'w-3 h-3')}<span>Add</span>
+              </button>
+            `}
+          </div>
+        </article>
+      `;
+    }
+
+    // 15 — VOLTINDIA / MYFUELEV STORE HOMEPAGE
+    function screen15() {
+      const v = activeVehicle();
+      const promo = STORE_PROMOS[state.storePromoIdx % STORE_PROMOS.length];
+      const recommended = SHOP_PRODUCTS.filter(p => checkProductFitment(p, v).status === 'fits').slice(0, 6);
+      const evEssentials = SHOP_PRODUCTS.filter(p => p.dept === 'ev-charging').slice(0, 6);
+      const bestSellers = SHOP_PRODUCTS.filter(p => p.isBestSeller).slice(0, 6);
+      const trending = SHOP_PRODUCTS.filter(p => p.isTrending).slice(0, 6);
+      const spareParts = SHOP_PRODUCTS.filter(p => p.dept === 'spare-parts').slice(0, 5);
+      const carCare = SHOP_PRODUCTS.filter(p => p.dept === 'car-care').slice(0, 5);
+      const recentItems = state.recentlyViewed.map(id => SHOP_PRODUCTS.find(p => p.id === id)).filter(Boolean);
+
+      return `
+        <div class="screen pt-[52px] px-4 pb-8 space-y-4">
+          ${storeTopBar('VoltIndia Store', 'back()')}
+
+          <!-- Brand Subtitle + Active Vehicle Selector -->
+          <div class="rounded-[22px] p-3 border border-teal/20 bg-teal-soft/45 flex items-center justify-between gap-2.5">
+            <button onclick="openGarageSelectorSheet()" class="flex items-center gap-2.5 min-w-0 flex-1 text-left press">
+              <span class="w-9 h-9 rounded-xl bg-teal text-white flex items-center justify-center shrink-0">${I('car', 'w-4 h-4')}</span>
+              <div class="min-w-0">
+                <div class="text-[10px] font-bold uppercase tracking-wider text-teal">My Garage • ${esc(v ? (v.vehicleType || 'EV') : 'Select Vehicle')}</div>
+                <div class="text-[12.5px] font-bold text-label truncate">${v ? `${esc(v.name)} • ${esc(v.variant || v.trim || '')} (${v.year || 2025})` : 'Tap to choose your car'}</div>
+              </div>
+            </button>
+            <button onclick="openGarageSelectorSheet()" class="chip bg-surface text-teal border border-teal/25 text-[11px] font-bold px-2.5 py-1.5 shrink-0 press">Change</button>
+          </div>
+
+          <!-- Search Bar -->
+          <form onsubmit="event.preventDefault(); openStorePlp('all','all', state.storeSearchQuery);" class="flex items-center gap-2">
+            <div class="flex-1 flex items-center gap-2 rounded-2xl bg-surface border border-line px-3 py-2.5 shadow-xs">
+              ${I('search', 'w-4 h-4 text-label3 shrink-0')}
+              <input id="store-home-search" type="search" value="${esc(state.storeSearchQuery)}" oninput="state.storeSearchQuery=this.value" placeholder="Search chargers, wipers, 3D mats, oil..." class="w-full bg-transparent text-[13px] text-label outline-none" />
+            </div>
+            <button type="submit" class="min-h-[42px] px-3.5 rounded-2xl bg-teal text-white text-[12px] font-bold press">Search</button>
+          </form>
+
+          <!-- Promotional Banner Carousel -->
+          <div class="rounded-[24px] p-4 text-white shadow-md space-y-2.5 relative overflow-hidden" style="background:${promo.bg}">
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-extrabold tracking-widest uppercase bg-white/20 px-2 py-0.5 rounded-full">${promo.eyebrow}</span>
+              <div class="flex items-center gap-1">
+                ${STORE_PROMOS.map((pr, idx) => `<button type="button" onclick="state.storePromoIdx=${idx}; render();" aria-label="Banner ${idx+1}" class="w-2 h-2 rounded-full ${idx === state.storePromoIdx % STORE_PROMOS.length ? 'bg-white w-4' : 'bg-white/45'} transition-all"></button>`).join('')}
+              </div>
+            </div>
+            <div>
+              <h2 class="font-display text-[18px] font-extrabold leading-tight">${promo.title}</h2>
+              <p class="text-[11.5px] text-white/85 mt-1">${promo.sub}</p>
+            </div>
+            <button onclick="openShop('${promo.dept}')" class="inline-flex items-center gap-1.5 bg-white text-slatecard px-3.5 py-1.5 rounded-xl text-[11.5px] font-bold press">${promo.cta} ${I('arrowRight', 'w-3.5 h-3.5')}</button>
+          </div>
+
+          <!-- Shop by Category (8 Departments) -->
+          <section class="space-y-2.5">
+            <div class="flex items-center justify-between px-0.5">
+              <h2 class="font-display text-[15px] font-bold text-label">Shop by Department</h2>
+              <button onclick="go('22')" class="text-[12px] font-bold text-teal press">All 8 Depts →</button>
+            </div>
+            <div class="grid grid-cols-4 gap-2">
+              ${STORE_DEPARTMENTS.map(d => `
+                <button onclick="openShop('${d.id}')" class="card p-2 flex flex-col items-center text-center gap-1.5 press hover:border-teal/35">
+                  <span class="w-9 h-9 rounded-xl bg-teal-soft text-teal flex items-center justify-center">${I(d.icon, 'w-4 h-4')}</span>
+                  <span class="text-[10.5px] font-bold text-label leading-tight line-clamp-2">${d.short}</span>
+                </button>
+              `).join('')}
+            </div>
+          </section>
+
+          <!-- Recommended for Your Vehicle -->
+          ${recommended.length ? `
+            <section class="space-y-2">
+              <div class="flex items-center justify-between px-0.5">
+                <div>
+                  <h2 class="font-display text-[15px] font-bold text-label">Recommended for ${esc(v ? v.short : 'Your Car')}</h2>
+                  <p class="text-[10.5px] text-label2">Verified fit for ${esc(v ? `${v.variant} • ${v.year}` : '')}</p>
+                </div>
+                <button onclick="state.storeFilters.onlyCompatible=true; openStorePlp('all','all','');" class="text-[12px] font-bold text-teal press">See all</button>
+              </div>
+              <div class="store-hscroll">${recommended.map(p => storeProductCard(p, true)).join('')}</div>
+            </section>
+          ` : ''}
+
+          <!-- EV Essentials -->
+          <section class="space-y-2">
+            <div class="flex items-center justify-between px-0.5">
+              <h2 class="font-display text-[15px] font-bold text-label">EV Essentials &amp; Charging</h2>
+              <button onclick="openShop('ev-charging')" class="text-[12px] font-bold text-teal press">View all</button>
+            </div>
+            <div class="store-hscroll">${evEssentials.map(p => storeProductCard(p, true)).join('')}</div>
+          </section>
+
+          <!-- Offers & Deals Banner -->
+          <div class="card p-3.5 border-coral/30 bg-coral/5 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-9 h-9 rounded-xl bg-coral text-white flex items-center justify-center shrink-0">${I('tag', 'w-4 h-4')}</span>
+              <div class="min-w-0">
+                <div class="text-[12.5px] font-bold text-label">Use code <span class="text-coral font-extrabold">VOLT10</span> for 10% Off</div>
+                <div class="text-[10.5px] text-label2 truncate">Plus free shipping on demo orders ₹999+</div>
+              </div>
+            </div>
+            <button onclick="openStorePlp('all','all','')" class="chip bg-coral text-white text-[11px] font-bold shrink-0 press">Shop Deals</button>
+          </div>
+
+          <!-- Best Sellers -->
+          <section class="space-y-2">
+            <div class="flex items-center justify-between px-0.5">
+              <h2 class="font-display text-[15px] font-bold text-label">Best Sellers</h2>
+              <button onclick="state.storeSort='popular'; openStorePlp('all','all','');" class="text-[12px] font-bold text-teal press">View all</button>
+            </div>
+            <div class="store-hscroll">${bestSellers.map(p => storeProductCard(p, true)).join('')}</div>
+          </section>
+
+          <!-- Trending Products -->
+          <section class="space-y-2">
+            <div class="flex items-center justify-between px-0.5">
+              <h2 class="font-display text-[15px] font-bold text-label">Trending Now</h2>
+              <button onclick="openStorePlp('all','all','')" class="text-[12px] font-bold text-teal press">Explore</button>
+            </div>
+            <div class="store-hscroll">${trending.map(p => storeProductCard(p, true)).join('')}</div>
+          </section>
+
+          <!-- Spare Parts Collection -->
+          <section class="space-y-2">
+            <div class="flex items-center justify-between px-0.5">
+              <h2 class="font-display text-[15px] font-bold text-label">Spare Parts &amp; Components</h2>
+              <button onclick="openShop('spare-parts')" class="text-[12px] font-bold text-teal press">View all</button>
+            </div>
+            <div class="store-hscroll">${spareParts.map(p => storeProductCard(p, true)).join('')}</div>
+          </section>
+
+          <!-- Car Care Collection -->
+          <section class="space-y-2">
+            <div class="flex items-center justify-between px-0.5">
+              <h2 class="font-display text-[15px] font-bold text-label">Car Care &amp; Detailing</h2>
+              <button onclick="openShop('car-care')" class="text-[12px] font-bold text-teal press">View all</button>
+            </div>
+            <div class="store-hscroll">${carCare.map(p => storeProductCard(p, true)).join('')}</div>
+          </section>
+
+          <!-- Recently Viewed -->
+          ${recentItems.length ? `
+            <section class="space-y-2">
+              <h2 class="font-display text-[15px] font-bold text-label px-0.5">Recently Viewed</h2>
+              <div class="store-hscroll">${recentItems.map(p => storeProductCard(p, true)).join('')}</div>
+            </section>
+          ` : ''}
+
+          <p class="px-1 text-[10px] leading-relaxed text-label3 text-center">My Fuel EV • VoltIndia Store Demo • All prices, stock &amp; orders are simulated locally.</p>
+          ${shopCartCount() ? `<button onclick="go('16')" class="btn w-full min-h-[48px] shadow-lg sticky bottom-4 z-20">${I('shoppingBag', 'w-4 h-4')} View Cart · ${shopCartCount()} ${shopCartCount() === 1 ? 'item' : 'items'} · ${formatShopMoney(shopCartTotal())}</button>` : ''}
+        </div>
+      `;
+    }
+
+    // 16 — SHOPPING CART (COUPONS, GST, DELIVERY, WISHLIST MOVE)
     function screen16() {
       const items = shopCartLines();
+      const totals = calculateStoreTotals();
+      const freeShipRemaining = Math.max(0, 999 - (totals.itemTotal - totals.couponDiscount));
       return `
-        <div class="screen pt-[54px] px-4 pb-8 space-y-4">
-          <div class="flex items-center justify-between">
-            <button onclick="back()" aria-label="Back to shop" class="navbtn min-h-[44px] pr-2 flex items-center gap-1.5 text-label font-bold text-[17px] press">
-              ${I('chevL', 'w-5 h-5', 2.2)}<span>Back</span>
-            </button>
-            <span class="text-[12px] font-semibold text-label2">${shopCartCount()} ${shopCartCount() === 1 ? 'item' : 'items'}</span>
-          </div>
-          <div class="px-1 space-y-1">
-            <div class="eyebrow text-teal">Your selection</div>
-            <h1 class="font-display text-[21px] font-bold tracking-tight text-label">Shopping cart</h1>
-          </div>
+        <div class="screen pt-[52px] px-4 pb-8 space-y-4">
+          ${storeTopBar('Shopping Cart')}
+
           ${items.length ? `
+            <div class="rounded-2xl bg-teal-soft/60 px-3.5 py-2.5 text-[11.5px] font-semibold text-teal flex items-center gap-2">
+              ${I('truck', 'w-4 h-4 shrink-0')}
+              <span>${freeShipRemaining === 0 ? 'You unlocked FREE standard delivery!' : `Add ${formatShopMoney(freeShipRemaining)} more for FREE standard delivery`}</span>
+            </div>
+
             <div class="space-y-2.5">
               ${items.map(item => `
-                <article class="card p-3 flex items-center gap-3">
-                  <div class="w-14 h-14 rounded-xl bg-slate-50 border border-slate-200/60 p-1 flex items-center justify-center shrink-0 overflow-hidden">
-                    <img src="${item.image}" alt="${item.name}" class="w-full h-full object-contain" />
+                <article class="card p-3 space-y-2.5">
+                  <div class="flex items-start gap-3">
+                    <div class="w-16 h-16 store-img-box rounded-xl p-1.5 flex items-center justify-center shrink-0 overflow-hidden cursor-pointer" onclick="openProductDetail('${item.id}')">
+                      <img src="${item.image}" alt="${esc(item.name)}" class="w-full h-full object-contain" />
+                    </div>
+                    <div class="min-w-0 flex-1">
+                      <div class="text-[10px] font-bold text-label3 uppercase">${esc(item.brand)}</div>
+                      <h2 class="text-[13px] font-bold text-label leading-tight cursor-pointer" onclick="openProductDetail('${item.id}')">${esc(item.name)}</h2>
+                      ${item.variantLabel ? `<div class="text-[10.5px] text-teal font-semibold mt-0.5">Option: ${esc(item.variantLabel)}</div>` : ''}
+                      <div class="mt-1 flex items-baseline gap-1.5">
+                        <span class="text-[13.5px] font-extrabold text-label num">${formatShopMoney(item.unitPrice * item.quantity)}</span>
+                        <span class="text-[10.5px] text-label3">${formatShopMoney(item.unitPrice)} each</span>
+                      </div>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                      <button onclick="changeShopQuantity('${item.cartKey}', -1)" class="w-8 h-8 rounded-full bg-fill text-label font-bold text-[16px] press">−</button>
+                      <span class="w-5 text-center text-[13px] font-bold num">${item.quantity}</span>
+                      <button onclick="changeShopQuantity('${item.cartKey}', 1)" class="w-8 h-8 rounded-full bg-fill text-label font-bold text-[16px] press">+</button>
+                    </div>
                   </div>
-                  <div class="min-w-0 flex-1">
-                    <h2 class="text-[13px] font-bold text-label leading-tight">${item.name}</h2>
-                    <p class="mt-0.5 text-[11px] text-label2">${formatShopMoney(item.price)} each</p>
-                  </div>
-                  <div class="flex items-center gap-2">
-                    <button onclick="changeShopQuantity('${item.id}', -1)" aria-label="Remove one ${item.name}" class="w-9 h-9 rounded-full bg-fill text-label font-bold text-[17px] press">−</button>
-                    <span class="w-5 text-center text-[13px] font-semibold num" aria-label="Quantity">${item.quantity}</span>
-                    <button onclick="changeShopQuantity('${item.id}', 1)" aria-label="Add one ${item.name}" class="w-9 h-9 rounded-full bg-fill text-label font-bold text-[17px] press">+</button>
+                  <div class="hair"></div>
+                  <div class="flex items-center justify-between text-[11px] font-semibold">
+                    <button onclick="moveCartToWishlist('${item.cartKey}')" class="text-teal flex items-center gap-1 press">${I('heart', 'w-3.5 h-3.5')} Save to Wishlist</button>
+                    <button onclick="removeCartItem('${item.cartKey}')" class="text-coral press">Remove</button>
                   </div>
                 </article>
               `).join('')}
             </div>
-            <div class="card p-4 space-y-3">
-              <div class="flex justify-between text-[13px]"><span class="text-label2">Demo subtotal</span><span class="font-bold text-label num">${formatShopMoney(shopCartTotal())}</span></div>
-              <p class="text-[11px] leading-relaxed text-label2">Sample prices only. This demo does not collect payment or arrange delivery.</p>
+
+            <!-- Coupon Box -->
+            <div class="card p-3.5 space-y-2">
+              <div class="text-[12px] font-bold text-label flex items-center gap-1.5">${I('tag', 'w-4 h-4 text-teal')} Apply Coupon</div>
+              <div class="flex gap-2">
+                <input id="cart-coupon-input" type="text" value="${esc(state.couponDraft || state.appliedCoupon || '')}" oninput="state.couponDraft=this.value" placeholder="Try VOLT10, EVCARE15, FIRST100" class="flex-1 rounded-xl bg-fill border border-line px-3 py-2 text-[12.5px] text-label uppercase" />
+                ${state.appliedCoupon
+                  ? `<button onclick="removeStoreCoupon()" class="px-3.5 rounded-xl bg-coral/15 text-coral text-[12px] font-bold press">Remove</button>`
+                  : `<button onclick="applyStoreCoupon()" class="px-4 rounded-xl bg-teal text-white text-[12px] font-bold press">Apply</button>`
+                }
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                ${STORE_COUPONS.map(c => `<button type="button" onclick="applyStoreCoupon('${c.code}')" class="text-[10px] font-bold px-2 py-1 rounded-lg bg-teal-soft text-teal press">${c.code}</button>`).join('')}
+              </div>
             </div>
-            <button onclick="placeShopOrder()" class="btn w-full min-h-[48px]">Place demo order · ${formatShopMoney(shopCartTotal())}</button>
+
+            <!-- Price Breakdown -->
+            <div class="card p-4 space-y-2 text-[12.5px]">
+              <div class="flex justify-between"><span class="text-label2">Item Total (${shopCartCount()} items)</span><span class="font-semibold text-label num">${formatShopMoney(totals.itemTotal)}</span></div>
+              ${totals.mrpSavings > 0 ? `<div class="flex justify-between text-teal"><span>MRP Savings</span><span class="font-bold num">−${formatShopMoney(totals.mrpSavings)}</span></div>` : ''}
+              ${totals.couponDiscount > 0 ? `<div class="flex justify-between text-teal"><span>Coupon (${state.appliedCoupon})</span><span class="font-bold num">−${formatShopMoney(totals.couponDiscount)}</span></div>` : ''}
+              <div class="flex justify-between"><span class="text-label2">Delivery Fee</span><span class="font-semibold text-label num">${totals.deliveryFee === 0 ? 'FREE' : formatShopMoney(totals.deliveryFee)}</span></div>
+              <div class="flex justify-between"><span class="text-label2">Included GST (18%)</span><span class="font-semibold text-label2 num">${formatShopMoney(totals.gstIncluded)}</span></div>
+              <div class="hair my-1"></div>
+              <div class="flex justify-between text-[15px]"><span class="font-extrabold text-label">Grand Total</span><span class="font-extrabold text-teal num">${formatShopMoney(totals.grandTotal)}</span></div>
+            </div>
+
+            <button onclick="go('26')" class="btn w-full min-h-[48px]">Proceed to Checkout · ${formatShopMoney(totals.grandTotal)}</button>
           ` : `
             <div class="card p-6 text-center space-y-3">
               <span class="mx-auto w-12 h-12 rounded-2xl bg-teal-soft text-teal flex items-center justify-center">${I('shoppingBag', 'w-5 h-5')}</span>
               <h2 class="text-[15px] font-bold text-label">Your cart is empty</h2>
-              <p class="text-[12px] text-label2">Browse accessories or car-care essentials to get started.</p>
-              <button onclick="go('15')" class="btn min-h-[44px]">Browse the shop</button>
+              <p class="text-[12px] text-label2">Browse VoltIndia Store departments or your saved Wishlist.</p>
+              <div class="flex gap-2 justify-center">
+                <button onclick="go('15')" class="btn min-h-[44px]">Browse Store</button>
+                <button onclick="go('25')" class="btn-outline min-h-[44px] px-4 rounded-2xl font-bold text-[13px]">Wishlist (${state.storeWishlist.length})</button>
+              </div>
             </div>
           `}
         </div>
       `;
     }
 
+    // 17 — ORDER CONFIRMATION
     function screen17() {
-      const order = state.lastShopOrder;
+      const order = state.lastShopOrder || state.storeOrders[0];
       return `
-        <div class="screen pt-[54px] px-4 pb-8 space-y-4">
-          <div class="flex items-center">
-            <button onclick="back()" aria-label="Back" class="navbtn min-h-[44px] pr-2 flex items-center gap-1.5 text-label font-bold text-[17px] press">
-              ${I('chevL', 'w-5 h-5', 2.2)}<span>Back</span>
+        <div class="screen pt-[52px] px-4 pb-8 space-y-4">
+          ${storeTopBar('Order Confirmed', "go('15','pop',{reset:true})")}
+          ${order ? `
+            <div class="card p-5 text-center space-y-2.5">
+              <span class="mx-auto w-14 h-14 rounded-full bg-teal-soft text-teal flex items-center justify-center">${I('check', 'w-6 h-6', 2.2)}</span>
+              <div class="eyebrow text-teal">Demo Order Confirmed</div>
+              <h1 class="font-display text-[20px] font-bold text-label">Thank you for shopping!</h1>
+              <p class="text-[12px] text-label2">Order Reference: <strong class="text-label">${esc(order.id)}</strong></p>
+            </div>
+            ${order.address ? `
+              <div class="card p-3.5 space-y-1">
+                <div class="text-[11px] font-bold text-teal uppercase">Delivering To (${esc(order.address.label)})</div>
+                <div class="text-[13px] font-bold text-label">${esc(order.address.name)} • ${esc(order.address.phone)}</div>
+                <div class="text-[11.5px] text-label2">${esc(order.address.line1)}, ${esc(order.address.city)} - ${esc(order.address.pincode)}</div>
+                <div class="text-[11px] text-label2 pt-1">Payment: <strong class="text-label">${esc(order.paymentMethod || 'Demo UPI')}</strong></div>
+              </div>
+            ` : ''}
+            <div class="card p-4 space-y-2.5">
+              <h2 class="text-[13px] font-bold text-label">Items (${order.items.length})</h2>
+              ${order.items.map(item => `
+                <div class="flex items-center justify-between gap-2 text-[12px]">
+                  <span class="text-label2 truncate">${esc(item.name)}${item.variantLabel ? ` (${esc(item.variantLabel)})` : ''} × ${item.quantity}</span>
+                  <span class="font-bold text-label num shrink-0">${formatShopMoney(item.price * item.quantity)}</span>
+                </div>
+              `).join('')}
+              <div class="hair"></div>
+              <div class="flex justify-between text-[12px]"><span class="text-label2">Item Total</span><span class="num">${formatShopMoney(order.itemTotal || order.total)}</span></div>
+              ${order.couponDiscount ? `<div class="flex justify-between text-[12px] text-teal"><span>Coupon Discount</span><span class="num">−${formatShopMoney(order.couponDiscount)}</span></div>` : ''}
+              <div class="flex justify-between text-[12px]"><span class="text-label2">Delivery Fee</span><span class="num">${order.deliveryFee ? formatShopMoney(order.deliveryFee) : 'FREE'}</span></div>
+              <div class="flex justify-between text-[12px]"><span class="text-label2">Included GST (18%)</span><span class="num">${formatShopMoney(order.gstIncluded || 0)}</span></div>
+              <div class="flex justify-between text-[14.5px] pt-1"><span class="font-extrabold text-label">Grand Total</span><span class="font-extrabold text-teal num">${formatShopMoney(order.total)}</span></div>
+            </div>
+            <div class="rounded-2xl bg-teal-soft/60 p-3 text-[11px] leading-relaxed text-label2">Simulated demo order stored locally in your browser. No real payment or shipment was created.</div>
+            <button onclick="state.selectedOrderId='${order.id}'; go('28');" class="btn w-full min-h-[48px]">${I('package', 'w-4 h-4')} Track Order</button>
+            <button onclick="go('15','pop',{reset:true})" class="w-full min-h-[42px] text-[12.5px] font-bold text-teal">Continue Shopping</button>
+          ` : `<div class="card p-6 text-center"><button onclick="go('15')" class="btn">Back to Store</button></div>`}
+        </div>
+      `;
+    }
+
+    // 22 — ALL CATEGORIES (8 DEPARTMENTS + SUBCATEGORIES)
+    function screen22() {
+      return `
+        <div class="screen pt-[52px] px-4 pb-8 space-y-4">
+          ${storeTopBar('All Departments')}
+          <div class="px-1">
+            <h1 class="font-display text-[20px] font-bold text-label">8 Automotive Departments</h1>
+            <p class="text-[12px] text-label2">Select any department or subcategory to browse products</p>
+          </div>
+          <div class="space-y-3">
+            ${STORE_DEPARTMENTS.map(d => {
+              const count = SHOP_PRODUCTS.filter(p => p.dept === d.id).length;
+              return `
+                <div class="card p-3.5 space-y-2.5">
+                  <button onclick="openShop('${d.id}')" class="w-full flex items-center gap-3 text-left press">
+                    <span class="w-10 h-10 rounded-xl bg-teal-soft text-teal flex items-center justify-center shrink-0">${I(d.icon, 'w-5 h-5')}</span>
+                    <div class="flex-1 min-w-0">
+                      <div class="text-[13.5px] font-bold text-label">${d.name} <span class="text-[11px] font-semibold text-teal">(${count})</span></div>
+                      <div class="text-[11px] text-label2 truncate">${d.desc}</div>
+                    </div>
+                    ${I('chevR', 'w-4 h-4 text-label3')}
+                  </button>
+                  <div class="flex flex-wrap gap-1.5">
+                    ${d.subcats.map(sc => `<button onclick="openShop('${d.id}','${sc}')" class="px-2.5 py-1 rounded-xl bg-fill text-[11px] font-semibold text-label2 hover:text-teal press">${sc}</button>`).join('')}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // 23 — PRODUCT LISTING & SEARCH (2-COL GRID, FILTERS, SORT, FITMENT)
+    function screen23() {
+      const v = activeVehicle();
+      const dept = STORE_DEPARTMENTS.find(d => d.id === state.storeSelectedDept);
+      const list = getFilteredStoreProducts();
+      const f = state.storeFilters;
+      return `
+        <div class="screen pt-[52px] px-4 pb-8 space-y-3.5">
+          ${storeTopBar(dept ? dept.short : 'All Products')}
+
+          <!-- Search + Active Vehicle Bar -->
+          <div class="flex items-center gap-2">
+            <div class="flex-1 flex items-center gap-2 rounded-2xl bg-surface border border-line px-3 py-2">
+              ${I('search', 'w-4 h-4 text-label3 shrink-0')}
+              <input id="plp-search-input" type="search" value="${esc(state.storeSearchQuery)}" oninput="state.storeSearchQuery=this.value; render();" placeholder="Search in ${dept ? dept.short : 'Store'}..." class="w-full bg-transparent text-[12.5px] text-label outline-none" />
+              ${state.storeSearchQuery ? `<button onclick="state.storeSearchQuery=''; render();" class="text-label3">${I('close', 'w-3.5 h-3.5')}</button>` : ''}
+            </div>
+            <button onclick="openStoreFilterSheet()" class="min-h-[40px] px-3 rounded-2xl bg-surface border border-line text-[12px] font-bold text-label flex items-center gap-1.5 press">
+              ${I('filter', 'w-4 h-4 text-teal')}<span>Filter</span>
             </button>
           </div>
-          ${order ? `
-            <div class="card p-5 text-center space-y-3">
-              <span class="mx-auto w-14 h-14 rounded-full bg-teal-soft text-teal flex items-center justify-center">${I('check', 'w-6 h-6', 2.2)}</span>
-              <div>
-                <div class="eyebrow text-teal">Demo order recorded</div>
-                <h1 class="mt-1 font-display text-[21px] font-bold tracking-tight text-label">Thanks for trying the shop</h1>
-                <p class="mt-1 text-[12px] text-label2">Reference ${order.id}</p>
-              </div>
+
+          <!-- Compatibility & Sort Controls -->
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <button onclick="state.storeFilters.onlyCompatible=!state.storeFilters.onlyCompatible; render();" class="chip text-[11px] font-bold ${f.onlyCompatible ? 'bg-teal text-white' : 'bg-fill text-label2'} press">
+              ${f.onlyCompatible ? '✓ ' : ''}Fits ${esc(v ? v.short : 'Vehicle')}
+            </button>
+            <select onchange="state.storeSort=this.value; render();" aria-label="Sort products" class="rounded-xl bg-fill border border-line px-2.5 py-1.5 text-[11.5px] font-bold text-label">
+              <option value="recommended" ${state.storeSort === 'recommended' ? 'selected' : ''}>Sort: Recommended</option>
+              <option value="popular" ${state.storeSort === 'popular' ? 'selected' : ''}>Sort: Popularity</option>
+              <option value="price_asc" ${state.storeSort === 'price_asc' ? 'selected' : ''}>Price: Low to High</option>
+              <option value="price_desc" ${state.storeSort === 'price_desc' ? 'selected' : ''}>Price: High to Low</option>
+              <option value="rating" ${state.storeSort === 'rating' ? 'selected' : ''}>Highest Rated</option>
+            </select>
+          </div>
+
+          <!-- Department Pills -->
+          <div class="store-hscroll">
+            <button onclick="state.storeSelectedDept='all'; state.storeSelectedSubcat='all'; render();" class="chip text-[11px] font-bold ${state.storeSelectedDept === 'all' ? 'bg-teal text-white' : 'bg-fill text-label2'}">All</button>
+            ${STORE_DEPARTMENTS.map(d => `<button onclick="state.storeSelectedDept='${d.id}'; state.storeSelectedSubcat='all'; render();" class="chip text-[11px] font-bold ${state.storeSelectedDept === d.id ? 'bg-teal text-white' : 'bg-fill text-label2'}">${d.short}</button>`).join('')}
+          </div>
+
+          <div class="text-[11px] font-semibold text-label2 px-0.5">Showing ${list.length} ${list.length === 1 ? 'product' : 'products'}${state.storeSelectedSubcat !== 'all' ? ` in ${esc(state.storeSelectedSubcat)}` : ''}</div>
+
+          ${list.length ? `
+            <div class="grid grid-cols-2 gap-2.5">
+              ${list.map(p => storeProductCard(p, false)).join('')}
             </div>
-            <div class="card p-4 space-y-3">
-              <h2 class="text-[13px] font-bold text-label">Order summary</h2>
-              ${order.items.map(item => `<div class="flex items-center justify-between gap-3 text-[12px]">
-                <div class="flex items-center gap-2 min-w-0">
-                  <div class="w-7 h-7 rounded-lg bg-slate-50 border border-slate-200/60 p-0.5 shrink-0 flex items-center justify-center overflow-hidden">
-                    <img src="${item.image}" alt="${item.name}" class="w-full h-full object-contain" />
-                  </div>
-                  <span class="text-label2 truncate">${item.name} × ${item.quantity}</span>
-                </div>
-                <span class="font-bold text-label num shrink-0">${formatShopMoney(item.price * item.quantity)}</span>
-              </div>`).join('')}
-              <div class="hair"></div>
-              <div class="flex justify-between text-[14px]"><span class="font-bold text-label">Demo total</span><span class="font-bold text-teal num">${formatShopMoney(order.total)}</span></div>
-            </div>
-            <div class="rounded-2xl bg-teal-soft/60 p-3.5 text-[11px] leading-relaxed text-label2" role="status">This is a local demo only. No payment was taken and no order, delivery, or personal information was sent anywhere.</div>
-            <button onclick="continueShopFromOrder()" class="btn w-full min-h-[48px]">Continue shopping</button>
-            <button onclick="returnToMoreFromOrder()" class="w-full min-h-[44px] text-[12px] font-semibold text-teal">Back to services</button>
           ` : `
-            <div class="card p-6 text-center space-y-3">
-              <h1 class="font-display text-[18px] font-bold text-label">No demo order to show</h1>
-              <p class="text-[12px] text-label2">Your order summary is not available in this session.</p>
-              <button onclick="go('15')" class="btn min-h-[44px]">Return to shop</button>
+            <div class="card p-6 text-center space-y-2.5">
+              <div class="text-[14px] font-bold text-label">No matching products found</div>
+              <p class="text-[11.5px] text-label2">Try clearing search or disabling the strict vehicle filter to see universal products.</p>
+              <button onclick="state.storeSearchQuery=''; state.storeSelectedSubcat='all'; state.storeFilters={brand:'all',maxPrice:30000,onlyCompatible:false,includeUniversal:true,minRating:0,inStockOnly:false}; render();" class="btn min-h-[42px]">Reset Filters</button>
             </div>
           `}
+        </div>
+      `;
+    }
+
+    // 24 — PRODUCT DETAILS PAGE (PDP)
+    function screen24() {
+      const p = SHOP_PRODUCTS.find(x => x.id === state.selectedProductId) || SHOP_PRODUCTS[0];
+      const v = activeVehicle();
+      const fit = checkProductFitment(p, v);
+      const wished = state.storeWishlist.includes(p.id);
+      const variants = p.variants || [];
+      const activeVar = variants[state.selectedVariantIdx] || null;
+      const unitPrice = p.price + (activeVar ? activeVar.priceDelta : 0);
+      const disc = productDiscountPct({ ...p, price: unitPrice });
+      const gallery = (p.gallery && p.gallery.length) ? p.gallery : [p.image];
+      const related = SHOP_PRODUCTS.filter(x => x.dept === p.dept && x.id !== p.id).slice(0, 5);
+
+      return `
+        <div class="screen pt-[52px] px-4 pb-24 space-y-4">
+          ${storeTopBar('Product Details')}
+
+          <!-- Gallery -->
+          <div class="card p-4 space-y-3">
+            <div class="relative store-img-box rounded-2xl h-[210px] p-4 flex items-center justify-center overflow-hidden">
+              <img src="${gallery[state.selectedGalleryIdx % gallery.length]}" alt="${esc(p.name)}" class="max-h-full max-w-full object-contain" />
+              ${disc > 0 ? `<span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-lg bg-coral text-white text-[11px] font-extrabold">-${disc}% OFF</span>` : ''}
+              <button onclick="toggleWishlist('${p.id}')" aria-label="Wishlist" class="absolute top-2.5 right-2.5 w-9 h-9 rounded-full bg-surface border border-line flex items-center justify-center ${wished ? 'text-coral' : 'text-label2'} press">
+                ${I(wished ? 'heartFill' : 'heart', 'w-4 h-4')}
+              </button>
+            </div>
+            ${gallery.length > 1 ? `
+              <div class="flex gap-2 justify-center">
+                ${gallery.map((img, i) => `<button onclick="state.selectedGalleryIdx=${i}; render();" class="w-12 h-12 rounded-xl store-img-box p-1 ${i === state.selectedGalleryIdx ? 'border-teal ring-2 ring-teal/30' : ''}"><img src="${img}" class="w-full h-full object-contain" /></button>`).join('')}
+              </div>
+            ` : ''}
+          </div>
+
+          <!-- Title, Brand, Price -->
+          <div class="space-y-2 px-0.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="eyebrow text-teal">${esc(p.brand)} • ${esc(p.partType || 'Genuine')}</span>
+              <span class="chip bg-fill text-[11px] font-bold text-label flex items-center gap-1">${I('star', 'w-3.5 h-3.5 text-amber-500')} ${p.rating} (${p.reviewsCount})</span>
+            </div>
+            <h1 class="font-display text-[19px] font-extrabold text-label leading-snug">${esc(p.name)}</h1>
+            <div class="flex items-baseline gap-2">
+              <span class="text-[22px] font-extrabold text-label num">${formatShopMoney(unitPrice)}</span>
+              ${p.mrp > unitPrice ? `<span class="text-[13px] text-label3 line-through num">${formatShopMoney(p.mrp)}</span>` : ''}
+              <span class="text-[11px] text-label2">Incl. of all taxes (GST)</span>
+            </div>
+          </div>
+
+          <!-- Vehicle Compatibility Widget -->
+          <div class="card p-3.5 space-y-2 ${fit.status === 'fits' ? 'border-teal/35 bg-teal-soft/35' : fit.status === 'unverified' ? 'border-coral/35 bg-coral/5' : ''}">
+            <div class="flex items-center justify-between gap-2">
+              <div class="text-[12.5px] font-bold ${fit.status === 'fits' ? 'text-teal' : fit.status === 'unverified' ? 'text-coral' : 'text-label'}">
+                ${fit.status === 'fits' ? `✓ Confirmed fit for ${esc(v.name)} (${esc(v.variant)}, ${v.year})` : fit.status === 'universal' ? '✓ Universal Fit — Works across EV, Petrol, Diesel & Hybrid' : `⚠ Compatibility Not Verified for ${esc(v ? v.name : 'Selected Vehicle')}`}
+              </div>
+              <button onclick="openGarageSelectorSheet()" class="text-[11px] font-bold text-teal shrink-0 press">Switch</button>
+            </div>
+            ${p.compatibleVehicles && p.compatibleVehicles.length ? `
+              <div class="text-[11px] text-label2">
+                Supported models: ${p.compatibleVehicles.map(cv => {
+                  const m = VEHICLE_CATALOG.find(x => x.modelId === cv.modelId);
+                  return m ? `${m.manufacturer} ${m.model} (${cv.yearFrom}–${cv.yearTo})` : cv.modelId;
+                }).join(', ')}
+              </div>
+            ` : ''}
+          </div>
+
+          <!-- Variants -->
+          ${variants.length ? `
+            <div class="space-y-2">
+              <div class="text-[12px] font-bold text-label">Select Option</div>
+              <div class="flex flex-wrap gap-2">
+                ${variants.map((vr, idx) => `<button onclick="state.selectedVariantIdx=${idx}; render();" class="px-3.5 py-2 rounded-xl text-[12px] font-bold border ${state.selectedVariantIdx === idx ? 'bg-teal text-white border-teal' : 'bg-fill text-label border-line'} press">${esc(vr.label)}${vr.priceDelta ? ` (+${formatShopMoney(vr.priceDelta)})` : ''}</button>`).join('')}
+              </div>
+            </div>
+          ` : ''}
+
+          <!-- Description & Specs -->
+          <div class="card p-4 space-y-3">
+            <div>
+              <h2 class="text-[13px] font-bold text-label mb-1">Description</h2>
+              <p class="text-[12px] leading-relaxed text-label2">${esc(p.description)}</p>
+            </div>
+            <div class="hair"></div>
+            <div>
+              <h2 class="text-[13px] font-bold text-label mb-2">Specifications</h2>
+              <div class="space-y-1.5 text-[12px]">
+                ${Object.entries(p.specs || {}).map(([k, val]) => `<div class="flex justify-between gap-3"><span class="text-label2">${esc(k)}</span><span class="font-semibold text-label text-right">${esc(val)}</span></div>`).join('')}
+              </div>
+            </div>
+            ${p.chargerSpecs ? `
+              <div class="hair"></div>
+              <div class="space-y-1.5 text-[12px]">
+                <div class="text-[12.5px] font-bold text-teal">EV Charger Technical Details</div>
+                <div class="flex justify-between"><span class="text-label2">Connector</span><span class="font-semibold text-label">${esc(p.chargerSpecs.connector)}</span></div>
+                <div class="flex justify-between"><span class="text-label2">Output</span><span class="font-semibold text-label">${esc(p.chargerSpecs.power)} (${esc(p.chargerSpecs.voltageCurrent)})</span></div>
+                <div class="flex justify-between"><span class="text-label2">Installation</span><span class="font-semibold text-label text-right">${esc(p.chargerSpecs.installation)}</span></div>
+              </div>
+            ` : ''}
+            ${p.sparePartSpecs ? `
+              <div class="hair"></div>
+              <div class="space-y-1.5 text-[12px]">
+                <div class="text-[12.5px] font-bold text-teal">Spare Part OEM Details</div>
+                <div class="flex justify-between"><span class="text-label2">OEM Part No.</span><span class="font-semibold text-label">${esc(p.sparePartSpecs.oemPartNo)}</span></div>
+                <div class="flex justify-between"><span class="text-label2">Replacement</span><span class="font-semibold text-label">${esc(p.sparePartSpecs.replacementInterval)}</span></div>
+              </div>
+            ` : ''}
+            <div class="hair"></div>
+            <div class="flex items-center justify-between text-[11.5px]">
+              <span class="text-label2 flex items-center gap-1.5">${I('shieldCheck', 'w-4 h-4 text-teal')} ${esc(p.warranty || 'Standard Warranty')}</span>
+              <span class="text-teal font-bold">7-Day Replacement</span>
+            </div>
+          </div>
+
+          <!-- Related Products -->
+          ${related.length ? `
+            <section class="space-y-2">
+              <h2 class="font-display text-[15px] font-bold text-label">Related Products</h2>
+              <div class="store-hscroll">${related.map(rp => storeProductCard(rp, true)).join('')}</div>
+            </section>
+          ` : ''}
+
+          <!-- Sticky Buy Bar -->
+          <div class="fixed bottom-0 left-0 right-0 max-w-[430px] mx-auto bg-surface/95 backdrop-blur-md border-t border-line p-3 flex items-center gap-2 z-30">
+            <div class="flex items-center gap-1 bg-fill rounded-xl p-1">
+              <button onclick="state.pdpQty=Math.max(1,state.pdpQty-1); render();" class="w-8 h-8 rounded-lg bg-surface text-label font-bold press">−</button>
+              <span class="w-6 text-center text-[13px] font-bold num">${state.pdpQty}</span>
+              <button onclick="state.pdpQty=state.pdpQty+1; render();" class="w-8 h-8 rounded-lg bg-surface text-label font-bold press">+</button>
+            </div>
+            <button onclick="addShopProduct('${p.id}', state.pdpQty, ${activeVar ? `'${activeVar.id}'` : 'null'})" class="flex-1 min-h-[44px] rounded-2xl border border-teal text-teal font-bold text-[13px] press">Add to Cart</button>
+            <button onclick="buyNowProduct('${p.id}')" class="flex-1 btn min-h-[44px] text-[13px]">Buy Now</button>
+          </div>
+        </div>
+      `;
+    }
+
+    // 25 — WISHLIST
+    function screen25() {
+      const saved = state.storeWishlist.map(id => SHOP_PRODUCTS.find(p => p.id === id)).filter(Boolean);
+      return `
+        <div class="screen pt-[52px] px-4 pb-8 space-y-4">
+          ${storeTopBar(`Wishlist (${saved.length})`)}
+          ${saved.length ? `
+            <div class="space-y-2.5">
+              ${saved.map(p => `
+                <article class="card p-3 flex items-center gap-3">
+                  <div class="w-16 h-16 store-img-box rounded-xl p-1.5 flex items-center justify-center shrink-0 cursor-pointer" onclick="openProductDetail('${p.id}')">
+                    <img src="${p.image}" alt="${esc(p.name)}" class="w-full h-full object-contain" />
+                  </div>
+                  <div class="min-w-0 flex-1 cursor-pointer" onclick="openProductDetail('${p.id}')">
+                    <div class="text-[10px] font-bold text-label3 uppercase">${esc(p.brand)}</div>
+                    <h2 class="text-[13px] font-bold text-label truncate">${esc(p.name)}</h2>
+                    <div class="text-[13.5px] font-extrabold text-teal num mt-0.5">${formatShopMoney(p.price)}</div>
+                  </div>
+                  <div class="flex flex-col gap-1.5 shrink-0">
+                    <button onclick="addShopProduct('${p.id}', 1, null, true); toggleWishlist('${p.id}'); showBanner('Moved to Cart');" class="px-3 py-1.5 rounded-xl bg-teal text-white text-[11px] font-bold press">Move to Cart</button>
+                    <button onclick="toggleWishlist('${p.id}')" class="text-[11px] font-semibold text-coral text-center press">Remove</button>
+                  </div>
+                </article>
+              `).join('')}
+            </div>
+          ` : `
+            <div class="card p-6 text-center space-y-3">
+              <span class="mx-auto w-12 h-12 rounded-2xl bg-teal-soft text-teal flex items-center justify-center">${I('heart', 'w-5 h-5')}</span>
+              <h2 class="text-[15px] font-bold text-label">Your wishlist is empty</h2>
+              <p class="text-[12px] text-label2">Tap the heart icon on any product to save it for later.</p>
+              <button onclick="go('15')" class="btn min-h-[44px]">Explore Store</button>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    // 26 — CHECKOUT (ADDRESS, DELIVERY OPTIONS, SIMULATED PAYMENT)
+    function screen26() {
+      const items = shopCartLines();
+      const totals = calculateStoreTotals();
+      const payOpts = [
+        { id: 'upi', label: 'UPI (GPay / PhonePe / Paytm)', sub: 'Instant simulated demo' },
+        { id: 'card', label: 'Credit / Debit Card', sub: 'Visa, Mastercard, RuPay' },
+        { id: 'wallet', label: `My Fuel EV Wallet (${formatShopMoney(state.walletInr)})`, sub: 'Simulated wallet balance' },
+        { id: 'cod', label: 'Cash on Delivery', sub: 'Pay at doorstep (demo)' }
+      ];
+      return `
+        <div class="screen pt-[52px] px-4 pb-8 space-y-4">
+          ${storeTopBar('Checkout')}
+          <div class="rounded-2xl bg-teal-soft/60 p-3 text-[11px] leading-relaxed text-label2">
+            <strong>Demo Checkout:</strong> Payment, GST, and delivery are simulated locally. No real charge or dispatch occurs.
+          </div>
+
+          <!-- Delivery Address -->
+          <div class="card p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h2 class="text-[13px] font-bold text-label">Delivery Address</h2>
+              <button onclick="openAddAddressSheet()" class="text-[12px] font-bold text-teal press">+ Add Address</button>
+            </div>
+            <div class="space-y-2">
+              ${state.addresses.map(a => `
+                <button onclick="state.selectedAddressId='${a.id}'; saveStoreState(); render();" class="w-full p-2.5 rounded-2xl border ${state.selectedAddressId === a.id ? 'border-teal bg-teal-soft/40' : 'border-line bg-fill'} text-left press">
+                  <div class="flex items-center justify-between">
+                    <span class="text-[12px] font-bold text-label">${esc(a.label)} • ${esc(a.name)}</span>
+                    ${state.selectedAddressId === a.id ? `<span class="text-[10px] font-bold text-teal">Selected</span>` : ''}
+                  </div>
+                  <div class="text-[11px] text-label2 mt-0.5">${esc(a.line1)}, ${esc(a.city)} - ${esc(a.pincode)}</div>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Delivery Option -->
+          <div class="card p-3.5 space-y-2">
+            <h2 class="text-[13px] font-bold text-label">Delivery Speed</h2>
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="state.deliveryOption='standard'; render();" class="p-2.5 rounded-2xl border ${state.deliveryOption === 'standard' ? 'border-teal bg-teal-soft/40' : 'border-line bg-fill'} text-left press">
+                <div class="text-[12px] font-bold text-label">Standard (2–4 days)</div>
+                <div class="text-[11px] text-teal font-semibold">${(totals.itemTotal - totals.couponDiscount) >= 999 ? 'FREE' : '₹79'}</div>
+              </button>
+              <button onclick="state.deliveryOption='express'; render();" class="p-2.5 rounded-2xl border ${state.deliveryOption === 'express' ? 'border-teal bg-teal-soft/40' : 'border-line bg-fill'} text-left press">
+                <div class="text-[12px] font-bold text-label">Express (Next Day)</div>
+                <div class="text-[11px] text-label2 font-semibold">₹99</div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Simulated Payment Method -->
+          <div class="card p-3.5 space-y-2">
+            <h2 class="text-[13px] font-bold text-label">Simulated Payment Method</h2>
+            <div class="space-y-1.5">
+              ${payOpts.map(po => `
+                <button onclick="state.storePayMethod='${po.id}'; render();" class="w-full p-2.5 rounded-2xl border ${state.storePayMethod === po.id ? 'border-teal bg-teal-soft/40' : 'border-line bg-fill'} flex items-center justify-between text-left press">
+                  <div>
+                    <div class="text-[12.5px] font-bold text-label">${po.label}</div>
+                    <div class="text-[10.5px] text-label2">${po.sub}</div>
+                  </div>
+                  <span class="w-4 h-4 rounded-full border-2 ${state.storePayMethod === po.id ? 'border-teal bg-teal' : 'border-label3'}"></span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Summary -->
+          <div class="card p-3.5 space-y-1.5 text-[12px]">
+            <div class="flex justify-between"><span class="text-label2">Items (${items.length})</span><span class="num font-semibold">${formatShopMoney(totals.itemTotal)}</span></div>
+            ${totals.couponDiscount ? `<div class="flex justify-between text-teal"><span>Coupon Discount</span><span class="num font-bold">−${formatShopMoney(totals.couponDiscount)}</span></div>` : ''}
+            <div class="flex justify-between"><span class="text-label2">Delivery Fee</span><span class="num font-semibold">${totals.deliveryFee ? formatShopMoney(totals.deliveryFee) : 'FREE'}</span></div>
+            <div class="flex justify-between"><span class="text-label2">Included GST (18%)</span><span class="num">${formatShopMoney(totals.gstIncluded)}</span></div>
+            <div class="hair my-1"></div>
+            <div class="flex justify-between text-[15px]"><span class="font-extrabold text-label">Grand Total</span><span class="font-extrabold text-teal num">${formatShopMoney(totals.grandTotal)}</span></div>
+          </div>
+
+          <button onclick="placeShopOrder()" class="btn w-full min-h-[48px]">Place Demo Order · ${formatShopMoney(totals.grandTotal)}</button>
+        </div>
+      `;
+    }
+
+    // 27 — MY ORDERS
+    function screen27() {
+      const orders = state.storeOrders;
+      return `
+        <div class="screen pt-[52px] px-4 pb-8 space-y-4">
+          ${storeTopBar('My Store Orders')}
+          ${orders.length ? `
+            <div class="space-y-2.5">
+              ${orders.map(o => `
+                <button onclick="state.selectedOrderId='${o.id}'; go('28');" class="w-full card p-3.5 text-left space-y-2 press">
+                  <div class="flex items-center justify-between">
+                    <span class="text-[13px] font-extrabold text-label">${esc(o.id)}</span>
+                    <span class="chip text-[10.5px] font-bold ${o.cancelled ? 'bg-coral/15 text-coral' : 'bg-teal-soft text-teal'}">${esc(o.status)}</span>
+                  </div>
+                  <div class="text-[11.5px] text-label2 truncate">${o.items.map(i => `${i.name} × ${i.quantity}`).join(', ')}</div>
+                  <div class="flex items-center justify-between text-[12px] pt-1">
+                    <span class="text-label3">${esc(o.createdAt)}</span>
+                    <span class="font-extrabold text-label num">${formatShopMoney(o.total)}</span>
+                  </div>
+                </button>
+              `).join('')}
+            </div>
+          ` : `
+            <div class="card p-6 text-center space-y-3">
+              <span class="mx-auto w-12 h-12 rounded-2xl bg-teal-soft text-teal flex items-center justify-center">${I('package', 'w-5 h-5')}</span>
+              <h2 class="text-[15px] font-bold text-label">No Store Orders Yet</h2>
+              <p class="text-[12px] text-label2">Place a demo order in VoltIndia Store to track it here.</p>
+              <button onclick="go('15')" class="btn min-h-[44px]">Browse Store</button>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    // 28 — ORDER DETAILS & TRACKING
+    function screen28() {
+      const o = state.storeOrders.find(x => x.id === state.selectedOrderId) || state.storeOrders[0];
+      return `
+        <div class="screen pt-[52px] px-4 pb-8 space-y-4">
+          ${storeTopBar('Order Tracking')}
+          ${o ? `
+            <div class="card p-4 space-y-2">
+              <div class="flex items-center justify-between">
+                <div>
+                  <div class="text-[11px] font-bold text-label3">ORDER REFERENCE</div>
+                  <div class="text-[16px] font-extrabold text-label">${esc(o.id)}</div>
+                </div>
+                <span class="chip text-[11px] font-bold ${o.cancelled ? 'bg-coral/15 text-coral' : 'bg-teal-soft text-teal'}">${esc(o.status)}</span>
+              </div>
+              <div class="text-[11px] text-label2">${esc(o.createdAt)} • ${esc(o.paymentMethod || 'Demo Payment')}</div>
+            </div>
+
+            ${!o.cancelled ? `
+              <div class="card p-4 space-y-3">
+                <div class="flex items-center justify-between">
+                  <h2 class="text-[13px] font-bold text-label">Simulated Tracking Timeline</h2>
+                  ${o.statusIdx < ORDER_STAGES.length - 1 ? `<button onclick="advanceOrderStatus('${o.id}')" class="text-[11px] font-bold text-teal press">Simulate Next Stage →</button>` : ''}
+                </div>
+                <div class="space-y-2.5">
+                  ${ORDER_STAGES.map((st, idx) => {
+                    const done = idx <= o.statusIdx;
+                    return `
+                      <div class="flex items-center gap-3">
+                        <span class="w-6 h-6 rounded-full flex items-center justify-center text-[11px] font-bold ${done ? 'bg-teal text-white' : 'bg-fill text-label3'}">${done ? '✓' : idx + 1}</span>
+                        <span class="text-[12.5px] ${done ? 'font-bold text-label' : 'text-label3'}">${st}</span>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            ` : ''}
+
+            <div class="card p-4 space-y-2.5">
+              <h2 class="text-[13px] font-bold text-label">Ordered Items</h2>
+              ${o.items.map(i => `
+                <div class="flex items-center justify-between gap-2 text-[12px]">
+                  <span class="text-label2 truncate">${esc(i.name)} × ${i.quantity}</span>
+                  <span class="font-bold text-label num shrink-0">${formatShopMoney(i.price * i.quantity)}</span>
+                </div>
+              `).join('')}
+              <div class="hair"></div>
+              <div class="flex justify-between text-[14px]"><span class="font-extrabold text-label">Grand Total</span><span class="font-extrabold text-teal num">${formatShopMoney(o.total)}</span></div>
+            </div>
+
+            ${!o.cancelled && o.statusIdx < 3 ? `<button onclick="cancelStoreOrder('${o.id}')" class="w-full py-3 rounded-2xl border border-coral/35 text-coral text-[12.5px] font-bold press">Cancel Demo Order</button>` : ''}
+          ` : `<div class="card p-6 text-center"><button onclick="go('27')" class="btn">Back to Orders</button></div>`}
         </div>
       `;
     }
@@ -4628,8 +6180,8 @@
         { l: 'Towing', i: 'truck', fn: customerTest ? "showCustomerUnavailable('Towing')" : 'startTow()' },
         { l: 'Breakdown', i: 'breakdown', fn: customerTest ? "showCustomerUnavailable('Breakdown assistance')" : 'startTow()' },
         { l: 'Fuel & Gas', i: 'fuel', fn: customerTest ? "showCustomerUnavailable('Fuel & Gas')" : 'startFuel()' },
-        { l: 'Car Care', i: 'carCare', fn: customerTest ? "showCustomerUnavailable('Car care')" : "openShop('cleaning')" },
-        { l: 'Accessories', i: 'car', fn: customerTest ? "showCustomerUnavailable('Accessories')" : "openShop('accessories')" }
+        { l: 'Car Care', i: 'carCare', fn: customerTest ? "showCustomerUnavailable('Car care')" : "openShop('car-care')" },
+        { l: 'Store', i: 'store', fn: customerTest ? "showCustomerUnavailable('Store')" : "openShop('home')" }
       ];
       return `
       <div class="screen home-screen relative ${customerTest ? 'home-customer-test' : ''}">
@@ -6872,6 +8424,7 @@ function screen02() {
     const TABS = [
       { label: 'Home', id: '01', icon: 'home' },
       { label: 'Activity', id: '08', icon: 'activity' },
+      { label: 'Store', id: '15', icon: 'shoppingBag', isCenter: true },
       { label: 'My Vehicles', id: '09', icon: 'car' },
       { label: 'Account', id: '11', icon: 'user' }
     ];
@@ -6880,7 +8433,9 @@ function screen02() {
       '05': screen05, '06': screen06, '07': screen07, '08': screen08,
       '09': screen09, '10': screen10, '11': screen11, '12': screen12,
       '13': screen13, '14': screen14, '15': screen15, '16': screen16,
-      '17': screen17, '18': screen18, '19': screen19, '20': screen20, '21': screen21
+      '17': screen17, '18': screen18, '19': screen19, '20': screen20,
+      '21': screen21, '22': screen22, '23': screen23, '24': screen24,
+      '25': screen25, '26': screen26, '27': screen27, '28': screen28
     };
 
     let homeCardCarouselIndex = 0;
@@ -7202,8 +8757,16 @@ function screen02() {
         tabBar.style.gridTemplateColumns = `repeat(${visibleTabs.length}, minmax(0, 1fr))`;
         tabBar.innerHTML = visibleTabs.map(t => {
           const a = t.label === activeLabel;
+          const clickFn = t.isCenter ? `openShop('home')` : `goTab('${t.id}','${t.label}')`;
+          if (t.isCenter) {
+            return `
+            <button onclick="${clickFn}" ${a ? 'aria-current="page"' : ''} aria-label="Store" class="tab-store-center flex flex-col items-center justify-center transition-all duration-200 press">
+              ${I(t.icon, 'w-[22px] h-[22px]', 2)}
+              <span>${t.label}</span>
+            </button>`;
+          }
           return `
-          <button onclick="goTab('${t.id}','${t.label}')" ${a ? 'aria-current="page"' : ''} class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 py-1 transition-all duration-200 press ${a ? 'text-teal scale-105' : 'text-label2'}">
+          <button onclick="${clickFn}" ${a ? 'aria-current="page"' : ''} class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 py-1 transition-all duration-200 press ${a ? 'text-teal scale-105' : 'text-label2'}">
             ${I(t.icon, 'w-[22px] h-[22px]', a ? 2.2 : 1.7)}
             <span class="text-[10px] ${a ? 'font-bold' : 'font-medium'}">${t.label}</span>
           </button>`;
@@ -7240,6 +8803,7 @@ function screen02() {
     });
 
     window.addEventListener('DOMContentLoaded', () => {
+      loadStoreState();
       syncPlugToCar();
       render(true);
     });
