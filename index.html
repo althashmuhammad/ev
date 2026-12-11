@@ -1972,12 +1972,15 @@
     }
     .store-slider__slide {
       flex: 0 0 100%;
+      width: 100%;
+      min-width: 100%;
       aspect-ratio: 1200 / 552;
       display: block;
     }
     .store-slider__slide img {
       width: 100%;
       height: 100%;
+      aspect-ratio: 1200 / 552;
       object-fit: cover;
       display: block;
       pointer-events: none;
@@ -2541,14 +2544,14 @@
     ];
 
     const STORE_DEPARTMENTS = [
-      { id: 'car-accessories', name: 'Car Accessories', short: 'Accessories', icon: 'car', desc: '3D mats, seat covers, sunshades & organizers', subcats: ['Interior Accessories', 'Exterior Accessories', 'Seat Covers', 'Floor Mats', 'Organizers', 'Sunshades', 'Phone Holders', 'Steering Covers'] },
-      { id: 'spare-parts', name: 'Spare Parts & Components', short: 'Spare Parts', icon: 'wrench', desc: 'Brakes, filters, wipers, batteries & EV parts', subcats: ['Brake Pads and Discs', 'Air, Oil and Cabin Filters', 'Wipers', 'Batteries', 'Suspension', 'Lighting', 'EV Replacement Parts'] },
-      { id: 'ev-charging', name: 'EV Accessories & Charging', short: 'EV Charging', icon: 'plug', desc: 'Wallboxes, portable chargers, Type 2 & CCS2 cables', subcats: ['Home AC Wallboxes', 'Portable EV Chargers', 'Type 2 Cables', 'CCS2 Cables', 'Adapters', 'Connectors', 'Cable Organizers'] },
-      { id: 'electronics', name: 'Car Electronics & Gadgets', short: 'Electronics', icon: 'cpu', desc: 'Dashcams, TPMS, GPS trackers & wireless CarPlay', subcats: ['Dash Cameras', 'Infotainment', 'Reverse Cameras', 'Parking Sensors', 'GPS Trackers', 'TPMS', 'Car Audio', 'Wireless Chargers'] },
-      { id: 'car-care', name: 'Car Care & Detailing', short: 'Car Care', icon: 'sparkle', desc: 'Shampoos, ceramic sprays, microfibers & cleaners', subcats: ['Car Shampoo', 'Interior Cleaners', 'Exterior Cleaners', 'Microfiber Cloths', 'Ceramic Coating', 'Wax', 'Tyre Polish', 'Glass Cleaners'] },
-      { id: 'exterior-styling', name: 'Exterior Styling & Modification', short: 'Styling', icon: 'shield', desc: 'Door visors, mud flaps, chrome trims & decals', subcats: ['Door Visors', 'Mud Flaps', 'Chrome Accessories', 'Decals', 'Alloy Wheels', 'Spoilers', 'Body Kits'] },
-      { id: 'tools-emergency', name: 'Tools & Emergency Equipment', short: 'Tools & Safety', icon: 'battery12v', desc: 'Tyre inflators, jump starters, puncture & tow kits', subcats: ['Tyre Inflators', 'Jump Starters', 'Puncture Repair Kits', 'Emergency Toolkits', 'Tow Ropes', 'Safety Equipment'] },
-      { id: 'fluids-maintenance', name: 'Fluids & Maintenance', short: 'Fluids', icon: 'drop', desc: 'Engine oil, EV coolant, brake & washer fluids', subcats: ['Engine Oil', 'Coolant', 'Brake Fluid', 'Transmission Fluid', 'Washer Fluid', 'Grease', 'Maintenance Kits'] }
+      { id: 'car-accessories', name: 'Car Accessories', short: 'Accessories', icon: 'car', thumb: 'assets/products/real/seat-cover.png', desc: '3D mats, seat covers, sunshades & organizers', subcats: ['Interior Accessories', 'Exterior Accessories', 'Seat Covers', 'Floor Mats', 'Organizers', 'Sunshades', 'Phone Holders', 'Steering Covers'] },
+      { id: 'spare-parts', name: 'Spare Parts & Components', short: 'Spare Parts', icon: 'wrench', thumb: 'assets/products/real/brake-pads.jpg', desc: 'Brakes, filters, wipers, batteries & EV parts', subcats: ['Brake Pads and Discs', 'Air, Oil and Cabin Filters', 'Wipers', 'Batteries', 'Suspension', 'Lighting', 'EV Replacement Parts'] },
+      { id: 'ev-charging', name: 'EV Accessories & Charging', short: 'EV Charging', icon: 'plug', thumb: 'assets/products/real/home-wallbox-7kw.jpg', desc: 'Wallboxes, portable chargers, Type 2 & CCS2 cables', subcats: ['Home AC Wallboxes', 'Portable EV Chargers', 'Type 2 Cables', 'CCS2 Cables', 'Adapters', 'Connectors', 'Cable Organizers'] },
+      { id: 'electronics', name: 'Car Electronics & Gadgets', short: 'Electronics', icon: 'cpu', thumb: 'assets/products/real/infotainment-display.jpg', desc: 'Dashcams, TPMS, GPS trackers & wireless CarPlay', subcats: ['Dash Cameras', 'Infotainment', 'Reverse Cameras', 'Parking Sensors', 'GPS Trackers', 'TPMS', 'Car Audio', 'Wireless Chargers'] },
+      { id: 'car-care', name: 'Car Care & Detailing', short: 'Car Care', icon: 'sparkle', thumb: 'assets/products/real/detailing-kit-real.jpg', desc: 'Shampoos, ceramic sprays, microfibers & cleaners', subcats: ['Car Shampoo', 'Interior Cleaners', 'Exterior Cleaners', 'Microfiber Cloths', 'Ceramic Coating', 'Wax', 'Tyre Polish', 'Glass Cleaners'] },
+      { id: 'exterior-styling', name: 'Exterior Styling & Modification', short: 'Styling', icon: 'shield', thumb: 'assets/products/real/alloy-wheel.jpg', desc: 'Door visors, mud flaps, chrome trims & decals', subcats: ['Door Visors', 'Mud Flaps', 'Chrome Accessories', 'Decals', 'Alloy Wheels', 'Spoilers', 'Body Kits'] },
+      { id: 'tools-emergency', name: 'Tools & Emergency Equipment', short: 'Tools', icon: 'battery12v', thumb: 'assets/products/real/scissor-jack.jpg', desc: 'Tyre inflators, jump starters, puncture & tow kits', subcats: ['Tyre Inflators', 'Jump Starters', 'Puncture Repair Kits', 'Emergency Toolkits', 'Tow Ropes', 'Safety Equipment'] },
+      { id: 'fluids-maintenance', name: 'Fluids & Maintenance', short: 'Fluids', icon: 'drop', thumb: 'assets/products/real/liquid-wax-1l.png', desc: 'Engine oil, EV coolant, brake & washer fluids', subcats: ['Engine Oil', 'Coolant', 'Brake Fluid', 'Transmission Fluid', 'Washer Fluid', 'Grease', 'Maintenance Kits'] }
     ];
 
     const STORE_COUPONS = [
@@ -5289,41 +5292,73 @@
       const wished = state.storeWishlist.includes(product.id);
       const disc = productDiscountPct(product);
       const qty = state.shopCart[product.id] || 0;
+      const reviewsFmt = product.reviewsCount >= 1000 ? `${(product.reviewsCount / 1000).toFixed(1)}K` : product.reviewsCount;
       return `
-        <article class="card p-2.5 flex flex-col justify-between gap-2 hover:border-teal/35 transition-all ${compact ? 'w-[168px]' : 'w-full'}">
+        <article class="card p-2.5 flex flex-col justify-between gap-2 hover:border-teal/35 transition-all ${compact ? 'w-[154px] shrink-0' : 'w-full'}">
           <div>
-            <div class="relative store-img-box rounded-2xl ${compact ? 'h-[112px]' : 'h-[124px]'} p-2 flex items-center justify-center overflow-hidden cursor-pointer" onclick="openProductDetail('${product.id}')">
+            <div class="relative store-img-box rounded-2xl ${compact ? 'h-[98px]' : 'h-[118px]'} p-2 flex items-center justify-center overflow-hidden cursor-pointer" onclick="openProductDetail('${product.id}')">
               <img src="${product.image}" alt="${esc(product.name)}" class="w-full h-full object-contain" loading="lazy" />
-              ${disc > 0 ? `<span class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded-md bg-coral text-white text-[9.5px] font-extrabold">-${disc}%</span>` : ''}
-              <button type="button" onclick="event.stopPropagation(); toggleWishlist('${product.id}')" aria-label="Toggle wishlist for ${esc(product.name)}" class="absolute top-1.5 right-1.5 w-7 h-7 rounded-full bg-surface/90 border border-line flex items-center justify-center ${wished ? 'text-coral' : 'text-label3'} press">
-                ${I(wished ? 'heartFill' : 'heart', 'w-3.5 h-3.5')}
+              ${disc > 0 ? `<span class="absolute top-1.5 left-1.5 px-2 py-0.5 rounded-full bg-coral text-white text-[9px] font-extrabold tracking-wide">${disc}% OFF</span>` : ''}
+              <button type="button" onclick="event.stopPropagation(); toggleWishlist('${product.id}')" aria-label="Toggle wishlist for ${esc(product.name)}" class="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-surface/90 border border-line flex items-center justify-center ${wished ? 'text-coral' : 'text-label3'} press">
+                ${I(wished ? 'heartFill' : 'heart', 'w-3 h-3')}
               </button>
             </div>
-            <div class="mt-2 space-y-1 cursor-pointer" onclick="openProductDetail('${product.id}')">
-              <div class="flex items-center justify-between gap-1">
-                <span class="text-[9.5px] font-bold uppercase tracking-wider text-label3 truncate">${esc(product.brand)}</span>
-                <span class="text-[10px] font-bold text-label2 flex items-center gap-0.5 shrink-0">${I('star', 'w-3 h-3 text-amber-500')}${product.rating}</span>
+            <div class="mt-2 space-y-0.5 cursor-pointer" onclick="openProductDetail('${product.id}')">
+              <h3 class="text-[11.5px] font-bold text-label leading-snug line-clamp-2 min-h-[30px]">${esc(product.name)}</h3>
+              <div class="flex items-center gap-1 text-[10px] font-bold text-label2">
+                ${I('star', 'w-3 h-3 text-amber-500')}
+                <span>${product.rating}</span>
+                <span class="text-label3 font-normal">(${reviewsFmt})</span>
               </div>
-              <h3 class="text-[12px] font-bold text-label leading-snug line-clamp-2 min-h-[32px]">${esc(product.name)}</h3>
-              <div>${storeFitmentPill(product)}</div>
+              <div class="flex items-baseline gap-1.5 pt-0.5">
+                <span class="text-[13px] font-extrabold text-coral num">${formatShopMoney(product.price)}</span>
+                ${product.mrp > product.price ? `<span class="text-[10px] text-label3 line-through num">${formatShopMoney(product.mrp)}</span>` : ''}
+              </div>
             </div>
           </div>
-          <div class="pt-1 flex items-center justify-between gap-1.5">
-            <div class="min-w-0">
-              <div class="text-[13.5px] font-extrabold text-label num leading-none">${formatShopMoney(product.price)}</div>
-              ${product.mrp > product.price ? `<div class="text-[10px] text-label3 line-through num mt-0.5">${formatShopMoney(product.mrp)}</div>` : ''}
-            </div>
+          <div>
             ${qty > 0 ? `
-              <div class="flex items-center gap-1 bg-teal-soft rounded-xl p-0.5">
+              <div class="flex items-center justify-between bg-teal-soft rounded-xl p-0.5">
                 <button type="button" onclick="changeShopQuantity('${product.id}', -1)" class="w-7 h-7 rounded-lg bg-surface text-teal font-bold text-[14px] press">−</button>
-                <span class="w-4 text-center text-[11px] font-bold text-teal num">${qty}</span>
+                <span class="text-[11px] font-bold text-teal num">${qty} in cart</span>
                 <button type="button" onclick="changeShopQuantity('${product.id}', 1)" class="w-7 h-7 rounded-lg bg-teal text-white font-bold text-[14px] press">+</button>
               </div>
             ` : `
-              <button type="button" onclick="addShopProduct('${product.id}')" class="min-h-[32px] px-2.5 rounded-xl bg-teal hover:bg-teal-dark text-white text-[11px] font-bold flex items-center gap-1 press shrink-0">
-                ${I('plus', 'w-3 h-3')}<span>Add</span>
+              <button type="button" onclick="addShopProduct('${product.id}')" class="w-full min-h-[30px] px-2.5 rounded-xl bg-teal-soft hover:bg-teal hover:text-white text-teal text-[11px] font-bold flex items-center justify-center gap-1.5 transition-colors press">
+                ${I('shoppingBag', 'w-3 h-3')}<span>Add to Cart</span>
               </button>
             `}
+          </div>
+        </article>
+      `;
+    }
+
+    function storeCompactRowCard(product) {
+      const wished = state.storeWishlist.includes(product.id);
+      const disc = productDiscountPct(product);
+      const reviewsFmt = product.reviewsCount >= 1000 ? `${(product.reviewsCount / 1000).toFixed(1)}K` : product.reviewsCount;
+      return `
+        <article onclick="openProductDetail('${product.id}')" class="w-[228px] shrink-0 card p-2 flex items-center gap-2.5 cursor-pointer hover:border-teal/35 transition-all">
+          <div class="relative w-[72px] h-[72px] rounded-xl store-img-box p-1.5 flex items-center justify-center shrink-0 overflow-hidden">
+            <img src="${product.image}" alt="${esc(product.name)}" class="w-full h-full object-contain" loading="lazy" />
+            ${disc > 0 ? `<span class="absolute top-1 left-1 px-1.5 py-0.5 rounded-full bg-coral text-white text-[8.5px] font-extrabold">${disc}% OFF</span>` : ''}
+          </div>
+          <div class="min-w-0 flex-1 space-y-0.5">
+            <div class="flex items-start justify-between gap-1">
+              <h3 class="text-[11.5px] font-bold text-label leading-tight line-clamp-2">${esc(product.name)}</h3>
+              <button type="button" onclick="event.stopPropagation(); toggleWishlist('${product.id}')" aria-label="Wishlist" class="shrink-0 ${wished ? 'text-coral' : 'text-label3'} press">
+                ${I(wished ? 'heartFill' : 'heart', 'w-3.5 h-3.5')}
+              </button>
+            </div>
+            <div class="flex items-center gap-1 text-[10px] font-bold text-label2">
+              ${I('star', 'w-2.5 h-2.5 text-amber-500')}
+              <span>${product.rating}</span>
+              <span class="text-label3 font-normal">(${reviewsFmt})</span>
+            </div>
+            <div class="flex items-baseline gap-1.5 pt-0.5">
+              <span class="text-[12.5px] font-extrabold text-coral num">${formatShopMoney(product.price)}</span>
+              ${product.mrp > product.price ? `<span class="text-[10px] text-label3 line-through num">${formatShopMoney(product.mrp)}</span>` : ''}
+            </div>
           </div>
         </article>
       `;
@@ -5339,31 +5374,84 @@
       const spareParts = SHOP_PRODUCTS.filter(p => p.dept === 'spare-parts').slice(0, 5);
       const carCare = SHOP_PRODUCTS.filter(p => p.dept === 'car-care').slice(0, 5);
       const recentItems = state.recentlyViewed.map(id => SHOP_PRODUCTS.find(p => p.id === id)).filter(Boolean);
+      const wishCount = state.storeWishlist.length;
+      const cartCount = shopCartCount();
+      const orderCount = state.storeOrders.length;
 
       return `
-        <div class="screen pt-[52px] px-4 pb-8 space-y-4">
-          ${storeTopBar('VoltIndia Store', 'back()')}
-
-          <!-- Brand Subtitle + Active Vehicle Selector -->
-          <div class="rounded-[22px] p-3 border border-teal/20 bg-teal-soft/45 flex items-center justify-between gap-2.5">
-            <button onclick="openGarageSelectorSheet()" class="flex items-center gap-2.5 min-w-0 flex-1 text-left press">
-              <span class="w-9 h-9 rounded-xl bg-teal text-white flex items-center justify-center shrink-0">${I('car', 'w-4 h-4')}</span>
-              <div class="min-w-0">
-                <div class="text-[10px] font-bold uppercase tracking-wider text-teal">My Garage • ${esc(v ? (v.vehicleType || 'EV') : 'Select Vehicle')}</div>
-                <div class="text-[12.5px] font-bold text-label truncate">${v ? `${esc(v.name)} • ${esc(v.variant || v.trim || '')} (${v.year || 2025})` : 'Tap to choose your car'}</div>
+        <div class="screen pt-[48px] px-4 pb-8 space-y-3.5">
+          <!-- Store Top Header -->
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <button onclick="back()" aria-label="Back" class="w-9 h-9 rounded-full flex items-center justify-center text-label press shrink-0">
+                ${I('chevL', 'w-5 h-5', 2.2)}
+              </button>
+              <div class="flex items-center gap-1.5 min-w-0">
+                <span class="w-7 h-7 rounded-full bg-teal text-white flex items-center justify-center shrink-0 shadow-xs">${I('bolt', 'w-4 h-4')}</span>
+                <span class="font-display text-[17px] font-extrabold tracking-tight text-label truncate">VoltIndia <span class="text-teal">Store</span></span>
               </div>
-            </button>
-            <button onclick="openGarageSelectorSheet()" class="chip bg-surface text-teal border border-teal/25 text-[11px] font-bold px-2.5 py-1.5 shrink-0 press">Change</button>
+            </div>
+            <div class="flex items-center gap-0.5 shrink-0">
+              <button onclick="go('27')" aria-label="My Store Orders" class="relative w-9 h-9 rounded-full flex items-center justify-center text-label press" title="My Orders">
+                ${I('package', 'w-[19px] h-[19px]')}
+                ${orderCount ? `<span class="absolute top-0.5 right-0.5 min-w-[15px] h-[15px] px-1 rounded-full bg-coral text-white text-[9px] font-bold flex items-center justify-center">${orderCount}</span>` : ''}
+              </button>
+              <button onclick="go('25')" aria-label="Wishlist, ${wishCount} items" class="relative w-9 h-9 rounded-full flex items-center justify-center text-label press">
+                ${I('heart', 'w-[19px] h-[19px]')}
+                ${wishCount ? `<span class="absolute top-0.5 right-0.5 min-w-[15px] h-[15px] px-1 rounded-full bg-coral text-white text-[9px] font-bold flex items-center justify-center">${wishCount}</span>` : ''}
+              </button>
+              <button onclick="go('16')" aria-label="Shopping cart, ${cartCount} items" class="relative w-9 h-9 rounded-full flex items-center justify-center text-label press">
+                ${I('shoppingBag', 'w-[19px] h-[19px]')}
+                ${cartCount ? `<span class="absolute top-0.5 right-0.5 min-w-[15px] h-[15px] px-1 rounded-full bg-teal text-white text-[9px] font-bold flex items-center justify-center">${cartCount}</span>` : ''}
+              </button>
+            </div>
           </div>
 
           <!-- Search Bar -->
-          <form onsubmit="event.preventDefault(); openStorePlp('all','all', state.storeSearchQuery);" class="flex items-center gap-2">
-            <div class="flex-1 flex items-center gap-2 rounded-2xl bg-surface border border-line px-3 py-2.5 shadow-xs">
-              ${I('search', 'w-4 h-4 text-label3 shrink-0')}
-              <input id="store-home-search" type="search" value="${esc(state.storeSearchQuery)}" oninput="state.storeSearchQuery=this.value" placeholder="Search chargers, wipers, 3D mats, oil..." class="w-full bg-transparent text-[13px] text-label outline-none" />
-            </div>
-            <button type="submit" class="min-h-[42px] px-3.5 rounded-2xl bg-teal text-white text-[12px] font-bold press">Search</button>
+          <form onsubmit="event.preventDefault(); openStorePlp('all','all', state.storeSearchQuery);" class="flex items-center gap-2 rounded-full bg-surface border border-line p-1 pl-3.5 shadow-xs">
+            ${I('search', 'w-4 h-4 text-label3 shrink-0')}
+            <input id="store-home-search" type="search" value="${esc(state.storeSearchQuery)}" oninput="state.storeSearchQuery=this.value" placeholder="Search chargers, wipers, accessories..." class="flex-1 min-w-0 bg-transparent text-[12.5px] text-label outline-none" />
+            <button type="submit" class="min-h-[34px] px-4 rounded-full bg-teal text-white text-[12px] font-bold press shrink-0">Search</button>
           </form>
+
+          <!-- Your Car / My Garage Selector -->
+          <div class="rounded-[20px] p-2.5 bg-surface border border-line shadow-xs flex items-center justify-between gap-2">
+            <button onclick="openGarageSelectorSheet()" class="flex items-center gap-2.5 min-w-0 flex-1 text-left press">
+              ${v ? vehicleImg(v, 'w-14 h-9') : `<span class="w-10 h-9 rounded-xl bg-teal-soft text-teal flex items-center justify-center shrink-0">${I('car', 'w-5 h-5')}</span>`}
+              <div class="min-w-0 flex-1">
+                <div class="text-[10px] font-semibold text-teal">Your car</div>
+                <div class="flex items-center gap-1">
+                  <span class="text-[12.5px] font-bold text-label truncate">${v ? `${esc(v.name)} • ${esc(v.variant || v.trim || '')}` : 'Tap to choose your car'}</span>
+                  ${I('chevD', 'w-3.5 h-3.5 text-label3 shrink-0')}
+                </div>
+              </div>
+            </button>
+            <button onclick="openGarageSelectorSheet()" class="rounded-full bg-teal-soft text-teal text-[11px] font-bold px-3.5 py-1.5 shrink-0 press">Change</button>
+          </div>
+
+          <!-- Quick Filter Pills -->
+          <div class="store-hscroll !gap-2 !pb-0.5">
+            <button onclick="openShop('ev-charging')" class="shrink-0 flex items-center gap-1.5 rounded-full bg-surface border border-line px-2.5 py-1 text-[11px] font-bold text-label shadow-xs press">
+              <span class="w-5 h-5 rounded-full bg-teal-soft text-teal flex items-center justify-center">${I('bolt', 'w-3 h-3')}</span>
+              <span>EV Essentials</span>
+            </button>
+            <button onclick="openStorePlp('all','all','')" class="shrink-0 flex items-center gap-1.5 rounded-full bg-surface border border-line px-2.5 py-1 text-[11px] font-bold text-label shadow-xs press">
+              <span class="w-5 h-5 rounded-full bg-teal-soft text-teal flex items-center justify-center">${I('tag', 'w-3 h-3')}</span>
+              <span>Offers</span>
+            </button>
+            <button onclick="state.storeSort='popular'; openStorePlp('all','all','');" class="shrink-0 flex items-center gap-1.5 rounded-full bg-surface border border-line px-2.5 py-1 text-[11px] font-bold text-label shadow-xs press">
+              <span class="w-5 h-5 rounded-full bg-teal-soft text-teal flex items-center justify-center">${I('star', 'w-3 h-3')}</span>
+              <span>Best Sellers</span>
+            </button>
+            <button onclick="state.storeSort='newest'; openStorePlp('all','all','');" class="shrink-0 flex items-center gap-1.5 rounded-full bg-surface border border-line px-2.5 py-1 text-[11px] font-bold text-label shadow-xs press">
+              <span class="w-5 h-5 rounded-full bg-teal-soft text-teal flex items-center justify-center">${I('sparkle', 'w-3 h-3')}</span>
+              <span>New Arrivals</span>
+            </button>
+            <button onclick="openStorePlp('all','all','')" class="shrink-0 flex items-center gap-1.5 rounded-full bg-surface border border-line px-2.5 py-1 text-[11px] font-bold text-label shadow-xs press">
+              <span class="w-5 h-5 rounded-full bg-coral/15 text-coral flex items-center justify-center">${I('tag', 'w-3 h-3')}</span>
+              <span>Deals</span>
+            </button>
+          </div>
 
           <!-- Promotional Offer Banner Slider -->
           <div class="store-slider" id="offerSlider" aria-roledescription="carousel" aria-label="Offers">
@@ -5379,71 +5467,76 @@
             <div class="store-slider__dots" role="tablist"></div>
           </div>
 
-          <!-- Shop by Category (8 Departments) -->
+          <!-- Shop by Department (4x2 Grid with Real Images) -->
           <section class="space-y-2.5">
             <div class="flex items-center justify-between px-0.5">
-              <h2 class="font-display text-[15px] font-bold text-label">Shop by Department</h2>
-              <button onclick="go('22')" class="text-[12px] font-bold text-teal press">All 8 Depts →</button>
+              <h2 class="font-display text-[15px] font-extrabold text-label">Shop by Department</h2>
+              <button onclick="go('22')" class="text-[11.5px] font-bold text-teal flex items-center gap-0.5 press">View All ${I('chevR', 'w-3.5 h-3.5')}</button>
             </div>
             <div class="grid grid-cols-4 gap-2">
               ${STORE_DEPARTMENTS.map(d => `
-                <button onclick="openShop('${d.id}')" class="card p-2 flex flex-col items-center text-center gap-1.5 press hover:border-teal/35">
-                  <span class="w-9 h-9 rounded-xl bg-teal-soft text-teal flex items-center justify-center">${I(d.icon, 'w-4 h-4')}</span>
-                  <span class="text-[10.5px] font-bold text-label leading-tight line-clamp-2">${d.short}</span>
+                <button onclick="openShop('${d.id}')" class="flex flex-col items-center text-center gap-1.5 press group">
+                  <span class="w-full h-[62px] rounded-2xl store-img-box p-1.5 flex items-center justify-center overflow-hidden group-hover:border-teal/40 transition-colors">
+                    <img src="${d.thumb}" alt="${esc(d.short)}" class="w-full h-full object-contain" loading="lazy" />
+                  </span>
+                  <span class="text-[10.5px] font-bold text-label leading-tight line-clamp-1">${d.short}</span>
                 </button>
               `).join('')}
             </div>
           </section>
 
-          <!-- Recommended for Your Vehicle -->
+          <!-- Recommended for your car -->
           ${recommended.length ? `
             <section class="space-y-2">
               <div class="flex items-center justify-between px-0.5">
                 <div>
-                  <h2 class="font-display text-[15px] font-bold text-label">Recommended for ${esc(v ? v.short : 'Your Car')}</h2>
-                  <p class="text-[10.5px] text-label2">Verified fit for ${esc(v ? `${v.variant} • ${v.year}` : '')}</p>
+                  <h2 class="font-display text-[15px] font-extrabold text-label">Recommended for your car</h2>
+                  <p class="text-[10.5px] text-label2">Handpicked for your ${esc(v ? v.name : 'Car')}</p>
                 </div>
-                <button onclick="state.storeFilters.onlyCompatible=true; openStorePlp('all','all','');" class="text-[12px] font-bold text-teal press">See all</button>
+                <button onclick="state.storeFilters.onlyCompatible=true; openStorePlp('all','all','');" class="text-[11.5px] font-bold text-teal flex items-center gap-0.5 shrink-0 press">View All ${I('chevR', 'w-3.5 h-3.5')}</button>
               </div>
               <div class="store-hscroll">${recommended.map(p => storeProductCard(p, true)).join('')}</div>
             </section>
           ` : ''}
 
+          <!-- Best Sellers (Compact Horizontal Cards) -->
+          <section class="space-y-2">
+            <div class="flex items-center justify-between px-0.5">
+              <div>
+                <h2 class="font-display text-[15px] font-extrabold text-label">🔥 Best Sellers</h2>
+                <p class="text-[10.5px] text-label2">Most popular in VoltIndia Store</p>
+              </div>
+              <button onclick="state.storeSort='popular'; openStorePlp('all','all','');" class="text-[11.5px] font-bold text-teal flex items-center gap-0.5 shrink-0 press">View All ${I('chevR', 'w-3.5 h-3.5')}</button>
+            </div>
+            <div class="store-hscroll">${bestSellers.map(p => storeCompactRowCard(p)).join('')}</div>
+          </section>
+
+          <!-- Today's Deals Strip -->
+          <div class="rounded-2xl px-3.5 py-2.5 bg-gradient-to-r from-teal-soft via-teal-soft/55 to-surface border border-teal/20 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5 min-w-0">
+              <span class="w-6 h-6 rounded-full bg-teal text-white flex items-center justify-center shrink-0">${I('bolt', 'w-3.5 h-3.5')}</span>
+              <span class="text-[12px] font-extrabold text-label whitespace-nowrap">Today's Deals</span>
+              <span class="text-[10.5px] text-label2 whitespace-nowrap ml-1">Up to <strong class="text-coral text-[13px] font-extrabold">40% OFF</strong></span>
+            </div>
+            <button onclick="openStorePlp('all','all','')" class="rounded-full bg-surface border border-line px-3 py-1.5 text-[11px] font-bold text-teal flex items-center gap-1 shrink-0 shadow-xs press">
+              Explore Deals ${I('arrowRight', 'w-3 h-3')}
+            </button>
+          </div>
+
           <!-- EV Essentials -->
           <section class="space-y-2">
             <div class="flex items-center justify-between px-0.5">
-              <h2 class="font-display text-[15px] font-bold text-label">EV Essentials &amp; Charging</h2>
-              <button onclick="openShop('ev-charging')" class="text-[12px] font-bold text-teal press">View all</button>
+              <h2 class="font-display text-[15px] font-extrabold text-label">EV Essentials &amp; Charging</h2>
+              <button onclick="openShop('ev-charging')" class="text-[11.5px] font-bold text-teal flex items-center gap-0.5 press">View All ${I('chevR', 'w-3.5 h-3.5')}</button>
             </div>
             <div class="store-hscroll">${evEssentials.map(p => storeProductCard(p, true)).join('')}</div>
-          </section>
-
-          <!-- Offers & Deals Banner -->
-          <div class="card p-3.5 border-coral/30 bg-coral/5 flex items-center justify-between gap-3">
-            <div class="flex items-center gap-2.5 min-w-0">
-              <span class="w-9 h-9 rounded-xl bg-coral text-white flex items-center justify-center shrink-0">${I('tag', 'w-4 h-4')}</span>
-              <div class="min-w-0">
-                <div class="text-[12.5px] font-bold text-label">Use code <span class="text-coral font-extrabold">VOLT10</span> for 10% Off</div>
-                <div class="text-[10.5px] text-label2 truncate">Plus free shipping on demo orders ₹999+</div>
-              </div>
-            </div>
-            <button onclick="openStorePlp('all','all','')" class="chip bg-coral text-white text-[11px] font-bold shrink-0 press">Shop Deals</button>
-          </div>
-
-          <!-- Best Sellers -->
-          <section class="space-y-2">
-            <div class="flex items-center justify-between px-0.5">
-              <h2 class="font-display text-[15px] font-bold text-label">Best Sellers</h2>
-              <button onclick="state.storeSort='popular'; openStorePlp('all','all','');" class="text-[12px] font-bold text-teal press">View all</button>
-            </div>
-            <div class="store-hscroll">${bestSellers.map(p => storeProductCard(p, true)).join('')}</div>
           </section>
 
           <!-- Trending Products -->
           <section class="space-y-2">
             <div class="flex items-center justify-between px-0.5">
-              <h2 class="font-display text-[15px] font-bold text-label">Trending Now</h2>
-              <button onclick="openStorePlp('all','all','')" class="text-[12px] font-bold text-teal press">Explore</button>
+              <h2 class="font-display text-[15px] font-extrabold text-label">Trending Now</h2>
+              <button onclick="openStorePlp('all','all','')" class="text-[11.5px] font-bold text-teal flex items-center gap-0.5 press">Explore ${I('chevR', 'w-3.5 h-3.5')}</button>
             </div>
             <div class="store-hscroll">${trending.map(p => storeProductCard(p, true)).join('')}</div>
           </section>
@@ -5451,8 +5544,8 @@
           <!-- Spare Parts Collection -->
           <section class="space-y-2">
             <div class="flex items-center justify-between px-0.5">
-              <h2 class="font-display text-[15px] font-bold text-label">Spare Parts &amp; Components</h2>
-              <button onclick="openShop('spare-parts')" class="text-[12px] font-bold text-teal press">View all</button>
+              <h2 class="font-display text-[15px] font-extrabold text-label">Spare Parts &amp; Components</h2>
+              <button onclick="openShop('spare-parts')" class="text-[11.5px] font-bold text-teal flex items-center gap-0.5 press">View All ${I('chevR', 'w-3.5 h-3.5')}</button>
             </div>
             <div class="store-hscroll">${spareParts.map(p => storeProductCard(p, true)).join('')}</div>
           </section>
@@ -5460,8 +5553,8 @@
           <!-- Car Care Collection -->
           <section class="space-y-2">
             <div class="flex items-center justify-between px-0.5">
-              <h2 class="font-display text-[15px] font-bold text-label">Car Care &amp; Detailing</h2>
-              <button onclick="openShop('car-care')" class="text-[12px] font-bold text-teal press">View all</button>
+              <h2 class="font-display text-[15px] font-extrabold text-label">Car Care &amp; Detailing</h2>
+              <button onclick="openShop('car-care')" class="text-[11.5px] font-bold text-teal flex items-center gap-0.5 press">View All ${I('chevR', 'w-3.5 h-3.5')}</button>
             </div>
             <div class="store-hscroll">${carCare.map(p => storeProductCard(p, true)).join('')}</div>
           </section>
@@ -5469,7 +5562,7 @@
           <!-- Recently Viewed -->
           ${recentItems.length ? `
             <section class="space-y-2">
-              <h2 class="font-display text-[15px] font-bold text-label px-0.5">Recently Viewed</h2>
+              <h2 class="font-display text-[15px] font-extrabold text-label px-0.5">Recently Viewed</h2>
               <div class="store-hscroll">${recentItems.map(p => storeProductCard(p, true)).join('')}</div>
             </section>
           ` : ''}
